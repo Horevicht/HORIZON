@@ -1,0 +1,10 @@
+dist/
+outputs/
+work/
+*.pyc
+__pycache__/
+.DS_Store
+HoreRoute.json
+freellm.key
+gateway.log
+*.backup-*

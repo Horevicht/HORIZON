@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+for candidate in /Library/Frameworks/Python.framework/Versions/Current/bin/python3 /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3
+do
+  if [ -x "$candidate" ] && "$candidate" -I -c 'import sys; sys.exit(sys.version_info < (3,9))' 2>/dev/null; then
+    exec "$candidate" -I "$@"
+  fi
+done
+echo 'Instale o Python 3.9 ou superior de python.org e abra Configurar HoreRoute novamente.' >&2
+exit 78
