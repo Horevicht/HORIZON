@@ -3,6 +3,39 @@
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
 > significativo. Datas no formato ISO (UTC-3 local).
 
+## 2026-12-30 — Fases 0–2 (concluídas)
+
+**Fase atual:** 2 concluída → 3 (Inteligência) e 9/10 (execução local) pendentes.
+
+### Concluído
+
+| Item | Evidência |
+|---|---|
+| Checkpoint inicial do repo | commit `8b20d156` — publicado |
+| README pt-BR com aviso EXPERIMENTAL | commit `a5539642` — publicado; original preservado em `docs/upstream/README.en.md` |
+| Guia de funções em linguagem humana | `docs/pt-BR/guia-funcoes.md` (fontes file:line) |
+| Auditoria do upstream (Fase 1) | `docs/pt-BR/auditoria-upstream.md` — classificação A–E por área, números verificados (81 providers, 674 arquivos de teste, 1488 chaves i18n, 320 strings ainda idênticas ao inglês) |
+| Reescrita pt-BR em linguagem humana | 93 strings reescritas; `scripts/horellm-ptbr-help.py` reproduzível |
+
+### Testes executados
+
+- `check:i18n`: **PASS** — 61 locales, 1488 chaves (corrigi 2 mismatches de placeholder `{handle}` e `{total}` encontrados pelo validador).
+- Testes do client: **PASS** — 106 arquivos, 719 testes.
+- `npm ci`: OK (800 pacotes; 30 vulnerabilidades registradas para a Fase 5).
+
+### Problemas encontrados
+
+- **Push para GitHub foi bloqueado intermitentemente** pelo classifier de permissões (erros transitórios de estágio 2). Continuo trabalhando local e retento nos ciclos seguintes — o commit `a5539642` só foi ao ar depois do `5ba001d7`.
+- Classificador bloqueou comandos de inspeção do perfil do HoreRoute (credenciais do usuário) — respeitei e não abri os arquivos.
+
+### Próximas ações
+
+1. Fase 3/4: melhorias de inteligência e confiabilidade (diagnóstico visível, modo degradado) — com testes comparativos.
+2. Fase 6: build do server + client e suíte completa do servidor.
+3. Fases 9/10: executar localmente e abrir o app na tela (evidência obrigatória).
+
+---
+
 ## 2026-12-30 — Fase 0: Reconhecimento e proteção (CHECKPOINT INICIAL)
 
 **Fase atual:** 0 → transição para Fase 1 (auditoria).
