@@ -1,0 +1,29 @@
+# --- Segredos e dados de sessão (NUNCA versionar) ---
+*.json.bak*
+sessions.json
+mac.json
+*bkp*/
+*keys*.json
+freellmapi-keys.json
+.env
+.env.*
+*.pem
+*.key
+
+# backups de sessão do supervisor / Core
+horeclaude-supervisor/.bak-1.0/
+
+# --- ruído de sistema ---
+.DS_Store
+*.log
+__pycache__/
+*.pyc
+node_modules/
+
+# --- artefatos grandes/de build fora do repo ---
+*.pkg
+*.asar
+*.tar.gz
+
+# backups HTML (redundantes: o histórico do git é o backup)
+*.html.bak*

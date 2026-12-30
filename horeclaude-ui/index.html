@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#faf9f5"><link rel="manifest" href="/site.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="HoreClaude"><title>HoreClaude</title>
+<style>
+:root{--bg:#faf9f5;--ink:#1d302c;--muted:#536861;--line:#dcded8;--brand:#125344;--user:#ebece6;--serif:Georgia,'Iowan Old Style','Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#1d302c;font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:1080px;margin:auto;padding:0 16px max(32px,env(safe-area-inset-bottom))}
+header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{padding:calc(13px + env(safe-area-inset-top)) 0 13px;border-bottom:1px solid #dcded8}
+.logo{font-size:20px;font-weight:680;letter-spacing:-.9px}.logo b{font-size:26px;color:#b05632;vertical-align:-2px;margin-right:4px}
+h1{font:normal 33px Georgia,serif;letter-spacing:-1px;margin:14px 0}
+button,input,textarea{font:inherit;color:inherit;border-radius:14px;padding:13px;border:0;max-width:100%}
+button{cursor:pointer;background:#e5ece6;color:#154f44;font-size:14px;font-weight:600;min-height:44px}
+button:disabled{opacity:.55}button:active{transform:translateY(1px)}
+input,textarea{width:100%;background:#fff;border:1px solid #cdd6ce}
+textarea{resize:vertical;min-height:68px}button.primary,button.selected{background:#125344;color:white}
+nav{margin:14px 0}nav button,.row button{flex:auto}
+#number{font:normal 38px ui-monospace,monospace;letter-spacing:3px;display:block;text-align:center;color:#125344;padding:12px}#number:empty{display:none}#gate{margin:12vh auto 0;max-width:385px}#gate button{width:100%;font-size:16px;margin-top:12px}
+p,summary,small{color:#536861;line-height:1.45;font-size:14px}small{font-size:12px;display:block;letter-spacing:.3px;font-weight:620}
+#notice{font-size:14px;color:#8b3b23;background:#ffeedf;padding:12px;border-radius:12px;margin-top:12px}#notice:empty,[hidden]{display:none!important}
+.card{display:block;text-align:left;width:100%;margin:12px 0;background:#fff;border:1px solid #dce1d9;padding:16px;color:inherit;font-size:16px;line-height:1.45;font-weight:500}
+.card small,article small{margin-bottom:7px;color:#166653}
+article{margin:18px 0 22px;line-height:1.58;white-space:pre-wrap}.user{background:#e2ece5;padding:15px 17px;border-radius:18px 18px 4px 18px;margin-left:7%}
+#reader{max-width:760px;margin:auto}#canvas{position:relative;border:1px solid #dce1d9;border-radius:12px;background:#ebece7;overflow:auto;max-height:60dvh;margin:10px -6px;min-height:140px}
+#frame{display:block;width:100%;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#placeholder{text-align:center;padding:30px 16px}#tools{margin:10px 0;flex-wrap:wrap}
+#tools button{padding:10px}details{margin:15px 0}
+#state{margin-top:10px}summary{cursor:pointer}#composer{margin-top:8px}
+#writing{margin-top:6px}
+#draftState{margin:8px 0 4px;font-size:14px;line-height:1.4;color:#125344}
+#draftState:empty{display:none}#draftState.warn{color:#963d16}
+#live .explain{font-size:13px;margin:9px 0 12px}
+.logo span{font:500 12px system-ui;letter-spacing:0;color:#536861}
+.shortcuts{margin-top:8px}.shortcuts button{background:white;border:1px solid #d6e1d9;display:flex;align-items:center;justify-content:center;gap:7px}
+.shortcuts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#live>.row:not(#tools) button{flex:1 1 0;padding:10px 2px}
+#notice{position:fixed;top:max(6px,env(safe-area-inset-top));left:12px;right:12px;max-width:540px;margin:auto;box-shadow:0 3px 16px #122d2620;z-index:6;cursor:pointer}
+#frame{touch-action:manipulation}#state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:18px}
+@media(max-width:405px){#tools button{font-size:13px;padding:8px 6px}}
+body{background:#faf9f5;color:#222d2a}
+body.chat{overflow:hidden}
+.chat main{padding:0;max-width:none}
+.chat header{display:none}
+#mobile{display:flex;flex-direction:column;height:100vh;height:100dvh;background:#faf9f5}
+#mobile svg,#drawer svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#mobile .bare,#drawer .bare{border-radius:50%;width:44px;display:grid;place-items:center;background:transparent;padding:0;color:inherit}
+#bar{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;min-width:0;border-bottom:1px solid #e7e5dd}
+#bar>div{min-width:0;text-align:center}
+#topic{font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.38px}
+#subtitle{font-size:11px;font-weight:500;letter-spacing:.1px}
+#bar button{flex-shrink:0}
+#stream{overflow-y:auto;flex:1;overscroll-behavior:contain;padding:0 19px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+#home,#thread,#bottom{width:100%;max-width:740px;margin:0 auto}
+#home{margin:auto;text-align:center;padding:35px 0 28px}
+#home img{width:64px;height:64px}
+#home h1{font-size:clamp(31px,7vw,40px);letter-spacing:-1.4px;margin:16px 0 22px}
+#quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#quick button,.windowLink{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid #dbded6;border-radius:32px;padding:10px 14px;font-size:14px}
+#recent{margin:30px auto 0;text-align:left;max-width:460px}
+#recent:empty{display:none}
+#recent button{background:none;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#364b45;display:block;border-bottom:1px solid #e6e6df;border-radius:0;width:100%;padding:10px 0;font-weight:450;font-size:15px}
+#recent small{color:#697670;letter-spacing:1.2px;font-size:11px}
+#thread article{white-space:pre-wrap;line-height:1.53;margin:21px 0;font-size:17px}
+#thread .user{width:fit-content;max-width:90%;margin-left:auto;padding:11px 15px;background:#ebece6;font-size:16px;border-radius:20px 20px 5px 20px}
+#thread .assistant{font-family:Georgia,serif;font-size:18px;color:#252e2c}
+#thread .assistant small{font:600 13px system-ui;margin-bottom:10px;color:#16574c;display:flex;align-items:center;gap:6px}
+#thread .assistant code{background:#ecece5;border-radius:5px;font-size:14px;padding:2px 4px}
+#thread .assistant pre{font:14px/1.55 ui-monospace,monospace;overflow:auto;background:#eeeee8;border-radius:14px;padding:14px;margin:10px 0}
+#bottom{padding:5px 14px max(10px,env(safe-area-inset-bottom))}
+#compose{padding:12px 12px 9px;border-radius:24px;background:white;border:1px solid #d6dad2;box-shadow:0 3px 14px #3538310b}
+#compose:focus-within{border-color:#91aba2}
+#say{display:block;border-radius:0;border:0;background:none;resize:none;outline:none;min-height:44px;max-height:28dvh;line-height:1.4;padding:3px 5px;margin:0}
+#compose .row{gap:2px}
+#send{border-radius:50%;padding:0;display:grid;place-items:center;min-width:44px}
+#send:disabled{background:#ccd5cf;color:white;opacity:1}
+#mobile #send svg{width:25px;height:25px;stroke-width:2}
+#mobile #method,#mobile #viewMac{display:inline-flex;padding:0 7px;align-items:center;gap:5px;font-size:13px;background:transparent;color:#3f5c52}
+#mobile #method[aria-pressed=true]{background:#e8f0eb}
+#mobile #method svg,#mobile #viewMac svg{width:17px;height:17px}
+#sendInfo{display:block;font-size:14px;margin:0 5px 9px;line-height:1.35;color:#1c5649}
+#sendInfo:empty{display:none}#sendInfo.warn{color:#91401d}
+#waitText{font-size:14px;color:#44695d;margin:10px 0 15px}
+dialog{border:0;background:#faf9f5;color:inherit;width:min(94%,620px);border-radius:22px;padding:18px;max-height:92dvh}
+dialog::backdrop{background:#0e1a1860}
+#drawer{height:100%;height:100dvh;max-height:100dvh;margin:0;width:min(92%,420px);padding:calc(env(safe-area-inset-top) + 12px) 17px max(15px,env(safe-area-inset-bottom));border-radius:0 23px 23px 0}
+#drawer .menuItem{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:12px 9px;background:none;color:#263b33;font-size:16px;font-weight:500}
+#drawer .menuItem.primary{background:#125344;color:white;margin:14px 0 7px;padding-left:12px}
+#drawer #menuHead{margin:14px 0 10px}
+#items .card{background:none;padding:12px 3px;margin:0;border:0;border-bottom:1px solid #e8e8df;border-radius:0;font-size:15px}
+#items .card small{font-size:11px;margin-bottom:4px}
+#preview img{display:block;max-width:100%;border-radius:10px;margin:10px auto}
+#preview h1{font-size:26px}
+#preview p{margin:8px 0}
+#live .goBack{width:100%;margin-top:12px}
+#live .goBack+div{margin-top:10px}
+#notice{z-index:15}
+@media (max-height:520px){#home{padding:12px 0}#home img,#recent{display:none}#home h1{font-size:25px;margin:4px 0 10px}}
+#bar button,#mobile #send{flex:0 0 44px;height:44px}
+#mobile #method,#mobile #viewMac{flex:0 1 auto}
+#mobile #viewMac{margin-right:auto}
+@media(max-width:365px){#mobile #method,#mobile #viewMac{font-size:12px;padding:0 4px}}
+#drawer .row button{flex:0 0 auto}
+#drawer #reload{background:none;font-size:13px}
+#drawer #menuHead{border-top:1px solid #dddeda;padding-top:8px;margin-bottom:4px}
+#drawer #signOut{font-size:14px;color:#6b5143}
+#drawer .menuItem svg{width:19px;height:19px}
+#mobile{height:var(--visible,100dvh);position:relative;top:var(--shift,0px)}
+#drawer .menuItem:not(.primary):active{background:#ecefe9}
+#thread .assistant small{font-size:14px}
+#mobile #attach{padding:0;width:41px;min-height:41px;height:41px;flex:0 0 41px;border-radius:50%;background:white;border:1px solid #d8dfda;display:grid;place-items:center}
+#mobile #send.prepare{flex-basis:93px;border-radius:22px}
+#mobile #method{min-width:0;font-size:12px}
+#mobile #viewMac{font-size:12px}
+#mobile #send.prepare~button{display:none}
+#fileTray{display:flex;gap:7px;overflow-x:auto}
+#fileTray:not(:empty){padding-bottom:11px}
+#fileTray button{display:flex;align-items:center;gap:10px;padding:8px 12px;flex:0 0 auto;max-width:86%;font-size:13px}
+#fileTray span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#addWindow,#releaseWait{width:100%;margin:6px 0}
+#items>small{margin:16px 0 6px;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+#items button.card{margin:0}
+#items button b,#recent button b,#recent span,#items button span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:550;font-size:15px}
+#items button span,#recent span{font-size:13px;color:#61756b;font-weight:400;margin-top:4px}
+#drawer #items{overflow-x:hidden}
+#recent button{background:none}
+@media(max-width:375px){#mobile #method svg{display:none}#mobile #method,#mobile #viewMac{padding:0 3px}}
+/* Markdown ampliado nas respostas */
+#thread .assistant :is(ul,ol){margin:10px 0;padding-left:24px;display:flex;flex-direction:column;gap:6px}
+#thread .assistant li::marker{color:#16574c}
+#thread .assistant h3,#thread .assistant h4{font:650 19px/1.3 system-ui,-apple-system,sans-serif;margin:18px 0 8px;letter-spacing:-.2px}
+#thread .assistant h5,#thread .assistant h6{font:650 16px system-ui,-apple-system,sans-serif;margin:14px 0 6px}
+#thread .assistant blockquote{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid #b8c7bf;color:#4a5f58;font-style:italic}
+#thread .assistant hr{border:0;border-top:1px solid #e2e3da;margin:16px 0}
+#thread .assistant a{color:#125344;text-decoration:underline;text-underline-offset:3px}
+#thread .assistant table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;font:14px/1.45 system-ui,-apple-system,sans-serif;margin:12px 0}
+#thread .assistant th,#thread .assistant td{border:1px solid #dfe2d9;padding:7px 12px;text-align:left}
+#thread .assistant th{background:#f1f1ea;font-weight:650}
+#thread .assistant tr:nth-child(even) td{background:#f6f5ef}
+/* Indicador de geração (três pontos) */
+#typing{display:none;align-items:center;gap:5px;padding:2px 2px 10px}
+#typing.on{display:flex}
+#typing i{width:7px;height:7px;border-radius:50%;background:#8aa39a;animation:hcblink 1.2s infinite}
+#typing i:nth-child(2){animation-delay:.2s}#typing i:nth-child(3){animation-delay:.4s}
+#typing span{font:500 13px system-ui,-apple-system,sans-serif;color:#697670;margin-left:6px}
+@keyframes hcblink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+/* Reveal de streaming no cliente */
+#thread .assistant.hcreveal{animation:hcreveal .5s ease-out}
+@keyframes hcreveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#thread .assistant.hcreveal{animation:none}}
+/* Transições discretas */
+#drawer,#mobile,#thread article,#drawer .menuItem{transition:opacity .16s ease}
+#drawer::backdrop{transition:opacity .16s ease}
+@media (prefers-reduced-motion:reduce){#drawer,#mobile,#thread article,#drawer .menuItem{transition:none}}
+/* Sidebar estilo Claude Desktop em telas grandes */
+@media (min-width:900px){
+ body{display:grid;grid-template-columns:300px 1fr;grid-template-areas:"side main" "side bottom";height:100dvh}
+ .chat{overflow:hidden}
+ .chat main{display:contents}
+ #mobile{display:contents}
+ #side{grid-area:side;display:flex;flex-direction:column;min-height:0;background:#f3f2ec;border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 14px) 12px max(14px,env(safe-area-inset-bottom))}
+ #side .logo{padding:0 8px 14px}
+ #side .row{justify-content:flex-start}
+ #side #sideNew{width:100%;justify-content:flex-start;gap:9px;margin:0 0 10px;text-align:left;padding-left:10px}
+ #side #sideNew::before{content:"＋";font-size:17px;line-height:1}
+ #side #sideActive{width:100%;justify-content:flex-start;gap:9px;font-size:14px;background:transparent;text-align:left}
+ #side #sideActive svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #side #sideHead{order:1;margin:18px 0 6px;padding:0 8px}
+ #side #sideItems{order:2}
+ #side #sideNew{order:0}#side #sideActive{order:0}
+ #side #sideHead b{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:650}
+ #sideItems{overflow-y:auto;flex:1;min-height:0}
+ #sideItems>small{margin:14px 0 4px;text-transform:uppercase;letter-spacing:1px;font-size:11px;color:#7a8a83}
+ #sideItems .card{background:none;padding:9px 8px;margin:0;border:0;border-radius:10px;font-size:14px;border-bottom:1px solid #e2e2da}
+ #sideItems .card:hover{background:#eae9e1}
+ #sideItems .card.selected{background:#e4e7df}
+ #sideItems button b,#sideItems button span{font-size:14px}
+ #bar{display:none}
+ #stream{grid-area:main;overflow-y:auto;height:auto;padding:0 24px;display:flex;flex-direction:column}
+ #home,#thread,#bottom{max-width:760px}
+ #home{margin:auto}
+ #bottom{grid-area:bottom;align-self:end;justify-self:center;width:100%;max-width:760px;padding:5px 24px max(18px,env(safe-area-inset-bottom))}
+ #drawer{display:none}
+ #live{grid-area:main;padding:14px 24px;overflow-y:auto;max-width:1000px;margin:0 auto;width:100%}
+ body.chat #notice{left:auto;right:24px;top:14px;max-width:420px}
+ #notice{position:fixed}
+}
+@media (min-width:900px) and (max-height:560px){#home img,#recent{display:none}}
+</style></head>
+<body><main class="reader">
+<header><div class="logo"><b>✳︎</b> HoreClaude <span>0.13</span></div><button id="logout" hidden>Sair</button></header>
+<div id="notice" role="status"></div>
+<form id="gate" hidden><small>TAILSCALE · MAC_NAME</small><h1>Seu Claude no Mac</h1>
+<p id="guidance">Confira no Mac o número exibido no iPhone. A aprovação vale por até 30 dias neste navegador e aparelho.</p>
+<output id="number"></output><button class="primary" id="enter">Pedir acesso</button></form>
+<section id="app" hidden>
+<section id="mobile">
+<div class="row" id="bar">
+<button class="bare" aria-label="Menu e conversas" id="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h13M3 18h16"/></svg></button>
+<div><div id="topic">HoreClaude</div><small id="subtitle">Claude no Mac</small></div>
+<button class="bare" aria-label="Nova conversa" id="fresh"><svg viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M10 11l9-9 3 3-9 9-4 1z"/></svg></button>
+</div>
+<div id="stream">
+<div id="home">
+<img src="/app.png" alt=""><h1 id="welcome">O que vamos fazer?</h1>
+<div id="quick"><button id="goProjects">Projetos</button><button id="goPlugins">Plugins</button></div>
+<div id="recent"></div>
+</div>
+<div id="thread" hidden></div><div id="typing" aria-live="polite"><i></i><i></i><i></i><span>Claude está respondendo…</span></div><div id="waitText" hidden></div>
+</div>
+<div id="bottom">
+<div id="sendInfo" role="status"></div>
+<button id="releaseWait" hidden>Parar de aguardar</button><div id="compose">
+<input type="file" id="fileSelect" hidden multiple accept="image/*,.pdf,.docx,.xlsx,.pptx,.json,.txt,.md,.csv,.tsv"><div id="fileTray"></div>
+<textarea rows="1" id="say" maxlength="12000" aria-label="Mensagem" placeholder="Escreva para o Claude…"></textarea>
+<div class="row"><button id="attach" aria-label="Anexar do iPhone"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="method" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg><span id="methodText">Colar</span></button>
+<button id="viewMac"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg>Janela</button>
+<button class="primary" id="send" disabled aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></div>
+</div></div>
+</section>
+<dialog id="drawer">
+<div class="row"><div class="logo">HoreClaude <span>0.13</span></div><button class="bare" id="closeMenu" aria-label="Fechar menu">✕</button></div>
+<div id="controls">
+<button class="menuItem primary" id="menuNew">＋　Nova conversa</button>
+<button class="menuItem" id="menuActive"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Conversa ativa no Mac</button>
+<button class="menuItem" id="menuProjects">Projetos</button>
+<button class="menuItem" id="menuPlugins">Plugins</button>
+<button class="menuItem" id="windowTab"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 21h6M12 17v4"/></svg>Janela do Mac</button></div>
+<div class="row" id="menuHead"><b>Conversas</b><button id="reload">Atualizar</button></div>
+<input type="search" id="search" placeholder="Buscar nas conversas" aria-label="Buscar"><p id="hint"></p><div id="items"></div>
+<button id="signOut" class="menuItem">Sair deste aparelho</button>
+</dialog>
+<dialog id="preview"><h1>É esta a conversa?</h1>
+<p>O Mac não identificou o destino automaticamente. Confira a conversa e os anexos antes de enviar.</p>
+<img alt="Prévia da janela do Claude" id="shot">
+<div class="row"><button id="cancelSend">Cancelar</button><button class="primary" id="approveSend">Enviar aqui</button></div>
+</dialog>
+<section id="live" hidden><div class="row"><button class="goBack" id="readerTab">‹ Voltar ao chat</button><button class="goBack" id="useActive">Usar conversa ativa</button></div>
+
+<div class="row"><button id="activate">Trazer Claude</button><button id="new">＋ Nova conversa</button></div>
+<div class="row shortcuts"><button id="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M3 10h18"/></svg>Projetos</button>
+<button id="plugins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 4-4m-1 7 4-4M9 4l11 11M11 6l-5 5a5 5 0 0 0 7 7l5-5m-11 4-5 5"/></svg>Plugins</button></div>
+<small id="state" aria-live="polite"></small>
+<div id="canvas"><p id="placeholder">Aguardando a janela do Claude…</p><img hidden id="frame" alt="Janela do Claude no Mac" draggable="false"></div>
+<div class="row" id="tools"><button id="zoom">Zoom 1×</button><button id="up" aria-label="Rolar para cima">↑</button><button id="down" aria-label="Rolar para baixo">↓</button><button id="refresh">Atualizar</button><button id="pause">Pausar</button></div>
+<button id="addWindow">＋ Anexar do iPhone nesta conversa</button><textarea id="composer" rows="2" maxlength="12000" placeholder="Escreva uma mensagem ou o nome do projeto…" aria-label="Rascunho"></textarea>
+<div class="row" id="writing"><button class="primary" id="insert">Inserir</button><button id="paste">Colar pelo Mac</button></div>
+<div id="draftState" role="status" aria-live="polite"></div>
+<p class="explain">Toque no campo dentro da imagem. <b>Colar pelo Mac</b> substitui o que estava copiado no Mac. Para enviar uma mensagem, use a seta do Claude.</p>
+<details><summary>Como usar a janela</summary><p>Deixe a barra lateral do Claude aberta para usar Projetos e Plugins. Se houver mais de um campo de texto, toque no destino dentro da imagem antes de inserir. Amplie com Zoom e arraste para navegar. As setas rolam o conteúdo do Claude no centro da área visível. A janela se atualiza a cada 3 segundos enquanto a aba está visível. Pausar desativa os toques.</p><p>Deixe o Mac acordado, desbloqueado e em local seguro. As ações ficam visíveis no computador. Para anexar, use Anexar do iPhone. Diálogos do sistema e outras janelas ficam fora deste modo.</p></details>
+</section>
+</section>
+<aside id="side" hidden>
+<div class="row"><div class="logo"><b>✳︎</b> HoreClaude <span>0.13</span></div></div>
+<button class="menuItem" id="sideNew"><span class="sideNewLabel">Nova conversa</span></button>
+<button class="menuItem" id="sideActive"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Conversa ativa no Mac</button>
+<div class="row" id="sideHead" hidden><b>Conversas</b></div><div id="sideItems"></div>
+</aside>
+</main>
+<script nonce="NONCE">
+const $=id=>document.getElementById(id);
+let toastTimer;
+function note(s){clearTimeout(toastTimer);$('notice').textContent=s;if(s)toastTimer=setTimeout(()=>note(''),6000)}
+$('notice').onclick=()=>note('');
+let pairing=0,ready=false,live=false,paused=false,busy=false,frame='',receipt=0,zoom=1,epoch=0,rows=[],selected=null,messages=[],timer=0;
+const enabled=WINDOW_ENABLED;
+let ticket='';
+function remember(t) {
+ ticket=t;
+ try { if(t) localStorage.setItem('hc6',t);else localStorage.removeItem('hc6'); } catch {}
+}
+try { ticket=localStorage.getItem('hc6')||'' } catch {}
+
+function draftState(msg='',warn=false){
+ $('draftState').textContent=msg;$('draftState').classList.toggle('warn',warn)
+}
+function blank(){
+ typing(false);
+ pending=null;view='';paint=null;
+ frame='';$('frame').hidden=true;$('frame').removeAttribute('src');$('placeholder').hidden=false;$('placeholder').textContent='Aguardando a janela do Claude…';
+}
+function typing(on){$('typing').classList.toggle('on',!!on);if(on)stream.scrollTop=stream.scrollHeight}
+function reset(){
+ resetChat();
+ draftState();pairing++;resetPair();epoch++;ready=live=false;rows=[];messages=[];selected=null;clearTimeout(timer);blank();$('items').replaceChildren();
+ $('hint').textContent='';$('search').value=$('composer').value='';
+ $('gate').hidden=false;$('app').hidden=$('logout').hidden=true;note('');
+}
+async function api(path,body){
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),body?.files?.length?88000:18000);
+ let res;
+ try{
+ res=await fetch(path,{cache:'no-store',redirect:'error',credentials:'omit',headers:{'X-HoreClaude':'2','Content-Type':'application/json','X-HC-Session':ticket},method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,signal:abort.signal});
+ } finally {clearTimeout(timeout)}
+ let obj=await res.json();
+ if(!res.ok){
+ if(res.status===401){remember('');reset();throw Error('')}
+ throw Error(obj?.error || ({401:'Confirme o acesso neste Mac.',429:'Muitas tentativas. Aguarde cinco minutos.',403:'Use no iPhone a mesma conta do Tailscale conectada neste Mac.',404:'Registro indisponível. Atualize a lista.'}[res.status]||'O Mac não respondeu como esperado.'))}
+ return obj
+}
+function err(e){note(e.message==='Failed to fetch'?'Confira o Tailscale e a conexão com o Mac.':e.message)}
+async function init(){
+ const t=++epoch;
+ try{let data=await api('/list');if(t!==epoch)return;rows=data;ready=true;if(!say.value){say.value=drafts.get(key())||'';resizeSay()}$('gate').hidden=true;$('app').hidden=$('logout').hidden=false;
+ switchTo(false)}catch(e){if(t===epoch){reset();err(e)}}}
+function syncSide(){
+ const wide=matchMedia('(min-width:900px)').matches;
+ $('side').hidden=!wide||!ready;
+ $('sideHead').hidden=!wide||!ready;
+ if(!wide||!ready)return;
+ $('sideItems').replaceChildren();
+ if(rows.length)$('sideItems').append(el('small','RECENTES'));
+ let group='';
+ rows.forEach(item=>{
+   const date=new Date(item.updated);
+   const day=date.toDateString()===new Date().toDateString()?'Hoje':date.toLocaleDateString('pt-BR');
+   if(group!==day){group=day;$('sideItems').append(el('small',day))}
+   const b=el('button','','card');
+   b.append(el('b',item.title),el('span',(item.brief||'').replace(/(\*\*|__|`)/g,'')||item.count+' mensagens'));
+   if(selected?.n===item.n)b.classList.add('selected');
+   b.onclick=()=>chooseChat(item);$('sideItems').append(b)
+ })
+}
+matchMedia('(min-width:900px)').addEventListener('change',syncSide);
+function resetPair(){
+ $('enter').disabled=false;$('enter').textContent='Pedir acesso';$('number').textContent='';
+ $('guidance').textContent='Confira no Mac o número exibido no iPhone. A aprovação vale por até 30 dias neste navegador e aparelho.'
+}
+$('gate').onsubmit=async e=>{
+ e.preventDefault();if($('enter').disabled)return;
+ const round=++pairing;note('');$('enter').disabled=true;$('enter').textContent='Aguardando o Mac…';
+ try{
+ const {key,code}=await api('/pair',{});
+ if(round!==pairing)return;
+ $('number').textContent=code;$('guidance').textContent='Compare este número com o que aparece no Mac. Se forem iguais, clique em Autorizar no Mac.';
+ for(let i=0;i<95&&round===pairing;i++){
+ await new Promise(r=>setTimeout(r,1000));if(round!==pairing)return;
+ const {state,ticket:grant}=await api('/check',{key});if(round!==pairing)return;
+ if(state==='approved'&&grant){remember(grant);await init();return}
+ if(state==='denied')throw Error('Acesso recusado ou sem confirmação no Mac.');
+ if(state!=='waiting')break
+ }
+ throw Error('Pedido expirado. Toque em Pedir acesso novamente.')
+ }catch(e){if(round===pairing)err(e)}finally{if(round===pairing)resetPair()}
+};
+$('logout').onclick=async()=>{try{await api('/logout',{});remember('');reset()}catch(e){note('Não foi possível encerrar a sessão. Reconecte e toque em Sair.')}};
+function switchTo(yes){
+ epoch++;inflight++;clearTimeout(timer);note('');live=yes&&enabled;paused=false;blank();$('pause').textContent='Pausar';
+ document.body.classList.toggle('chat',!live);$('live').hidden=!live;$('mobile').hidden=live;
+ if(live){capture()}else{opening='';menuRows();paintThread();resizeSay();read()}
+ window.scrollTo(0,0)
+}
+// Ao trocar de aba (live→chat), não rolar para o topo se o usuário já estava lendo.
+let refreshing=false,pending=null,view='',paint=null;
+function schedule(delay=3000){clearTimeout(timer);if(ready&&live&&!paused&&!document.hidden)timer=setTimeout(capture,delay)}
+function showStatus(s){$('state').textContent=s}
+// Compare the visible patch before dispatching a touch held during an automatic refresh.
+function patch(body,img){
+ if(!img||!img.naturalWidth)return '';
+ let c=document.createElement('canvas');c.width=c.height=40;
+ let ctx=c.getContext('2d');
+ try{ctx.drawImage(img,Math.round(body.x*img.naturalWidth)-20,Math.round(body.y*img.naturalHeight)-20,40,40,0,0,40,40);
+ return c.toDataURL()}catch{return ''}
+}
+async function capture(){
+ if(!live||paused||!ready||document.hidden)return;
+ if(busy){schedule(350);return}
+ busy=refreshing=true;let t=epoch;
+ try{
+ let a=await api('/frame',{});if(t!==epoch||paused||document.hidden)return;
+ let img=$('frame'),bytes=Uint8Array.from(atob(a.image),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
+ let next=new Image();
+ try{
+  next.src=url;await next.decode();
+  if(t!==epoch||paused||document.hidden)return;
+  img.src=url;await img.decode()
+ }finally{URL.revokeObjectURL(url)}
+ if(t!==epoch||paused||document.hidden)return;
+ view=a.view;paint=next;frame=a.frame;receipt=Date.now();img.hidden=false;$('placeholder').hidden=true;
+ showStatus('MAC_NAME · '+new Date().toLocaleTimeString('pt-BR'));
+ }catch(e){if(t===epoch){opening="";blank();$('placeholder').textContent=e.message||'Atualize a janela.';showStatus('Sem imagem');}return}
+ finally{busy=refreshing=false}
+ if(opening){const cmd=opening;opening='';return act(cmd)}
+ const q=pending;pending=null;
+ if(q&&q.epoch===epoch&&!paused&&!document.hidden){
+  const same=q.view&&q.view===view&&performance.now()-q.when<2400;
+  if(!same||(q.cmd==='tap'&&(!q.pixels||q.pixels!==patch(q.body,paint)))||(q.cmd==='write'&&q.body.text!==$('composer').value)){
+   note('A janela ou o rascunho mudou. Confira antes de tocar de novo.');
+  }else{return act(q.cmd,q.body)}
+ }
+ schedule()
+}
+async function act(cmd,body={}){
+ if(!ready||document.hidden)return;
+ const needs=!['activate','open','new'].includes(cmd);
+ if(needs&&(!live||paused)){note('Toque em Retomar para controlar a janela.');return}
+ if(refreshing&&live){
+   if(pending)return;
+   if(needs&&(!frame||Date.now()-receipt>10000)){showStatus('Carregando a janela…');return}
+   pending={cmd,body,view,epoch,when:performance.now(),pixels:cmd==='tap'?patch(body,paint):''};
+   showStatus('Conferindo a janela…');return
+ }
+ if(busy)return;
+ if(needs&&(!frame||Date.now()-receipt>10000)){
+   showStatus('Atualizando a janela…');capture();return
+ }
+ clearTimeout(timer);busy=true;let t=epoch;note('');
+ if(cmd==='write')draftState('Conferindo o campo no Mac…');
+ if(live)showStatus(cmd==='write'?'Inserindo rascunho…':cmd==='projects'?'Abrindo Projetos…':cmd==='plugins'?'Abrindo Plugins…':'Enviando comando…');
+ const token=frame;frame='';
+ try{
+  const result=await api('/'+cmd,{...body,frame:token});if(t!==epoch)return;
+  if(cmd==='write'){
+    if(result?.verified!==true)throw Error('Sem confirmação do Mac. Confira a imagem antes de repetir.');
+    draftState('Texto conferido no Claude.');
+    if($('composer').value===body.text)$('composer').value=''
+  }
+  if(cmd!=='write')draftState();
+  if(!live||paused){switchTo(true)}else if(cmd==='new'||cmd==='open'){blank()}
+ }catch(e){if(t===epoch){
+    if(cmd==='write')draftState(e.message?.includes('fetch')||e.name==='AbortError'?'Sem resposta do Mac. Confira o campo antes de repetir.':e.message,true);
+    else err(e)
+ }}
+ finally{busy=false;if(t===epoch){showStatus('Atualizando a janela…');schedule(180)}}
+}
+$('frame').onclick=e=>{let r=e.target.getBoundingClientRect();act('tap',{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height})};
+$('activate').onclick=()=>act('activate');$('new').onclick=()=>act('new');
+for(let id of ['projects','plugins'])$(id).onclick=()=>act(id);
+$('composer').oninput=()=>draftState();
+ for(const [id,method] of [['insert','direct'],['paste','paste']]){
+   $(id).onclick=()=>{
+     const text=$('composer').value;
+     if(!text.trim()){$('composer').focus();return}
+     if(method==='paste'&&!confirm('Colar no Claude com ⌘V? Isso substitui o que está copiado no Mac. Se o texto já apareceu, cancele para evitar duplicação.'))return;
+     act('write',{text,method})
+   }
+ }
+$('zoom').onclick=()=>{zoom=zoom%3+1;$('frame').style.width=(zoom*100)+'%';$('zoom').textContent='Zoom '+zoom+'×'};
+for(let k of ['up','down'])$(k).onclick=()=>{let box=$('canvas'),img=$('frame');if(img.hidden)return;act('scroll',{up:k==='up',x:(box.scrollLeft+box.clientWidth/2)/img.clientWidth,y:(box.scrollTop+Math.min(box.clientHeight,img.clientHeight)/2)/img.clientHeight})};
+$('refresh').onclick=()=>{note('');paused=false;$('pause').textContent='Pausar';capture()};
+$('pause').onclick=()=>{pending=null;paused=!paused;$('pause').textContent=paused?'Retomar':'Pausar';if(!paused)capture();else showStatus('Pausado')};
+function el(tag,text,cls){let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+let sending=false,waiting=null,usePaste=false,opening='',loaded='',lastStamp='',inflight=0;
+const activeChat={n:'active',title:'Conversa ativa no Mac'};
+// Rascunhos sobrevivem a recarregar a aba (Safari iOS libera a memória com o teclado/bloqueio).
+const drafts=new Map(JSON.parse((()=>{try{return localStorage.getItem('hcd')||'[]'}catch{return'[]'}})()));
+const saveDrafts=()=>{try{localStorage.setItem('hcd',JSON.stringify([...drafts]))}catch{}};
+const key=()=>selected?.n||'new';
+const say=$('say'),stream=$('stream');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function info(text='',warn=false){
+ $('sendInfo').textContent=text;$('sendInfo').classList.toggle('warn',warn)
+}
+function closeMenu(){if($('drawer').open)$('drawer').close()}
+function resetChat(){
+ incoming=[];preparing=false;renderFiles();$('fileSelect').value='';
+ inflight++;closeMenu();if($('preview').open)$('preview').close();
+ waiting=null;sending=usePaste=false;opening=lastStamp=loaded='';typing(false);
+ drafts.clear();say.value='';$('thread').replaceChildren();$('recent').replaceChildren();
+ $('shot').removeAttribute('src');$('waitText').textContent='';$('topic').textContent='HoreClaude';
+ $('method').setAttribute('aria-pressed','false');$('methodText').textContent='Colar';document.body.classList.remove('chat');info()
+}
+function buttons(){
+ const locked=sending||preparing||!!waiting,has=incoming.length>0;
+ $('releaseWait').hidden=!waiting;
+ $('attach').disabled=locked;$('method').hidden=has;
+ $('send').innerHTML=has?'Conferir':originalArrow;
+ $('send').classList.toggle('prepare',has);
+ $('send').setAttribute('aria-label',has?'Conferir no Claude':'Enviar');
+ $('send').disabled=(!say.value.trim()&&!has)||locked||!enabled||!!(selected&&key()!=='active'&&!selected.link);
+ for(let id of ['menu','fresh','viewMac','goProjects','goPlugins','method'])$(id).disabled=sending||preparing;
+ say.readOnly=sending||!!waiting;
+ $('waitText').hidden=!waiting;
+ $('waitText').textContent=waiting?'Conferindo o envio no histórico do Mac…':'';
+}
+function resizeSay(){say.style.height='auto';say.style.height=Math.min(say.scrollHeight,window.innerHeight*0.28)+'px';buttons()}
+say.oninput=()=>{drafts.set(key(),say.value);saveDrafts();resizeSay();if(!waiting)info()};
+$('method').onclick=()=>{
+ if(!usePaste&&!confirm('Usar ⌘V nos próximos envios desta página? Cada envio por esse método substitui o que estiver copiado no Mac. Toque de novo para desligar.'))return;
+ usePaste=!usePaste;$('method').setAttribute('aria-pressed',String(usePaste));$('methodText').textContent=usePaste?'Colar ativado':'Colar';
+ info(usePaste?'O próximo envio usará a área de transferência do Mac.':'Inserção direta ativada.')
+};
+function menuRows(){
+ const filter=$('search').value.trim().toLowerCase();$('items').replaceChildren();$('recent').replaceChildren();
+ if(rows.length)$('recent').append(el('small','RECENTES'));
+ let group='';const today=new Date(),yesterday=new Date();yesterday.setDate(today.getDate()-1);
+ rows.forEach((item,i)=>{
+   const date=new Date(item.updated);
+   const day=date.toDateString()===today.toDateString()?'Hoje':date.toDateString()===yesterday.toDateString()?'Ontem':date.toLocaleDateString('pt-BR');
+   const hour=date.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+   const brief=(item.brief||'').replace(/(\*\*|__|`)/g,'');
+   const make=()=>{let b=el('button','','card');b.append(el('b',item.title),el('span',(day==='Hoje'?hour:day)+' · '+(brief&&brief!==item.title?brief:item.count+' mensagens')));b.onclick=()=>chooseChat(item);return b};
+   if(i<3)$('recent').append(make());
+   if(!(item.title+' '+brief).toLowerCase().includes(filter))return;
+   if(group!==day){group=day;$('items').append(el('small',group))}
+   $('items').append(make())
+ });
+ $('hint').hidden=!!$('items').childNodes.length;
+ $('hint').textContent=filter?'Nenhuma conversa encontrada.':'Ainda não encontrei conversas locais neste Mac.'
+ syncSide()
+}
+async function reloadRows(){
+ const t=epoch;
+ try{const items=await api('/list');if(t===epoch&&ready){rows=items;menuRows()}}
+ catch(e){if(t===epoch)err(e)}
+}
+function chooseChat(item){
+ if(sending||preparing)return;
+ if(incoming.length){if(!confirm('Descartar os anexos desta seleção?'))return;incoming=[];renderFiles()}
+ if(waiting&&!confirm('O envio ainda não foi confirmado. Sair da conversa? O rascunho será preservado.'))return;
+ drafts.set(key(),say.value);saveDrafts();waiting=null;selected=item;messages=[];loaded=lastStamp='';
+ say.value=drafts.get(key())||'';closeMenu();info();switchTo(false)
+}
+function rich(node,body){
+ // Markdown seguro: blocos de código, listas, títulos, tabelas, citações, negrito/itálico/código inline e links http(s). Nunca renderiza HTML cru.
+ body=body.replace(/\r\n?/g,'\n');
+ for(const [i,part] of body.split('```').entries()){
+   if(i%2){const b=el('pre',part.replace(/^[a-z0-9_-]*\n/i,''));node.append(b);continue}
+   const lines=part.split('\n');
+   let list=null,table=null,para=[];
+   const flush=()=>{if(para.length){node.append(inline(para.join('\n')));para=[]}};
+   const closeTable=()=>{if(table){node.append(table);table=null}};
+   const closeList=()=>{if(list){node.append(list);list=null}};
+   for(const raw of lines){
+     const line=raw.trimEnd();
+     if(!line.trim()){flush();closeTable();closeList();continue}
+     const h=line.match(/^(#{1,4})\s+(.*)/);
+     if(h){flush();closeTable();closeList();const hd=el('h'+Math.min(h[1].length+2,6));hd.append(inline(h[2]));node.append(hd);continue}
+     if(/^(-{3,}|\*{3,})\s*$/.test(line)){flush();closeTable();closeList();node.append(el('hr'));continue}
+     const li=line.match(/^\s*[-*+]\s+(.*)/)||line.match(/^\s*(\d+)[.)]\s+(.*)/);
+     if(li){flush();closeTable();if(!list||list.tag!==(li[2]?'ol':'ul')){closeList();list=el(li[2]?'ol':'ul')}
+       const it=el('li');it.append(inline(li[2]?li[2]:li[1]));list.append(it);continue}
+     if(line.startsWith('|')&&line.endsWith('|')){
+       if(/^\|[\s:-]+\|$/.test(line.replace(/[^\s|:-]/g,''))){flush();closeList();if(!table)table=el('table');continue}
+       if(!table){flush();table=el('table')}
+       const cells=line.slice(1,-1).split('|');
+       const head=!table.rows.length;
+       const tr=el('tr');
+       for(const c of cells){const cell=el(head?'th':'td');cell.append(inline(c.trim()));tr.append(cell)}
+       table.append(tr);continue}
+     closeTable();closeList();
+     if(line.startsWith('> ')){flush();const b=el('blockquote');b.append(inline(line.slice(2)));node.append(b);continue}
+     para.push(line)
+   }
+   flush();closeTable();closeList()
+ }
+}
+function inline(text){
+ const frag=document.createDocumentFragment();
+ for(const [j,p] of text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))/g).entries()){
+   if(!p)continue;
+   if(j%2){
+     if(p.startsWith('**'))frag.append(el('strong',p.slice(2,-2)));
+     else if(p.startsWith('`'))frag.append(el('code',p.slice(1,-1)));
+     else{const m=p.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+       if(m){const a=el('a',m[1]);a.href=m[2];a.target='_blank';a.rel='noopener noreferrer';frag.append(a)}
+       else frag.append(el('em',p.slice(1,-1)))}
+   }else frag.append(document.createTextNode(p))
+ }
+ return frag
+}
+function paintThread(force=false){
+ const box=$('thread'),first=loaded!==key(),near=first||stream.scrollHeight-stream.clientHeight-stream.scrollTop<95;
+ $('topic').textContent=selected?.title||'HoreClaude';
+ $('subtitle').textContent=!enabled?'Só leitura':!selected?'Nova conversa':key()==='active'?'Confirme o destino ao enviar':'Histórico do Mac';
+ $('home').hidden=!!selected;box.hidden=!selected;
+ $('controls').hidden=$('quick').hidden=$('fresh').hidden=$('compose').hidden=!enabled;
+ $('welcome').textContent=enabled?'O que vamos fazer?':'Suas conversas';
+ if(first||force){
+   const frag=document.createDocumentFragment();
+   const last=m=>m===messages[messages.length-1];
+   for(let m of messages){
+     let node=el('article','',m.role);
+     if(m.role==='assistant'){if(last(m)&&!document.hidden)renderAssistantStream(node,m.body);else{node.append(el('small','✳  Claude'));rich(node,m.body)}}
+     else node.textContent=m.body;
+     frag.append(node)
+   }
+   if(selected&&!messages.length)frag.append(el('p',key()==='active'?'Escreva para a conversa que já está aberta no Mac. Confira o destino na prévia.':'Buscando mensagens no Mac…'));
+   box.replaceChildren(frag);loaded=key();
+   if(near)stream.scrollTop=stream.scrollHeight
+ }
+ if(selected&&!selected.link&&key()!=='active'&&enabled)info('Este histórico não tem link para o Claude. Abra a conversa em Janela e escolha Conversa ativa no Mac.');
+ buttons()
+}
+// Efeito de streaming no cliente: o Mac entrega a resposta completa, então revelamos o texto já renderizado em vez de pintar tudo de uma vez.
+function renderAssistantStream(node,body){
+ node.append(el('small','✳  Claude'));rich(node,body);
+ node.classList.add('hcreveal');
+ node.addEventListener('animationend',()=>node.classList.remove('hcreveal'),{once:true});
+ stream.scrollTop=stream.scrollHeight;
+}
+function pollLater(delay=waiting?1100:selected?2300:5200){clearTimeout(timer);if(ready&&!live&&!document.hidden&&!sending)timer=setTimeout(read,delay)}
+async function read(){
+ if(live||!ready||document.hidden||sending)return;
+ const t=epoch,job=++inflight,ok=()=>job===inflight&&t===epoch&&ready&&!live;
+ try{
+   const fresh=await api('/list');if(!ok())return;
+   rows=fresh;menuRows();
+   if(waiting){
+     const w=waiting, matches=[];
+     for(const r of rows.filter(x=>x.count>(w.before.get(x.n)||0)).slice(0,8)){
+       const list=await api('/chat/'+r.n);if(!ok())return;
+       const extra=list.slice(w.before.get(r.n)||0);
+       if(extra.some(m=>m.role==='user'&&(w.text.trim()?m.body.split('📎')[0].trim()===w.text.trim():w.names?.some(n=>m.body.includes(n)))))matches.push({r,list})
+     }
+     if(matches.length===1){
+       const {r,list}=matches[0];waiting=null;typing(false);
+       if(say.value===w.text){say.value='';drafts.delete(key());saveDrafts();if($('composer').value===w.text)$('composer').value=''}
+       else drafts.set(key(),say.value);saveDrafts();
+       selected=r;messages=list;lastStamp='';say.value=drafts.get(key())||'';
+       resizeSay();paintThread(true);info();stream.scrollTop=stream.scrollHeight
+     }else if(Date.now()-w.time>(w.manual?120000:23000)||matches.length>1){
+       waiting=null;typing(false);info('Envio sem confirmação. Confira em Janela antes de repetir.',true);buttons()
+     }else typing(true)
+   }
+   if(selected&&key()!=='active'){
+     const row=rows.find(r=>r.n===key());
+     if(!row){info('Conversa indisponível. Atualize a lista.',true);return}
+     const stamp=key()+'|'+row.count+'|'+row.revision;
+     if(stamp!==lastStamp){
+       const data=await api('/chat/'+key());if(!ok())return;
+       messages=data;lastStamp=stamp;selected=row;paintThread(true);
+       if(!data.length)$('thread').replaceChildren(el('p','Sem texto disponível neste registro.'))
+     }
+   }
+ }catch(e){if(ok())info(e.message||'O Mac não respondeu. Confira o Tailscale.',true)}
+ finally{if(ok())pollLater()}
+}
+function preview(image){
+ const has=incoming.length>0;
+ $('preview').querySelector('p').textContent=has?'Confira o destino. Colar substitui a área de transferência do Mac. As cópias temporárias ficam por 30 minutos com o serviço ativo. Confira os anexos na janela antes de enviar.':'Confira a conversa e os anexos antes de enviar.';
+ $('approveSend').textContent=has?'Colar no Claude':'Enviar aqui';
+ const raw=Uint8Array.from(atob(image),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([raw],{type:'image/jpeg'}));
+ const dialog=$('preview'),pic=$('shot');
+ return new Promise(resolve=>{
+   let allowed=false;
+   const timeout=setTimeout(()=>dialog.close(),22000);
+   dialog.onclose=()=>{clearTimeout(timeout);pic.removeAttribute('src');URL.revokeObjectURL(url);resolve(allowed)};
+   $('approveSend').disabled=true;pic.onload=()=>{$('approveSend').disabled=false};pic.onerror=()=>dialog.close();pic.src=url;
+   $('cancelSend').onclick=()=>dialog.close();$('approveSend').onclick=()=>{allowed=true;dialog.close()};
+   dialog.showModal()
+ })
+}
+async function sendChat(){
+ if(sending||waiting||!enabled||live||!ready||document.hidden||(!incoming.length&&!say.value.trim())||$('send').disabled)return;
+ const text=say.value, t=epoch, n=key(),ok=()=>t===epoch&&ready&&!live&&!document.hidden;
+ sending=true;clearTimeout(timer);inflight++;buttons();say.blur();info('Abrindo a conversa no Mac…');
+ let dispatched=false;
+ try{
+   const current=await api('/list');if(!ok())return;
+   const before=new Map(current.map(r=>[r.n,r.count]));
+   const body={text,n,record:selected?.record||'',method:incoming.length?'files':usePaste?'paste':'direct'};
+   if(n==='new')await api('/new',{});
+   else if(n!=='active')await api('/open',{n,record:body.record});
+   if(!ok())return;
+   if(n!=='active')await wait(820);
+   if(!ok())return;
+   const capture=await api('/frame',{});if(!ok())return;
+   info('Conferindo o destino e a mensagem…');dispatched=true;
+   let res=await api('/send',{...body,frame:capture.frame});if(!ok())return;
+   if(res?.review){
+      dispatched=false;
+      if(!await preview(capture.image)||!ok()){if(ok())info('Envio cancelado. Seu texto continua aqui.');return}
+      dispatched=true;res=await api('/send',{...body,review:res.review,files:incoming});if(!ok())return
+   }
+   if(res?.staged||res?.manual){
+      const names=incoming.map(f=>f.name);
+      waiting={text,before,time:Date.now(),manual:true,names};
+      incoming=[];renderFiles();buttons();
+      dispatched=false;switchTo(true);
+      $('composer').value=text;
+      draftState(res.staged?'Confira os anexos e o texto. Só toque na seta do Claude se tudo estiver correto. Depois volte ao chat.':'Confira o rascunho. Se estiver correto, toque na seta do Claude e volte ao chat.',true);
+      note(res.staged?'Confira se os anexos apareceram no Claude. A colagem não envia a mensagem.':'Confira o texto na janela antes de enviar.');
+      return
+   }
+   if(!res?.pressed)throw Error('Envio sem confirmação. Confira a Janela antes de repetir.');
+   waiting={text,before,time:Date.now()};info();typing(true);stream.scrollTop=stream.scrollHeight
+ }catch(e){if(ok())info(!e.message||e.name==='AbortError'||/fetch/i.test(e.message)?'Sem resposta do Mac. Confira a Janela antes de repetir.':e.message,true)}
+ finally{if(ready){
+   sending=false;buttons();
+   if(!ok()&&dispatched)info('Envio interrompido. Confira o histórico antes de repetir.',true);
+   if(!live)pollLater(500)
+ }}
+}
+$('send').onclick=sendChat;
+$('menu').onclick=()=>{if(!sending){$('search').value='';menuRows();$('drawer').showModal();reloadRows()}};
+$('closeMenu').onclick=closeMenu;$('drawer').onclick=e=>{if(e.target===$('drawer')&&e.clientX>$('drawer').getBoundingClientRect().right)closeMenu()};
+$('reload').onclick=reloadRows;$('search').oninput=menuRows;
+$('signOut').onclick=()=>{closeMenu();$('logout').click()};
+const newChat=()=>chooseChat(null);
+$('menuNew').onclick=$('fresh').onclick=$('sideNew').onclick=newChat;
+$('menuActive').onclick=$('sideActive').onclick=()=>chooseChat(activeChat);
+$('windowTab').onclick=$('viewMac').onclick=()=>{if(!sending){closeMenu();switchTo(true)}};
+$('readerTab').onclick=()=>switchTo(false);
+$('useActive').onclick=()=>chooseChat(activeChat);
+for(const label of ['Projects','Plugins']){
+ const id=label.toLowerCase();
+ for(const prefix of ['menu','go']){
+   const b=$(prefix+label);b.prepend($(id).querySelector('svg').cloneNode(true));
+   b.onclick=()=>{if(!sending&&!busy){closeMenu();opening=id;switchTo(true)}}
+ }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){
+ epoch++;inflight++;clearTimeout(timer);blank();opening='';if($('preview').open)$('preview').close()
+}else if(ready){if(live&&!paused)capture();else if(!live)read()}});
+window.addEventListener('pagehide',reset);window.addEventListener('pageshow',e=>{if(e.persisted)init()});init()
+let incoming=[],preparing=false;
+const originalArrow=$('send').innerHTML;
+function renderFiles(){
+ const box=$('fileTray');box.replaceChildren();
+ for(const [i,file] of incoming.entries()){
+   const b=el('button');b.setAttribute('aria-label','Remover '+file.name);
+   b.append(el('span',file.name),el('b','×'));
+   b.onclick=()=>{if(sending||preparing)return;incoming.splice(i,1);renderFiles();buttons();info()};
+   box.append(b)
+ }
+}
+async function encodePhoto(f){
+ const url=URL.createObjectURL(f);
+ try{
+   const im=new Image();im.src=url;await im.decode();
+   const c=document.createElement('canvas'),scale=Math.min(1,3072/Math.max(im.naturalWidth,im.naturalHeight));
+   c.width=Math.round(im.naturalWidth*scale);c.height=Math.round(im.naturalHeight*scale);
+   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+   return {name:f.name.replace(/\.[^.]+$/,'')+'.jpg',data:c.toDataURL('image/jpeg',.93).split(',')[1]}
+ }catch{throw Error('Não consegui converter a foto. Use JPEG ou PNG.')}
+ finally{URL.revokeObjectURL(url)}
+}
+$('addWindow').onclick=$('attach').onclick=()=>{if(enabled&&!preparing&&!sending)$('fileSelect').click()};
+$('fileSelect').onchange=async()=>{
+ const items=[...$('fileSelect').files];$('fileSelect').value='';if(!items.length||preparing||sending||!ready)return;
+ if(live){
+    if(incoming.length&&!confirm('Substituir a seleção de arquivos do chat?'))return;
+    incoming=[];renderFiles();chooseChat(activeChat);
+    if(live)return;
+    if(!say.value&&$('composer').value){say.value=$('composer').value;resizeSay()}
+ }
+ preparing=true;buttons();info('Preparando anexos…');
+ try{
+   const batch=[...incoming];
+   if(batch.length+items.length>4)throw Error('Selecione até quatro arquivos.');
+   for(const f of items){
+     if(!f.size||f.size>32*1024*1024)throw Error('Escolha um arquivo menor e com conteúdo.');
+     if(/\.(heic|heif|webp)$/i.test(f.name))batch.push(await encodePhoto(f));
+     else{
+        if(!/\.(pdf|docx|xlsx|pptx|txt|md|csv|tsv|json|png|jpg|jpeg)$/i.test(f.name))throw Error('Use PDF, DOCX, XLSX, PPTX, texto, CSV, JSON, JPEG ou PNG.');
+        if(f.size>8388608)throw Error('O limite é de 8 MB por envio.');
+        const data=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(Error('Falha ao abrir o arquivo.'));r.readAsDataURL(f)});
+        batch.push({name:f.name,data})
+     }
+   }
+   if(batch.reduce((s,f)=>s+Math.floor(f.data.replace(/=+$/,'').length*3/4),0)>8388608)throw Error('Os anexos juntos precisam caber em 8 MB.');
+   if(!ready)return;incoming=batch;renderFiles();info('Toque em Conferir para ver o destino no Claude. O envio final é pela seta da janela.')
+ }catch(e){info(e.message,true)}finally{preparing=false;buttons()}
+};
+$('releaseWait').onclick=()=>{waiting=null;typing(false);buttons();info('Confira a conversa antes de repetir o envio.')};
+
+function fitKeyboard(){
+ const v=window.visualViewport;
+ if(!v||v.scale!==1)return;
+ $('mobile').style.setProperty('--visible',v.height+'px');
+ $('mobile').style.setProperty('--shift',v.offsetTop+'px')
+}
+if(window.visualViewport){
+ visualViewport.addEventListener('resize',fitKeyboard);
+ visualViewport.addEventListener('scroll',fitKeyboard);fitKeyboard()
+}
+</script></body></html
