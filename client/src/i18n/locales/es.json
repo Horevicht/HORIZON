@@ -861,7 +861,8 @@
     "rateLimited": "limitado",
     "invalid": "no válido",
     "error": "error",
-    "unchecked": "sin comprobar"
+    "unchecked": "sin comprobar",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analíticas",

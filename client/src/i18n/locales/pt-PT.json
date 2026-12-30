@@ -861,7 +861,8 @@
     "rateLimited": "Taxa limitada",
     "invalid": "inválido",
     "error": "erro",
-    "unchecked": "sem controlo"
+    "unchecked": "sem controlo",
+    "degradedModeWarning": "Modo degradado: poucos fornecedores estão saudáveis agora, por isso o encaminhador só usa modelos já comprovados. Recupera-se sozinho."
   },
   "analytics": {
     "title": "Análise",

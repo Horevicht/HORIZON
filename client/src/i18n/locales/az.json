@@ -861,7 +861,8 @@
     "rateLimited": "sürət məhdudiyyəti",
     "invalid": "etibarsız",
     "error": "səhv",
-    "unchecked": "Nəzarətsiz"
+    "unchecked": "Nəzarətsiz",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analitika",

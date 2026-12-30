@@ -245,4 +245,6 @@ export interface HealthData {
   platforms: HealthPlatform[]
   keys: { id: number; platform: string; status: string; lastCheckedAt: string | null; lastHealthyAt?: string | null; lastHealthError: string | null }[]
   quotaStates: ProviderQuotaState[]
+  /** Server-side degradation state (HoreLLM: surfaced as a visible banner). */
+  degradation?: { state: 'normal' | 'degraded'; ratio: number; healthyProviders: number; totalProviders: number; degradedAt: number | null }
 }

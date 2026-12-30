@@ -861,7 +861,8 @@
     "rateLimited": "معدل محدود",
     "invalid": "غير صالح",
     "error": "خطأ",
-    "unchecked": "غير محدد"
+    "unchecked": "غير محدد",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "التحليلات",

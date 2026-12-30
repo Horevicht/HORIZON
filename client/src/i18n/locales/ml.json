@@ -861,7 +861,8 @@
     "rateLimited": "നിരക്ക്-പരിമിതമായ",
     "invalid": "അസാധുവാണ്",
     "error": "പിശക്",
-    "unchecked": "പരിശോധിക്കാത്തത്"
+    "unchecked": "പരിശോധിക്കാത്തത്",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "അനലിറ്റിക്സ്",

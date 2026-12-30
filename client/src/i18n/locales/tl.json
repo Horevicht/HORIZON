@@ -861,7 +861,8 @@
     "rateLimited": "limitado sa rate",
     "invalid": "hindi wasto",
     "error": "pagkakamali",
-    "unchecked": "hindi napigilan"
+    "unchecked": "hindi napigilan",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analitika",

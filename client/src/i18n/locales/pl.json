@@ -861,7 +861,8 @@
     "rateLimited": "ograniczona stawka",
     "invalid": "nieważne",
     "error": "błąd",
-    "unchecked": "niezaznaczone"
+    "unchecked": "niezaznaczone",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analityka",

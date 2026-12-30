@@ -861,7 +861,8 @@
     "rateLimited": "被限流",
     "invalid": "无效",
     "error": "错误",
-    "unchecked": "未检查"
+    "unchecked": "未检查",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "分析",

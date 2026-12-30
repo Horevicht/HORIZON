@@ -861,7 +861,8 @@
     "rateLimited": "limitado",
     "invalid": "inválido",
     "error": "erro",
-    "unchecked": "não verificado"
+    "unchecked": "não verificado",
+    "degradedModeWarning": "Modo degradado: poucos provedores estão saudáveis agora, então o roteador só usa modelos já comprovados. Ele se recupera sozinho."
   },
   "analytics": {
     "title": "Análises",

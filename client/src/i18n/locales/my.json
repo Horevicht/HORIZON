@@ -861,7 +861,8 @@
     "rateLimited": "နှုန်းကန့်သတ်ထားသော",
     "invalid": "မမှန်ကန်သော",
     "error": "အမှား",
-    "unchecked": "ထိန်းချုပ်မှုမရှိသော"
+    "unchecked": "ထိန်းချုပ်မှုမရှိသော",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "သုံးသပ်ချက်များ",

@@ -861,7 +861,8 @@
     "rateLimited": "ದರ-ಸೀಮಿತ",
     "invalid": "ಅಮಾನ್ಯವಾಗಿದೆ",
     "error": "ದೋಷ",
-    "unchecked": "ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
+    "unchecked": "ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "ಅನಾಲಿಟಿಕ್ಸ್",

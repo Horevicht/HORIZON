@@ -861,7 +861,8 @@
     "rateLimited": "መጠን-የተገደበ",
     "invalid": "ልክ ያልሆነ",
     "error": "ስህተት",
-    "unchecked": "ያልተመረመረ"
+    "unchecked": "ያልተመረመረ",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "የአፈጻጸም",

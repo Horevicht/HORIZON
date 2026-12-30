@@ -861,7 +861,8 @@
     "rateLimited": "oke-oke",
     "invalid": "adịghị mma",
     "error": "mperi",
-    "unchecked": "eleghi anya"
+    "unchecked": "eleghi anya",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Nchịkọta",

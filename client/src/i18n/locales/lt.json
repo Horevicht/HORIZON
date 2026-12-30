@@ -861,7 +861,8 @@
     "rateLimited": "Riboto tarifo",
     "invalid": "neteisinga",
     "error": "Klaida",
-    "unchecked": "nekontroliuojama"
+    "unchecked": "nekontroliuojama",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analizė",

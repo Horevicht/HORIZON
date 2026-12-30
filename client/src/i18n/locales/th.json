@@ -861,7 +861,8 @@
     "rateLimited": "จำกัดอัตรา",
     "invalid": "ไม่ถูกต้อง",
     "error": "ข้อผิดพลาด",
-    "unchecked": "ไม่ได้เลือก"
+    "unchecked": "ไม่ได้เลือก",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "การวิเคราะห์",

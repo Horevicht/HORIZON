@@ -861,7 +861,8 @@
     "rateLimited": "περιορισμένος συντελεστής",
     "invalid": "άκυρο",
     "error": "Σφάλμα",
-    "unchecked": "μη επιλεγμένο"
+    "unchecked": "μη επιλεγμένο",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Ανάλυση",

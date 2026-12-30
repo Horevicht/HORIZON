@@ -861,7 +861,8 @@
     "rateLimited": "обмежений по швидкості",
     "invalid": "недійсний",
     "error": "помилка",
-    "unchecked": "не перевірено"
+    "unchecked": "не перевірено",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Аналітика",

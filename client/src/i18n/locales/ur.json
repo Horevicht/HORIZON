@@ -861,7 +861,8 @@
     "rateLimited": "شرح محدود",
     "invalid": "غلط",
     "error": "غلطی",
-    "unchecked": "غیر نشان زد"
+    "unchecked": "غیر نشان زد",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "تجزیات",

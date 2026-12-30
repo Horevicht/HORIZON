@@ -861,7 +861,8 @@
     "rateLimited": "દર-મર્યાદિત",
     "invalid": "અમાન્ય",
     "error": "ભૂલ",
-    "unchecked": "અનચેક"
+    "unchecked": "અનચેક",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "એનાલિટિક્સ",

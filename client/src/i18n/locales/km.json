@@ -861,7 +861,8 @@
     "rateLimited": "កំណត់អត្រា",
     "invalid": "មិនត្រឹមត្រូវ",
     "error": "កំហុស",
-    "unchecked": "មិនបានត្រួតពិនិត្យ"
+    "unchecked": "មិនបានត្រួតពិនិត្យ",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "វិភាគ",

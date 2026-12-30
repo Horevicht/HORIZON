@@ -861,7 +861,8 @@
     "rateLimited": "Prisbegrenset",
     "invalid": "Ugyldig",
     "error": "feil",
-    "unchecked": "ukontrollert"
+    "unchecked": "ukontrollert",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analyse",

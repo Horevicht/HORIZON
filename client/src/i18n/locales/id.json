@@ -861,7 +861,8 @@
     "rateLimited": "terbatas tarif",
     "invalid": "tidak valid",
     "error": "kesalahan",
-    "unchecked": "tidak dicentang"
+    "unchecked": "tidak dicentang",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Analisis",

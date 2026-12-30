@@ -861,7 +861,8 @@
     "rateLimited": "rate-limited",
     "invalid": "invalid",
     "error": "error",
-    "unchecked": "unchecked"
+    "unchecked": "unchecked",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "agents": {
     "title": "Coding agents",

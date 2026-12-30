@@ -861,7 +861,8 @@
     "rateLimited": "iyaka-iyakantacce",
     "invalid": "mara inganci",
     "error": "kuskure",
-    "unchecked": "ba a bincika ba"
+    "unchecked": "ba a bincika ba",
+    "degradedModeWarning": "Degraded mode: too few providers are healthy right now, so the router only uses proven models. It recovers on its own."
   },
   "analytics": {
     "title": "Bincike",
