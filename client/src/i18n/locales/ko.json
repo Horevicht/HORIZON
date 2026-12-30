@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "일치하는 계정이 없으며 자동 계정 생성이 비활성화되어 있습니다.",
     "oidcErrorFailed": "SSO 로그인에 실패했습니다. 다시 시도하세요.",
     "serverUnreachableNotice": "서버에 연결할 수 없습니다. 이 페이지의 작업은 유지됩니다.",
-    "reauthProxyTitle": "프록시를 변경하려면 비밀번호를 입력하세요"
+    "reauthProxyTitle": "프록시를 변경하려면 비밀번호를 입력하세요",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "추가",

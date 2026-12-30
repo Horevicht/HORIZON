@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Mos keladigan hisob topilmadi va avtomatik hisob yaratish o'chirilgan.",
     "oidcErrorFailed": "Yagona kirish (SSO) amalga oshmadi. Qaytadan urinib ko'ring.",
     "serverUnreachableNotice": "Serverga ulanib bo‘lmadi. Bu sahifadagi ishingiz saqlanadi.",
-    "reauthProxyTitle": "Proksini o‘zgartirish uchun parolingizni kiriting"
+    "reauthProxyTitle": "Proksini o‘zgartirish uchun parolingizni kiriting",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Qo'shish",

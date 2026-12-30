@@ -191,6 +191,23 @@ function AuthForm({
     return <ForgotPasswordForm onBack={() => setShowForgot(false)} onAuthed={onAuthed} />
   }
 
+  // HoreLLM: the dashboard's "reset pin" — only the computer running HoreLLM
+  // can do this (the server rejects anyone else with 403). It puts the login
+  // back to the factory credentials and signs the operator straight in.
+  async function resetAccess() {
+    setBusy(true)
+    setError('')
+    try {
+      const res = await apiFetch<{ token: string }>('/api/auth/reset-default', { method: 'POST' })
+      setToken(res.token)
+      onAuthed()
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <Centered>
       <div className="mb-6 flex items-center gap-2">
@@ -291,13 +308,23 @@ function AuthForm({
               </Button>
             </form>
             {!isSetup && (
-              <button
-                type="button"
-                onClick={() => setShowForgot(true)}
-                className="mt-3 w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {t('auth.forgotPassword')}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShowForgot(true)}
+                  className="mt-3 w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  {t('auth.forgotPassword')}
+                </button>
+                <button
+                  type="button"
+                  onClick={resetAccess}
+                  disabled={busy}
+                  className="mt-2 w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                >
+                  {t('auth.resetAccess')}
+                </button>
+              </>
             )}
           </>
         )}
@@ -367,6 +394,22 @@ function ForgotPasswordForm({ onBack, onAuthed }: { onBack: () => void; onAuthed
     }
   }
 
+  // HoreLLM: the router-style reset — same-machine only, restores the factory
+  // login and signs the operator straight in.
+  async function resetAccess() {
+    setBusy(true)
+    setError('')
+    try {
+      const res = await apiFetch<{ token: string }>('/api/auth/reset-default', { method: 'POST' })
+      setToken(res.token)
+      onAuthed()
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <Centered>
       <div className="mb-6 flex items-center gap-2">
@@ -378,9 +421,18 @@ function ForgotPasswordForm({ onBack, onAuthed }: { onBack: () => void; onAuthed
 
         {step === 'request' && (
           <div className="mt-1 space-y-3">
-            <p className="text-xs text-muted-foreground mb-4">{t('auth.forgotPasswordDescription')}</p>
+            <p className="text-xs text-muted-foreground">{t('auth.resetAccessDescription')}</p>
+            <Button className="w-full" disabled={busy} onClick={resetAccess}>
+              {t('auth.resetAccess')}
+            </Button>
+            <div className="relative flex items-center py-1">
+              <div className="flex-1 border-t" />
+              <span className="px-3 text-[11px] text-muted-foreground">{t('auth.orResetWithCode')}</span>
+              <div className="flex-1 border-t" />
+            </div>
+            <p className="text-xs text-muted-foreground">{t('auth.forgotPasswordDescription')}</p>
             {error && <p className="text-destructive text-xs">{error}</p>}
-            <Button className="w-full" disabled={busy} onClick={requestCode}>
+            <Button variant="outline" className="w-full" disabled={busy} onClick={requestCode}>
               {busy ? t('auth.requestingResetCode') : t('auth.requestResetCode')}
             </Button>
           </div>

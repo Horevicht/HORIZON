@@ -7,7 +7,7 @@ import { resolveProvider } from '../providers/index.js';
 import { setCustomWeights, setRoutingStrategy, setKeySelectionStrategy } from './router.js';
 import { ensureModelInProfiles } from './profile-models.js';
 import { customModelSeed } from './custom-model-seed.js';
-import { createUser, userCount } from './auth.js';
+import { createUser, userCount, seedDefaultHoreAccount, resetToDefaultHoreAccount } from './auth.js';
 import { setDeclarativeOidcConfig } from './oidc.js';
 import {
   SETTING_LICENSE_KEY,
@@ -122,6 +122,11 @@ const oidcSchema = z.object({
 
 const declarativeConfigSchema = z.object({
   admin: adminSchema.optional(),
+  // HoreLLM: the config-file form of the router-style reset pin. `true` puts
+  // the dashboard login back to HoreUser / HorePwd and drops every session on
+  // this boot (same effect as HORERESET=1 or the login-screen button). Remove
+  // it (or set false) after one boot so it stops resetting on every start.
+  resetLogin: z.boolean().optional(),
   oidc: oidcSchema.optional(),
   // Premium license key (freellmapi.co). Same minimum as the dashboard's
   // POST /api/premium/key length gate.
@@ -152,6 +157,8 @@ export interface DeclarativeConfigResult {
   source?: string;
   /** True when the `admin` entry created the first dashboard account. */
   admin: boolean;
+  /** HoreLLM: true when `resetLogin: true` restored the factory login. */
+  resetLogin?: boolean;
   /** True when an `oidc` block configured OIDC dashboard sign-in. */
   oidc?: boolean;
   /** True when a `license` entry was handed to background activation. */
@@ -581,6 +588,12 @@ export function applyDeclarativeConfig(input: unknown, source = 'inline'): Decla
       } else {
         warn('admin: a dashboard account already exists — entry ignored');
       }
+    }
+    // HoreLLM: the config-file form of the reset pin. Runs after `admin` so a
+    // config that carries both ends at the factory login the user asked for.
+    if (parsed.data.resetLogin === true) {
+      const reset = resetToDefaultHoreAccount() ?? (seedDefaultHoreAccount() ? true : null);
+      if (reset) result.resetLogin = true;
     }
     (parsed.data.keys ?? []).forEach((key, i) => {
       const warning = missingKeyWarning(key);

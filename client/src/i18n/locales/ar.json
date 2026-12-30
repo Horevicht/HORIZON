@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "لا يوجد حساب مطابق والإنشاء التلقائي للحسابات معطّل.",
     "oidcErrorFailed": "فشل تسجيل الدخول الموحد. يرجى المحاولة مرة أخرى.",
     "serverUnreachableNotice": "تعذّر الوصول إلى الخادم. يبقى عملك في هذه الصفحة محفوظًا.",
-    "reauthProxyTitle": "أدخل كلمة المرور لتغيير الوكيل"
+    "reauthProxyTitle": "أدخل كلمة المرور لتغيير الوكيل",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "إضافة",

@@ -71,28 +71,37 @@ O painel do HoreLLM usa **usuário e senha** — como o admin de um modem/rotead
 
 ### Reset de acesso (o "botão de reset" do modem)
 
-Esqueceu o usuário ou a senha? Acesse o computador onde o HoreLLM roda e reinicie o servidor com a variável `HORERESET=1` — é o "furinho do reset" do roteador: ele devolve o acesso para `HoreUser` / `HorePwd` e **derruba todas as sessões abertas**.
+Esqueceu o usuário ou a senha? São **três** jeitos — todos devolvem o login para **HoreUser / HorePwd** e **derrubam todas as sessões abertas**, como o reset de um roteador:
+
+**1. Botão no próprio painel (o mais fácil).** Na tela de login, clique em
+**"Resetar acesso (login de fábrica)"** — ou em *Esqueceu a senha?* e use o mesmo
+botão. Só funciona no computador onde o HoreLLM roda (quem está na rede/internet
+recebe "só pode ser feito no próprio computador"). Depois do reset você já entra
+logado; troque a senha.
+
+**2. Flag no servidor (o "furinho do reset").** Reinicie o servidor com `HORERESET=1`
+uma vez:
 
 ```bash
-# pasta do HoreLLM; o servidor é reiniciado com a flag uma única vez
+# pasta do HoreLLM
 HORERESET=1 node server/dist/index.js
 ```
 
-No Docker:
+No Docker: `docker compose run --rm -e HORERESET=1 freellmapi` — ou use o script
+pronto: `bash scripts/horellm-reset-login.sh`.
 
-```bash
-docker compose run --rm -e HORERESET=1 freellmapi
+**3. Arquivo de configuração.** No config declarativo (`FREEAPI_CONFIG_PATH` /
+`FREEAPI_CONFIG_JSON`), coloque `"resetLogin": true` — o servidor aplica o reset
+no boot em que o campo estiver presente. Remova (ou ponha `false`) depois de um
+boot:
+
+```json
+{ "resetLogin": true }
 ```
 
-Ou use o script pronto:
-
-```bash
-bash scripts/horellm-reset-login.sh
-```
-
-Depois de subir com `HORERESET=1`, entre com **HoreUser / HorePwd**, troque a senha e reinicie o servidor **sem** a flag (a flag só precisa valer para a inicialização que faz o reset; se você deixar `HORERESET=1` no ambiente, ele reseta de novo a cada boot).
-
-> O reset só é possível **localmente** (quem tem o servidor). Ele está sempre no código: `server/src/services/auth.ts` (`HORELLM_DEFAULT_USER`, `HORELLM_DEFAULT_PASSWORD`, `seedDefaultHoreAccount`, `resetToDefaultHoreAccount`) e `server/src/index.ts`.
+> Depois de subir com `HORERESET=1` ou `"resetLogin": true`, entre com **HoreUser / HorePwd**, troque a senha e reinicie o servidor **sem** a flag (deixando a flag no ambiente, ele reseta de novo a cada boot).
+>
+> O reset só é possível **localmente** (quem tem o servidor). Ele está sempre no código: `server/src/services/auth.ts` (`HORELLM_DEFAULT_USER`, `HORELLM_DEFAULT_PASSWORD`, `seedDefaultHoreAccount`, `resetToDefaultHoreAccount`), `server/src/index.ts`, `server/src/routes/auth.ts` (`POST /api/auth/reset-default`) e `server/src/services/declarative-config.ts` (`resetLogin`).
 
 ## Estrutura
 

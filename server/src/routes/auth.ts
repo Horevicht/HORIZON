@@ -18,6 +18,10 @@ import {
   clearReauthFailures,
   hashSessionToken,
   sessionReauthenticatedUntilMs,
+  HORELLM_DEFAULT_USER,
+  HORELLM_DEFAULT_PASSWORD,
+  seedDefaultHoreAccount,
+  resetToDefaultHoreAccount,
 } from '../services/auth.js';
 import {
   OIDC_TX_COOKIE_NAME,
@@ -545,4 +549,42 @@ authRouter.post('/reset-password', (req: Request, res: Response) => {
   // may not remember left them locked out after a successful reset (#1477).
   const token = createSession(user.userId);
   res.json({ success: true, token, email: user.email });
+});
+
+// ── HoreLLM: the "reset pin" of the dashboard ───────────────────────────────
+//
+// Like holding a router's reset button: whoever is sitting at the machine that
+// runs HoreLLM can put the login back to the factory credentials
+// (HoreUser / HorePwd) and drop every session. The dashboard exposes this as
+// the "Esqueci a senha" → "Resetar acesso" button on the login screen.
+//
+// Hard requirement: same-machine callers only (loopback socket, no forwarded
+// hop, localhost Host header, same-site). Anyone on the LAN or the internet
+// gets 403 — a reset is a physical-presence action, never a remote one.
+// There is no auth check on purpose: this is what an operator uses when they
+// are locked out, exactly like the router's reset hole (which needs no login).
+authRouter.post('/reset-default', (req: Request, res: Response) => {
+  if (!isSameMachineRequest(req)) {
+    res.status(403).json({
+      error: {
+        message: 'O reset só pode ser feito no próprio computador onde o HoreLLM roda.',
+        type: 'reset_local_only',
+      },
+    });
+    return;
+  }
+  const user = resetToDefaultHoreAccount() ?? (seedDefaultHoreAccount() ? verifyCredentials(HORELLM_DEFAULT_USER, HORELLM_DEFAULT_PASSWORD) : null);
+  if (!user) {
+    res.status(404).json({ error: { message: 'No account found', type: 'not_found' } });
+    return;
+  }
+  // Sign the operator straight in so the next screen is the dashboard.
+  const token = createSession(user.userId);
+  res.json({
+    success: true,
+    token,
+    email: user.email,
+    user: HORELLM_DEFAULT_USER,
+    password: HORELLM_DEFAULT_PASSWORD,
+  });
 });

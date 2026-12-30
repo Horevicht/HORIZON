@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Nenhuma conta correspondente existe e o provisionamento automático está desativado.",
     "oidcErrorFailed": "Falha no login único. Tente novamente.",
     "serverUnreachableNotice": "Não foi possível acessar o servidor. O que está nesta página é mantido.",
-    "reauthProxyTitle": "Digite sua senha para alterar o proxy"
+    "reauthProxyTitle": "Digite sua senha para alterar o proxy",
+    "resetAccess": "Resetar acesso (login de fábrica)",
+    "resetAccessDescription": "Como o botão de reset do roteador: devolve o login para o padrão de fábrica (HoreUser / HorePwd) e derruba todas as sessões. Só funciona neste computador.",
+    "orResetWithCode": "ou redefinir com código"
   },
   "common": {
     "add": "Adicionar",

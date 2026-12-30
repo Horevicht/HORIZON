@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Aucun compte correspondant n'existe et la création automatique est désactivée.",
     "oidcErrorFailed": "L'authentification unique a échoué. Veuillez réessayer.",
     "serverUnreachableNotice": "Impossible de joindre le serveur. Votre travail sur cette page est conservé.",
-    "reauthProxyTitle": "Saisissez votre mot de passe pour modifier le proxy"
+    "reauthProxyTitle": "Saisissez votre mot de passe pour modifier le proxy",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Ajouter",

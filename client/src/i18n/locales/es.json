@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "No existe una cuenta coincidente y la creación automática está desactivada.",
     "oidcErrorFailed": "El inicio de sesión único falló. Inténtalo de nuevo.",
     "serverUnreachableNotice": "No se puede conectar con el servidor. Lo que hay en esta página se conserva.",
-    "reauthProxyTitle": "Introduce tu contraseña para cambiar el proxy"
+    "reauthProxyTitle": "Introduce tu contraseña para cambiar el proxy",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Añadir",

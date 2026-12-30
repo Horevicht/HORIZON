@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Brak pasującego konta, a automatyczne tworzenie kont jest wyłączone.",
     "oidcErrorFailed": "Logowanie jednokrotne nie powiodło się. Spróbuj ponownie.",
     "serverUnreachableNotice": "Brak połączenia z serwerem. Twoja praca na tej stronie zostaje.",
-    "reauthProxyTitle": "Wpisz hasło, aby zmienić serwer proxy"
+    "reauthProxyTitle": "Wpisz hasło, aby zmienić serwer proxy",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Dodaj",

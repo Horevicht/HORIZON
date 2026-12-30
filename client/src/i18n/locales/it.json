@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Non esiste alcun account corrispondente e la creazione automatica è disattivata.",
     "oidcErrorFailed": "Accesso SSO non riuscito. Riprova.",
     "serverUnreachableNotice": "Impossibile raggiungere il server. Il lavoro su questa pagina resta.",
-    "reauthProxyTitle": "Inserisci la password per modificare il proxy"
+    "reauthProxyTitle": "Inserisci la password per modificare il proxy",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Aggiungi",

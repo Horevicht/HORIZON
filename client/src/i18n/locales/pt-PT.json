@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Não existe nenhuma conta correspondente e a criação automática está desativada.",
     "oidcErrorFailed": "O início de sessão único falhou. Tente novamente.",
     "serverUnreachableNotice": "Não é possível contactar o servidor. O que está nesta página é mantido.",
-    "reauthProxyTitle": "Introduza a sua palavra-passe para alterar o proxy"
+    "reauthProxyTitle": "Introduza a sua palavra-passe para alterar o proxy",
+    "resetAccess": "Reiniciar acesso (login de fábrica)",
+    "resetAccessDescription": "Como o botão de reset do router: devolve o login ao padrão de fábrica (HoreUser / HorePwd) e encerra todas as sessões. Só funciona neste computador.",
+    "orResetWithCode": "ou redefinir com código"
   },
   "common": {
     "add": "Adicionar",

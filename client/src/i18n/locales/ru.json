@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Подходящей учётной записи нет, а автоматическое создание отключено.",
     "oidcErrorFailed": "Ошибка единого входа. Попробуйте ещё раз.",
     "serverUnreachableNotice": "Сервер недоступен. Всё на этой странице сохранится.",
-    "reauthProxyTitle": "Введите пароль, чтобы изменить прокси"
+    "reauthProxyTitle": "Введите пароль, чтобы изменить прокси",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Добавить",

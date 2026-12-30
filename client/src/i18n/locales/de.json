@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Es existiert kein passendes Konto und die automatische Kontoerstellung ist deaktiviert.",
     "oidcErrorFailed": "Single Sign-On fehlgeschlagen. Bitte versuche es erneut.",
     "serverUnreachableNotice": "Server nicht erreichbar. Ihre Arbeit auf dieser Seite bleibt erhalten.",
-    "reauthProxyTitle": "Gib dein Passwort ein, um den Proxy zu ändern"
+    "reauthProxyTitle": "Gib dein Passwort ein, um den Proxy zu ändern",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Hinzufügen",

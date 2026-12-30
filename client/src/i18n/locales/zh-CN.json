@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "没有匹配的账号，且自动创建账号已关闭。",
     "oidcErrorFailed": "单点登录失败，请重试。",
     "serverUnreachableNotice": "无法连接服务器。此页上的内容会保留。",
-    "reauthProxyTitle": "输入密码以更改代理"
+    "reauthProxyTitle": "输入密码以更改代理",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "添加",

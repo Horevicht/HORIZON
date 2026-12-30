@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
     "serverUnreachableNotice": "सर्भरसम्म पुग्न सकिएन। यस पृष्ठमा तपाईंको काम सुरक्षित छ।",
-    "reauthProxyTitle": "प्रोक्सी बदल्न आफ्नो पासवर्ड हाल्नुहोस्"
+    "reauthProxyTitle": "प्रोक्सी बदल्न आफ्नो पासवर्ड हाल्नुहोस्",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "थप्नुहोस्",

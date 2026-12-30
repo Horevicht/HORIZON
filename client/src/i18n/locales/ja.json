@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "一致するアカウントがなく、自動アカウント作成も無効になっています。",
     "oidcErrorFailed": "シングルサインオンに失敗しました。もう一度お試しください。",
     "serverUnreachableNotice": "サーバーに接続できません。このページの内容は保持されます。",
-    "reauthProxyTitle": "プロキシを変更するにはパスワードを入力してください"
+    "reauthProxyTitle": "プロキシを変更するにはパスワードを入力してください",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "追加",

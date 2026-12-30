@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
     "serverUnreachableNotice": "സെർവറിൽ എത്താനാകുന്നില്ല. ഈ പേജിലെ നിങ്ങളുടെ ജോലി നിലനിൽക്കും.",
-    "reauthProxyTitle": "പ്രോക്സി മാറ്റാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക"
+    "reauthProxyTitle": "പ്രോക്സി മാറ്റാൻ നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "ചേർക്കുക",

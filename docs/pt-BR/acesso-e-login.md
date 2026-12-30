@@ -47,7 +47,15 @@ computador onde o HoreLLM roda, e um reinício especial devolve o acesso.
 3. **Não mexe** em chaves de provedor, modelos, cotas, configurações nem
    histórico.
 
-**Como fazer** (no computador onde o servidor roda):
+**Como fazer** — três jeitos, todos com o mesmo efeito:
+
+**1. Botão no painel (o mais fácil).** Na tela de login, clique em
+**"Resetar acesso (login de fábrica)"**. Ele também aparece dentro de
+*Esqueceu a senha?*. Só funciona no computador onde o HoreLLM roda: quem chega
+pela rede/internet recebe "só pode ser feito no próprio computador". Depois do
+reset, o painel já abre logado — troque a senha.
+
+**2. Flag no servidor (o "furinho do reset").**
 
 ```bash
 HORERESET=1 node server/dist/index.js
@@ -65,9 +73,17 @@ No Docker:
 docker compose run --rm -e HORERESET=1 freellmapi
 ```
 
+**3. Arquivo de configuração.** No config declarativo (`FREEAPI_CONFIG_PATH` /
+`FREEAPI_CONFIG_JSON`), ponha `"resetLogin": true` — o reset vai no boot em
+que o campo estiver presente. Remova (ou ponha `false`) depois de um boot.
+
+```json
+{ "resetLogin": true }
+```
+
 Depois entre com **HoreUser / HorePwd**, troque a senha e reinicie o servidor
-**sem** `HORERESET=1`. (A flag vale para a inicialização em que está presente;
-se ficar no ambiente, reseta a cada boot.)
+**sem** `HORERESET=1` / sem `resetLogin` (deixando a flag no ambiente, reseta a
+cada boot).
 
 ### Onde o reset está no código
 
@@ -75,6 +91,9 @@ se ficar no ambiente, reseta a cada boot.)
 |---|---|
 | `server/src/services/auth.ts` | `HORELLM_DEFAULT_USER`, `HORELLM_DEFAULT_PASSWORD`, `seedDefaultHoreAccount()`, `resetToDefaultHoreAccount()` |
 | `server/src/index.ts` | No boot: `HORERESET=1` chama o reset; senão, na primeira vez, chama o seed e loga o login |
+| `server/src/routes/auth.ts` | `POST /api/auth/reset-default` — o botão do painel (só mesma máquina → 403 fora) |
+| `server/src/services/declarative-config.ts` | `resetLogin: true` no config declarativo |
+| `client/src/components/auth-gate.tsx` | Botões "Resetar acesso" no login e em "Esqueceu a senha?" |
 | `scripts/horellm-reset-login.sh` | Atalho que sobe o servidor com a flag, espera o reset e encerra |
 
 ## 3. Por que não é um risco?

@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "Không có tài khoản khớp và tính năng tự động tạo tài khoản đang tắt.",
     "oidcErrorFailed": "Đăng nhập một lần thất bại. Vui lòng thử lại.",
     "serverUnreachableNotice": "Không kết nối được máy chủ. Nội dung trên trang này vẫn được giữ.",
-    "reauthProxyTitle": "Nhập mật khẩu để thay đổi proxy"
+    "reauthProxyTitle": "Nhập mật khẩu để thay đổi proxy",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "Thêm",

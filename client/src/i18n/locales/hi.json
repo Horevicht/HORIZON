@@ -71,7 +71,10 @@
     "oidcErrorNoAccount": "कोई मिलान खाता मौजूद नहीं है और स्वचालित खाता निर्माण अक्षम है।",
     "oidcErrorFailed": "सिंगल साइन-ऑन विफल रहा। कृपया पुनः प्रयास करें।",
     "serverUnreachableNotice": "सर्वर तक नहीं पहुँच पा रहे। इस पेज पर आपका काम सुरक्षित है।",
-    "reauthProxyTitle": "प्रॉक्सी बदलने के लिए अपना पासवर्ड डालें"
+    "reauthProxyTitle": "प्रॉक्सी बदलने के लिए अपना पासवर्ड डालें",
+    "resetAccess": "Reset access (factory login)",
+    "resetAccessDescription": "Like the reset button on a router: returns the login to the factory default (HoreUser / HorePwd) and drops all sessions. It only works from this computer.",
+    "orResetWithCode": "or reset with a code"
   },
   "common": {
     "add": "जोड़ें",
