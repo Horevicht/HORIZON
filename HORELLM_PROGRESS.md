@@ -3,6 +3,28 @@
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
 > significativo. Datas no formato ISO (UTC-3 local).
 
+## 2026-12-30 — Reset de acesso: botão no painel + config (2ª rodada)
+
+**Complemento ao pedido do Dr.:** "tem que ter um botão pra isso" — o reset
+também aparece na tela, não só por flag.
+
+**Entregue** — commit `d0d44ff8` (publicado no GitHub):
+
+| Forma | Onde |
+|---|---|
+| **Botão** "Resetar acesso (login de fábrica)" no login + em "Esqueceu a senha?" | `client/src/components/auth-gate.tsx`; `POST /api/auth/reset-default` (só mesma máquina; 403 fora) em `server/src/routes/auth.ts` |
+| **Flag** `HORERESET=1` no boot (já em `1c71b482`) | `server/src/index.ts` |
+| **Arquivo de config** `"resetLogin": true` no config declarativo | `server/src/services/declarative-config.ts` |
+
+O endpoint do botão confere socket loopback + Host localhost + same-site; um
+cliente na LAN ou com `X-Forwarded-For` estranho recebe 403. Depois do reset o
+painel já abre logado (sessão nova), exatamente como o reset de um roteador
+devolve o acesso.
+
+**Testes:** +10 novos (5 server reset-default incl. 403 remoto/Host/Host falso, 3 config resetLogin, 2 client botão). Auth 90 PASS; client 725 PASS; i18n 1493 chaves PASS; builds PASS. App reiniciado em `http://127.0.0.1:3001` e reaberto no navegador — bundle servido contém `reset-default` e o chunk pt-BR com "Resetar acesso".
+
+---
+
 ## 2026-12-30 — Acesso tipo "modem": login padrão + reset (pedido do Dr.)
 
 **Pedido:** painel não deve pedir e-mail; primeiro acesso com usuário
