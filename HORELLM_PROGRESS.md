@@ -3,6 +3,42 @@
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
 > significativo. Datas no formato ISO (UTC-3 local).
 
+## 2026-12-30 — Ciclo final (segurança, evidência, ADRs)
+
+**Fase atual:** 5 (segurança) concluída · 9/10 com evidência de renderização · 7 (docs) parcial.
+
+### Concluído nesta etapa
+
+| Item | Evidência |
+|---|---|
+| Fase 5 — Segurança de dependências | commit `09b01711` — `npm audit fix` limpo lockfile (58 changed / 59 removed / 9 added); **0 vulnerabilidades** (antes: 3 critical / 11 high / 16 moderate). Sem mudança de código-fonte |
+| Revalidação pós-fix | client 722 testes PASS; check:i18n 61 locales PASS; server+client build PASS; rotas 2060 PASS; services 2581 PASS |
+| Evidência de renderização | commit `0132e566` — bundle real (`client/dist`) renderizado em jsdom contra o servidor vivo: tela de criação de conta do HoreLLM, **0 erros de runtime** (`docs/pt-BR/evidencias/dashboard-render.html`) |
+| ADRs | commit `fb44aa1b` — `docs/architecture/decisions/0001-fork-strategy.md` e `0002-human-language-help.md` |
+| App aberto na tela | `open http://127.0.0.1:3001/` executado; servidor responde 200; título "HoreLLM · Unified LLM Router" |
+
+### Problemas que permaneceram sem solução
+
+- **SafariDriver não cria sessão** neste ambiente ("timed out connecting to a
+  Safari instance") — inspeção visual automatizada via WebDriver está
+  BLOCKED. A evidência disponível é a renderização do bundle real em jsdom
+  (acima) + o app aberto no navegador padrão.
+- **Fase 7 (docs) parcial**: guia de funções, auditoria e ADRs existem;
+  faltam guias dedicados de instalação/provedores/modelos/roteamento/
+  compressão/segurança/troubleshooting/desenvolvimento/arquitetura/roadmap.
+- **Fase 3 (Inteligência)**: nenhuma mudança de comportamento do roteador —
+  por decisão (ADR 0001), qualquer mudança de pesos exige teste
+  comparativo antes.
+
+### Próximas ações
+
+1. Fase 7: escrever os guias dedicados em `docs/pt-BR/`.
+2. Fase 3/4: melhorias de inteligência/diagnóstico com testes comparativos.
+3. Identidade visual além das strings (paleta, logo) — hoje é rebrand de
+   texto; o tema oklch continua neutro do upstream.
+
+---
+
 ## 2026-12-30 — Fases 0–6 (em andamento)
 
 **Fase atual:** 6 (identidade + testes) concluída → Fases 7/9/10 restantes.
