@@ -1310,7 +1310,8 @@
     "required": "مورد نیاز",
     "url": "یک URL معتبر وارد کنید که با http:// یا https:// شروع می شود",
     "email": "یک آدرس ایمیل معتبر وارد کنید",
-    "passwordMin": "حداقل کاراکتر {min}"
+    "passwordMin": "حداقل کاراکتر {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "عامل های کدنویسی",

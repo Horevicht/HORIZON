@@ -1310,7 +1310,8 @@
     "required": "Tələb olunur",
     "url": "http:// və ya https:// ilə başlayan etibarlı URL daxil edin",
     "email": "Etibarlı e-poçt ünvanı daxil edin",
-    "passwordMin": "Ən azı {min} personaj"
+    "passwordMin": "Ən azı {min} personaj",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodlaşdırma agentləri",

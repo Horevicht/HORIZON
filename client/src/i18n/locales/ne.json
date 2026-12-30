@@ -1310,7 +1310,8 @@
     "required": "आवश्यक छ",
     "url": "http:// वा https:// सँग सुरु भएको वैध URL प्रविष्ट गर्नुहोस्",
     "email": "वैध इमेल ठेगाना प्रविष्ट गर्नुहोस्",
-    "passwordMin": "कम्तिमा {min} क्यारेक्टरहरू"
+    "passwordMin": "कम्तिमा {min} क्यारेक्टरहरू",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "कोडिङ एजेन्टहरू",

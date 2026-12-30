@@ -1310,7 +1310,8 @@
     "required": "Diperlukan",
     "url": "Masukkan URL yang sah bermula dengan http:// atau https://",
     "email": "Masukkan alamat emel yang sah",
-    "passwordMin": "Sekurang-kurangnya {min} watak"
+    "passwordMin": "Sekurang-kurangnya {min} watak",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Ejen pengekodan",

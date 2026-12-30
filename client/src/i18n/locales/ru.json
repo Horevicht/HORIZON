@@ -1310,7 +1310,8 @@
     "required": "Требуется",
     "url": "Введите действительный URL, начиная с http:// или https://.",
     "email": "Введите действительный адрес электронной почты",
-    "passwordMin": "Минимум символов {min}."
+    "passwordMin": "Минимум символов {min}.",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Агенты программирования",

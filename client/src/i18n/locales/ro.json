@@ -1310,7 +1310,8 @@
     "required": "Obligatoriu",
     "url": "Introdu un URL valid care începe cu http:// sau https://",
     "email": "Introdu o adresă de email validă",
-    "passwordMin": "Cel puțin {min} personaje"
+    "passwordMin": "Cel puțin {min} personaje",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Agenți de codare",

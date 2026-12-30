@@ -1310,7 +1310,8 @@
     "required": "आवश्यक आहे",
     "url": "http:// किंवा https:// ने सुरू होणारे वैध URL प्रविष्ट करा",
     "email": "एक वैध ईमेल पत्ता प्रविष्ट करा",
-    "passwordMin": "किमान {min} वर्ण"
+    "passwordMin": "किमान {min} वर्ण",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "कोडिंग एजंट",

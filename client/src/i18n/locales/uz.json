@@ -1310,7 +1310,8 @@
     "required": "Majburiy",
     "url": "http:// yoki https:// bilan boshlanadigan yaroqli URL kiriting",
     "email": "Yaroqli elektron pochta manzilini kiriting",
-    "passwordMin": "Kamida {min} belgilar"
+    "passwordMin": "Kamida {min} belgilar",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodlash agentlari",

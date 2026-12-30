@@ -1310,7 +1310,8 @@
     "required": "Obrigatório",
     "url": "Introduza uma URL válida começando por http:// ou https://",
     "email": "Insira um endereço de email válido",
-    "passwordMin": "Pelo menos {min} personagens"
+    "passwordMin": "Pelo menos {min} personagens",
+    "userName": "Use um nome de utilizador (letras, números, . _ -) ou um e-mail"
   },
   "agents": {
     "title": "Agentes de programação",

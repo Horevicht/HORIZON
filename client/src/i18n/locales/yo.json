@@ -1310,7 +1310,8 @@
     "required": "Ti beere fun",
     "url": "Tẹ URL to wulo ti o bẹrẹ pẹlu http:// tabi https://",
     "email": "Tẹ adirẹsi imeeli to wulo",
-    "passwordMin": "O kere ju awọn ohun kikọ {min}"
+    "passwordMin": "O kere ju awọn ohun kikọ {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Awọn aṣoju kikọ koodu",

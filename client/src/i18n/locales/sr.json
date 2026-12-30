@@ -1310,7 +1310,8 @@
     "required": "Обавезно",
     "url": "Унесите важећи URL који почиње са хттп:// или хттпс://",
     "email": "Унесите важећу адресу е-поште",
-    "passwordMin": "Најмање {min} знакова"
+    "passwordMin": "Најмање {min} знакова",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Агенти за кодирање",

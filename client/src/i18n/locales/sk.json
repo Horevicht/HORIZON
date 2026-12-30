@@ -1310,7 +1310,8 @@
     "required": "Povinné",
     "url": "Zadajte platný URL začínajúci na http:// alebo https://",
     "email": "Zadajte platnú e-mailovú adresu",
-    "passwordMin": "Aspoň {min} postavy"
+    "passwordMin": "Aspoň {min} postavy",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kódovací agenti",

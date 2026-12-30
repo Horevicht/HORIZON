@@ -1310,7 +1310,8 @@
     "required": "የሚያስፈልግ",
     "url": "የሚሰራ URL ያስገቡ http:// ወይንም https://",
     "email": "ትክክለኛ ኢሜል ያስገቡ",
-    "passwordMin": "ቢያንስ {min} ቁምፊዎች"
+    "passwordMin": "ቢያንስ {min} ቁምፊዎች",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "የኮድ አጻጻፍ ወኪሎች",

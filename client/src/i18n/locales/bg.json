@@ -1310,7 +1310,8 @@
     "required": "Задължително",
     "url": "Въведете валиден URL, започващ с http:// или https://",
     "email": "Въведете валиден имейл адрес",
-    "passwordMin": "Поне {min} герои"
+    "passwordMin": "Поне {min} герои",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Агенти за програмиране",

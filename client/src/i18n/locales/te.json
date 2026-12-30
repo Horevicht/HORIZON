@@ -1310,7 +1310,8 @@
     "required": "అవసరం",
     "url": "చెల్లుబాటు అయ్యే URLని http:// లేదా https://తో ప్రారంభించండి",
     "email": "చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామాను నమోదు చేయండి",
-    "passwordMin": "కనీసం {min} అక్షరాలు"
+    "passwordMin": "కనీసం {min} అక్షరాలు",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "కోడింగ్ ఏజెంట్లు",

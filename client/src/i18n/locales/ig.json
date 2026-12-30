@@ -1310,7 +1310,8 @@
     "required": "Achọrọ",
     "url": "Tinye ezigbo URL malite na http:// ma ọ bụ https://",
     "email": "Tinye adreesị ozi-e bara uru",
-    "passwordMin": "Opekempe mkpụrụedemede {min}"
+    "passwordMin": "Opekempe mkpụrụedemede {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Ndị ejenti koodu",

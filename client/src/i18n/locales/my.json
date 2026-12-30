@@ -1310,7 +1310,8 @@
     "required": "လိုအပ်သည်",
     "url": "URL http:// သို့မဟုတ် https://",
     "email": "မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်ပါ",
-    "passwordMin": "အနည်းဆုံး {min}"
+    "passwordMin": "အနည်းဆုံး {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "ကုဒ်ရေး အေးဂျင့်များ",

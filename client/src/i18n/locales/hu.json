@@ -1310,7 +1310,8 @@
     "required": "Kötelező",
     "url": "Írj be egy érvényes URL http://-vel vagy https://",
     "email": "Írj meg érvényes e-mail címet",
-    "passwordMin": "Legalább {min} karakter"
+    "passwordMin": "Legalább {min} karakter",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kódoló ügynökök",

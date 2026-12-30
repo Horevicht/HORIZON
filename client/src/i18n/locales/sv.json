@@ -1310,7 +1310,8 @@
     "required": "Obligatoriskt",
     "url": "Ange en giltig URL som börjar med http:// eller https://",
     "email": "Ange en giltig e-postadress",
-    "passwordMin": "Åtminstone {min} karaktärer"
+    "passwordMin": "Åtminstone {min} karaktärer",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodningsagenter",

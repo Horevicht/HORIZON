@@ -1310,7 +1310,8 @@
     "required": "ಅಗತ್ಯವಿದೆ",
     "url": "http:// ಅಥವಾ https:// ನೊಂದಿಗೆ ಪ್ರಾರಂಭವಾಗುವ ಮಾನ್ಯವಾದ URL ಅನ್ನು ನಮೂದಿಸಿ",
     "email": "ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ",
-    "passwordMin": "ಕನಿಷ್ಠ {min} ಅಕ್ಷರಗಳು"
+    "passwordMin": "ಕನಿಷ್ಠ {min} ಅಕ್ಷರಗಳು",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "ಕೋಡಿಂಗ್ ಏಜೆಂಟ್‌ಗಳು",

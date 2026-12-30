@@ -107,15 +107,29 @@ describe('AuthGate login identifier', () => {
     expect(container.querySelector('#auth-email-error')).not.toBeNull()
   })
 
-  it('keeps the strict email check when creating the first account', async () => {
+  it('accepts a plain user name (not only an email) when setting up the first login', async () => {
     needsSetup = true
     mount()
     await flush()
-    type('#auth-email', 'desktop@localhost')
+    type('#auth-email', 'HoreUser')
+    type('#auth-password', 'a-long-enough-password')
+    await submit()
+
+    expect(posts).toHaveLength(1)
+    expect(posts[0].url.endsWith('/api/auth/setup')).toBe(true)
+    expect(posts[0].body.email).toBe('HoreUser')
+    expect(container.querySelector('#auth-email-error')).toBeNull()
+  })
+
+  it('still rejects a malformed identifier when setting up the first login', async () => {
+    needsSetup = true
+    mount()
+    await flush()
+    type('#auth-email', 'not a user name!')
     type('#auth-password', 'a-long-enough-password')
     await submit()
 
     expect(posts).toHaveLength(0)
-    expect(container.querySelector('#auth-email-error')?.textContent).toContain('valid email')
+    expect(container.querySelector('#auth-email-error')).not.toBeNull()
   })
 })

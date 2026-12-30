@@ -1371,7 +1371,8 @@
     "required": "Міндетті",
     "url": "http:// немесе https:// деп басталатын жарамды URL енгізіңіз",
     "email": "Жарамды электрондық пошта мекенжайын енгізіңіз",
-    "passwordMin": "Кемінде {min} таңба"
+    "passwordMin": "Кемінде {min} таңба",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "update": {
     "available": "Жаңа нұсқа қолжетімді",

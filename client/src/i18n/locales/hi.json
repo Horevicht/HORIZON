@@ -1310,7 +1310,8 @@
     "required": "आवश्यक",
     "url": "http:// या https:// से शुरू होने वाला वैध URL दर्ज करें",
     "email": "एक वैध ईमेल पता दर्ज करें",
-    "passwordMin": "कम से कम {min} अक्षर"
+    "passwordMin": "कम से कम {min} अक्षर",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "कोडिंग एजेंट",

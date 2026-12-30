@@ -1310,7 +1310,8 @@
     "required": "Erforderlich",
     "url": "Geben Sie ein gültiges URL ein, beginnend mit http:// oder https://",
     "email": "Geben Sie eine gültige E-Mail-Adresse ein",
-    "passwordMin": "Mindestens {min} Zeichen"
+    "passwordMin": "Mindestens {min} Zeichen",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Coding-Agenten",

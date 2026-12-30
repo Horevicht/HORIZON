@@ -1310,7 +1310,8 @@
     "required": "Da ake bukata",
     "url": "Shigar da ingantaccen URL farawa da http:// ko https://",
     "email": "Shigar da ingantaccen adireshin imel",
-    "passwordMin": "Akalla haruffa {min}"
+    "passwordMin": "Akalla haruffa {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Wakilan rubuta kod",

@@ -1310,7 +1310,8 @@
     "required": "必須",
     "url": "http:// または https:// で始まる有効な URL を入力してください",
     "email": "有効なメールアドレスを入力してください",
-    "passwordMin": "少なくとも {min} 文字"
+    "passwordMin": "少なくとも {min} 文字",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "コーディングエージェント",

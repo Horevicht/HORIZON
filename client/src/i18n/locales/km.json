@@ -1310,7 +1310,8 @@
     "required": "ត្រូវការ",
     "url": "បញ្ចូល URL ដែលមានសុពលភាពចាប់ផ្តើមដោយ http:// ឬ https://",
     "email": "បញ្ចូលអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវ",
-    "passwordMin": "យ៉ាងហោចណាស់ {min} តួអក្សរ"
+    "passwordMin": "យ៉ាងហោចណាស់ {min} តួអក្សរ",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "ភ្នាក់ងារសរសេរកូដ",

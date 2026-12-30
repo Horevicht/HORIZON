@@ -1310,7 +1310,8 @@
     "required": "Privaloma",
     "url": "Įveskite galiojančią URL, prasidedančią http:// arba https://",
     "email": "Įveskite galiojantį el. pašto adresą",
-    "passwordMin": "Bent jau {min} veikėjų"
+    "passwordMin": "Bent jau {min} veikėjų",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodavimo agentai",

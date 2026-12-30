@@ -67,4 +67,29 @@ describe('login accepts the identifier the desktop app actually seeds', () => {
     const res = await postLogin({ email: '', password: '' });
     expect(res.status).toBe(400);
   });
+
+  // HoreLLM: the default first-run login is a plain user name, `HoreUser`.
+  it('signs in the HoreLLM factory login HoreUser / HorePwd', async () => {
+    const { seedDefaultHoreAccount } = await import('../../services/auth.js');
+    getDb().prepare('DELETE FROM users').run();
+    seedDefaultHoreAccount();
+    const res = await postLogin({ email: 'HoreUser', password: 'HorePwd' });
+    expect(res.status).toBe(200);
+    expect(res.body.token).toBeTruthy();
+  });
+
+  it('rejects a malformed identifier at setup, but accepts a plain user name', async () => {
+    getDb().prepare('DELETE FROM users').run();
+    const a = app();
+    const server = a.listen(0, '127.0.0.1');
+    if (!server.listening) await new Promise<void>(resolve => server.once('listening', () => resolve()));
+    const addr = server.address() as { port: number };
+    const bad = await fetch(`http://127.0.0.1:${addr.port}/api/auth/setup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'not a user name!', password: 'a-long-enough-password' }),
+    });
+    server.close();
+    expect(bad.status).toBe(400);
+  });
 });

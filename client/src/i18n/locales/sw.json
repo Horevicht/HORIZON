@@ -1310,7 +1310,8 @@
     "required": "Inahitajika",
     "url": "Weka URL halali ukianza na http:// au https://",
     "email": "Weka barua pepe halali",
-    "passwordMin": "Angalau vibambo {min}"
+    "passwordMin": "Angalau vibambo {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Mawakala wa usimbaji",

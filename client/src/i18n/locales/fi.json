@@ -1310,7 +1310,8 @@
     "required": "Vaaditaan",
     "url": "Syötä kelvollinen URL, joka alkaa http:// tai https://",
     "email": "Syötä kelvollinen sähköpostiosoite",
-    "passwordMin": "Vähintään {min} hahmoa"
+    "passwordMin": "Vähintään {min} hahmoa",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Koodausagentit",

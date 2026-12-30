@@ -1310,7 +1310,8 @@
     "required": "ആവശ്യമാണ്",
     "url": "http:// അല്ലെങ്കിൽ https:// എന്നതിൽ ആരംഭിക്കുന്ന സാധുവായ URL നൽകുക",
     "email": "സാധുവായ ഒരു ഇമെയിൽ വിലാസം നൽകുക",
-    "passwordMin": "കുറഞ്ഞത് {min} പ്രതീകങ്ങളെങ്കിലും"
+    "passwordMin": "കുറഞ്ഞത് {min} പ്രതീകങ്ങളെങ്കിലും",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "കോഡിംഗ് ഏജൻ്റുകൾ",

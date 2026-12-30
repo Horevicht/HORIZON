@@ -1310,7 +1310,8 @@
     "required": "ଆବଶ୍ୟକ",
     "url": "http:// କିମ୍ୱା https:// ସହ ଆରମ୍ଭ କରି ଏକ ବୈଧ URL ପ୍ରବେଶ କରନ୍ତୁ",
     "email": "ଏକ ବୈଧ ଇମେଲ୍ ଠିକଣା ପ୍ରବେଶ କରନ୍ତୁ",
-    "passwordMin": "ଅତିକମରେ {min} ବର୍ଣ୍ଣ"
+    "passwordMin": "ଅତିକମରେ {min} ବର୍ଣ୍ଣ",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "କୋଡିଂ ଏଜେଣ୍ଟଗୁଡ଼ିକ",

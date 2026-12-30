@@ -1310,7 +1310,8 @@
     "required": "Diperlukan",
     "url": "Masukkan URL yang valid dimulai dengan http:// atau https://",
     "email": "Masukkan alamat email yang valid",
-    "passwordMin": "Setidaknya karakter {min}"
+    "passwordMin": "Setidaknya karakter {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Agen coding",

@@ -1310,7 +1310,8 @@
     "required": "தேவை",
     "url": "http:// அல்லது https:// உடன் தொடங்கும் சரியான URL ஐ உள்ளிடவும்",
     "email": "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்",
-    "passwordMin": "குறைந்தது {min} எழுத்துகள்"
+    "passwordMin": "குறைந்தது {min} எழுத்துகள்",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "கோடிங் முகவர்கள்",

@@ -1310,7 +1310,8 @@
     "required": "Verplicht",
     "url": "Voer een geldige URL in die begint met http:// of https://",
     "email": "Voer een geldig e-mailadres in",
-    "passwordMin": "Tenminste {min} personages"
+    "passwordMin": "Tenminste {min} personages",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Codeeragenten",

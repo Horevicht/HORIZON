@@ -8,8 +8,8 @@ import { FieldError } from '@/components/ui/field-error'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 import { Label } from '@/components/ui/label'
-import { isEmail } from '@/lib/validate'
 import { useI18n } from '@/i18n'
+import { isLoginIdentifier } from '@/lib/validate'
 import { toast } from '@/lib/toast'
 
 // Matches the server rule (routes/auth.ts zod schema).
@@ -136,14 +136,16 @@ function AuthForm({
 
   // Inline field feedback; the server stays authoritative. Only the setup form
   // enforces the password minimum client-side (an existing password of any
-  // length must still be able to log in). The same goes for the email shape:
-  // the desktop app's hidden account is `desktop@localhost` (no TLD), which
-  // the login route accepts on purpose (server/src/routes/auth.ts), so a
-  // browser tab must be able to submit it after a password reset (#1250).
+  // length must still be able to log in).
+  //
+  // HoreLLM: the login identifier is a user name (default `HoreUser`) or an
+  // email address. Setup accepts the same rule as the server's identifierSchema
+  // (letters, digits, . _ - or an email); login only needs something filled in.
+  // The "email" field name is kept on the wire for upstream compatibility.
   const emailError = !email.trim()
     ? t('validation.required')
-    : isSetup && !isEmail(email)
-      ? t('validation.email')
+    : isSetup && !isLoginIdentifier(email)
+      ? t('validation.userName')
       : null
   const passwordError = !password
     ? t('validation.required')
@@ -237,7 +239,7 @@ function AuthForm({
                 <Label className="text-xs" htmlFor="auth-email">{t('auth.email')}</Label>
                 <Input
                   id="auth-email"
-                  type="email"
+                  type="text"
                   autoComplete="username"
                   autoFocus={!showSso}
                   value={email}
@@ -457,8 +459,8 @@ export function ChangeCredentialsModal({ mode, onClose }: ChangeCredentialsModal
     ? t('validation.required')
     : isPassword && newValue.length < PASSWORD_MIN
       ? t('validation.passwordMin', { min: PASSWORD_MIN })
-      : !isPassword && !isEmail(newValue)
-        ? t('validation.email')
+      : !isPassword && !isLoginIdentifier(newValue)
+        ? t('validation.userName')
         : null
   const currentPwError = !currentPassword ? t('validation.required') : null
   const newValueDescribedBy = attempted && newValueError ? 'cred-new-value-error' : undefined

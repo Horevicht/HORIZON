@@ -23,6 +23,14 @@ export function hashSessionToken(s: string): string {
   return crypto.createHash('sha256').update(s).digest('hex');
 }
 
+// ── HoreLLM: default first-run credentials + hardware-style reset ──────────
+// Like a router admin page: a local HoreLLM install ships with a known default
+// login (HoreUser / HorePwd) so the operator never has to invent an email or
+// remember a password the first time. The user is still free to change both
+// in the dashboard; if they forget, HORERESET restores the defaults.
+export const HORELLM_DEFAULT_USER = 'HoreUser';
+export const HORELLM_DEFAULT_PASSWORD = 'HorePwd';
+
 function sha256(s: string): string {
   return hashSessionToken(s);
 }
@@ -266,6 +274,51 @@ export function resetUserPassword(newPassword: string): SessionUser | null {
   return {
     userId: row.id,
     email: row.email,
+    authSource: 'password',
+    hasLocalPassword: true,
+    reauthenticatedAtMs: null,
+  };
+}
+
+/**
+ * HoreLLM: make sure a first-run account exists.
+ *
+ * A fresh local install has zero users; the stock dashboard then shows the
+ * "create your account" form, which asks for an email — the thing a Home LLM
+ * user should never have to invent. We seed `HoreUser` / `HorePwd` instead,
+ * mirroring a router's factory admin login. Returns true when it created the
+ * account (so the caller can log the default credentials once), false when an
+ * account already exists (the user's own credentials are never touched).
+ *
+ * The "user" is stored in the `email` column: the column is the login
+ * identifier everywhere in the auth stack, and the login route accepts any
+ * non-empty string (see routes/auth.ts loginSchema). No migration needed.
+ */
+export function seedDefaultHoreAccount(): boolean {
+  if (userCount() > 0) return false;
+  createUser(HORELLM_DEFAULT_USER, HORELLM_DEFAULT_PASSWORD);
+  return true;
+}
+
+/**
+ * HoreLLM "hardware reset": put the single account back to the factory login
+ * (HoreUser / HorePwd) and drop every session, exactly like holding a router's
+ * reset pin. Used by the `HORERESET=1` boot flag (and the reset script). The
+ * account row keeps its id; only the login identifier and password change.
+ * Returns the restored user, or null when there was never an account.
+ */
+export function resetToDefaultHoreAccount(): SessionUser | null {
+  const db = getDb();
+  const row = db.prepare('SELECT id FROM users ORDER BY id ASC LIMIT 1').get() as { id: number } | undefined;
+  if (!row) return null;
+  const others = db.prepare('SELECT id FROM users WHERE id != ?').all(row.id) as { id: number }[];
+  for (const o of others) db.prepare('DELETE FROM users WHERE id = ?').run(o.id);
+  db.prepare('UPDATE users SET email = ?, password_hash = ?, has_local_password = 1 WHERE id = ?')
+    .run(normalizeEmail(HORELLM_DEFAULT_USER), hashPassword(HORELLM_DEFAULT_PASSWORD), row.id);
+  db.prepare('DELETE FROM sessions').run();
+  return {
+    userId: row.id,
+    email: normalizeEmail(HORELLM_DEFAULT_USER),
     authSource: 'password',
     hasLocalPassword: true,
     reauthenticatedAtMs: null,

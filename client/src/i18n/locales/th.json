@@ -1310,7 +1310,8 @@
     "required": "จำเป็น",
     "url": "ป้อน URL ที่ถูกต้องโดยขึ้นต้นด้วย http:// หรือ https://",
     "email": "ป้อนที่อยู่อีเมลที่ถูกต้อง",
-    "passwordMin": "อย่างน้อยอักขระ {min}"
+    "passwordMin": "อย่างน้อยอักขระ {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "เอเจนต์เขียนโค้ด",

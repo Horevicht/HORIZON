@@ -1310,7 +1310,8 @@
     "required": "必填",
     "url": "请输入以 http:// 或 https:// 开头的有效 URL",
     "email": "请输入有效的邮箱地址",
-    "passwordMin": "至少 {min} 个字符"
+    "passwordMin": "至少 {min} 个字符",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "编程智能体",

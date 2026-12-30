@@ -1310,7 +1310,8 @@
     "required": "જરૂરી છે",
     "url": "http:// અથવા https:// થી શરૂ થતો માન્ય URL દાખલ કરો",
     "email": "માન્ય ઇમેઇલ સરનામું દાખલ કરો",
-    "passwordMin": "ઓછામાં ઓછા {min} અક્ષરો"
+    "passwordMin": "ઓછામાં ઓછા {min} અક્ષરો",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "કોડિંગ એજન્ટ્સ",

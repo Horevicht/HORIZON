@@ -1310,7 +1310,8 @@
     "required": "Kinakailangan",
     "url": "Maglagay ng valid na URL na nagsisimula sa http:// o https://",
     "email": "Maglagay ng wastong email address",
-    "passwordMin": "Hindi bababa sa {min} mga karakter"
+    "passwordMin": "Hindi bababa sa {min} mga karakter",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Mga coding agent",

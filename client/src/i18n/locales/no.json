@@ -1310,7 +1310,8 @@
     "required": "Påkrevd",
     "url": "Skriv inn en gyldig URL som starter med http:// eller https://",
     "email": "Skriv inn en gyldig e-postadresse",
-    "passwordMin": "I hvert fall {min} karakterer"
+    "passwordMin": "I hvert fall {min} karakterer",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodeagenter",

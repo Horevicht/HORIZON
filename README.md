@@ -56,6 +56,44 @@ node server/dist/index.js
 
 O dashboard fica em `http://localhost:3001` quando o client é servido pelo server (`CLIENT_DIST` / build). Em desenvolvimento, o Vite serve o dashboard em `:5173` e fala com o gateway em `:3001`.
 
+### Login do painel (primeiro acesso)
+
+O painel do HoreLLM usa **usuário e senha** — como o admin de um modem/roteador (Huawei, Intelbras etc.). Não precisa de e-mail.
+
+| Campo | Valor |
+|---|---|
+| **Usuário** | `HoreUser` |
+| **Senha** | `HorePwd` |
+
+- O servidor cria essa conta **sozinho** na primeira vez que inicia com o banco vazio e imprime `[HoreLLM] First-run login: HoreUser / HorePwd` no log.
+- **Troque a senha** depois de entrar (Configurações → Segurança / Alterar senha). O usuário também pode ser trocado (Alterar usuário).
+- Se o banco já tiver uma conta sua, o HoreLLM **não sobrescreve** nada.
+
+### Reset de acesso (o "botão de reset" do modem)
+
+Esqueceu o usuário ou a senha? Acesse o computador onde o HoreLLM roda e reinicie o servidor com a variável `HORERESET=1` — é o "furinho do reset" do roteador: ele devolve o acesso para `HoreUser` / `HorePwd` e **derruba todas as sessões abertas**.
+
+```bash
+# pasta do HoreLLM; o servidor é reiniciado com a flag uma única vez
+HORERESET=1 node server/dist/index.js
+```
+
+No Docker:
+
+```bash
+docker compose run --rm -e HORERESET=1 freellmapi
+```
+
+Ou use o script pronto:
+
+```bash
+bash scripts/horellm-reset-login.sh
+```
+
+Depois de subir com `HORERESET=1`, entre com **HoreUser / HorePwd**, troque a senha e reinicie o servidor **sem** a flag (a flag só precisa valer para a inicialização que faz o reset; se você deixar `HORERESET=1` no ambiente, ele reseta de novo a cada boot).
+
+> O reset só é possível **localmente** (quem tem o servidor). Ele está sempre no código: `server/src/services/auth.ts` (`HORELLM_DEFAULT_USER`, `HORELLM_DEFAULT_PASSWORD`, `seedDefaultHoreAccount`, `resetToDefaultHoreAccount`) e `server/src/index.ts`.
+
 ## Estrutura
 
 ```
@@ -70,6 +108,7 @@ docs/      Documentação (pt-BR própria + upstream preservado)
 ## Documentação
 
 - [Guia de funções em linguagem humana](docs/pt-BR/guia-funcoes.md) — o que cada recurso faz, em português
+- [Acesso ao painel e reset de login](docs/pt-BR/acesso-e-login.md) — HoreUser / HorePwd e o reset
 - [Auditoria do upstream](docs/pt-BR/auditoria-upstream.md) — o que está funcional, testado, parcial
 - [Decisões arquiteturais](docs/architecture/decisions/)
 - [Documentação original do upstream](docs/upstream/README.en.md) e [docs/en/](docs/en/README.md)

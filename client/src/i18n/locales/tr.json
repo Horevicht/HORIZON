@@ -1310,7 +1310,8 @@
     "required": "Gerekli",
     "url": "http:// veya https:// ile başlayan geçerli bir URL girin",
     "email": "Geçerli bir e-posta adresi girin",
-    "passwordMin": "En az {min} karakter"
+    "passwordMin": "En az {min} karakter",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Kodlama ajanları",

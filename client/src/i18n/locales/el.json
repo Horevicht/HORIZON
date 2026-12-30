@@ -1310,7 +1310,8 @@
     "required": "Απαιτείται",
     "url": "Εισαγάγετε μια έγκυρη URL ξεκινώντας με http:// ή https://",
     "email": "Εισαγάγετε μια έγκυρη διεύθυνση email",
-    "passwordMin": "Τουλάχιστον {min} χαρακτήρες"
+    "passwordMin": "Τουλάχιστον {min} χαρακτήρες",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Πράκτορες προγραμματισμού",

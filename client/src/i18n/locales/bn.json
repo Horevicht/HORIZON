@@ -1310,7 +1310,8 @@
     "required": "প্রয়োজন",
     "url": "http:// বা https:// দিয়ে শুরু করে একটি বৈধ URL লিখুন",
     "email": "একটি বৈধ ইমেল ঠিকানা লিখুন",
-    "passwordMin": "অন্তত {min} অক্ষর"
+    "passwordMin": "অন্তত {min} অক্ষর",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "কোডিং এজেন্ট",

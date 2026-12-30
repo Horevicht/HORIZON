@@ -1310,7 +1310,8 @@
     "required": "مطلوب",
     "url": "أدخل URL صالحًا يبدأ بـ http:// أو https://",
     "email": "أدخل عنوان بريد إلكتروني صالحًا",
-    "passwordMin": "أحرف {min} على الأقل"
+    "passwordMin": "أحرف {min} على الأقل",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "وكلاء البرمجة",

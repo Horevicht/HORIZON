@@ -1310,7 +1310,8 @@
     "required": "Obavezno",
     "url": "Unesite valjani URL koji počinje s http:// ili https://",
     "email": "Unesite valjanu e-mail adresu",
-    "passwordMin": "Barem {min} likova"
+    "passwordMin": "Barem {min} likova",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Agenti za kodiranje",

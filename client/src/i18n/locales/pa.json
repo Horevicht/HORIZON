@@ -1310,7 +1310,8 @@
     "required": "ਲੋੜੀਂਦਾ ਹੈ",
     "url": "http:// ਜਾਂ https:// ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਇੱਕ ਵੈਧ URL ਦਾਖਲ ਕਰੋ",
     "email": "ਇੱਕ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ",
-    "passwordMin": "ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ"
+    "passwordMin": "ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "ਕੋਡਿੰਗ ਏਜੰਟ",

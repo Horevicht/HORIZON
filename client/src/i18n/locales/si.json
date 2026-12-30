@@ -1310,7 +1310,8 @@
     "required": "අවශ්යයි",
     "url": "http:// හෝ https:// සමඟින් ආරම්භ වන වලංගු URL ඇතුළත් කරන්න",
     "email": "වලංගු විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළත් කරන්න",
-    "passwordMin": "අවම වශයෙන් {min} අක්ෂර"
+    "passwordMin": "අවම වශයෙන් {min} අක්ෂර",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "කේතන නියෝජිතයන්",

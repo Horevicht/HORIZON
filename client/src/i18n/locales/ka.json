@@ -1310,7 +1310,8 @@
     "required": "საჭირო",
     "url": "შეიყვანეთ სწორი URL დაწყებული http:// ან https://-ით",
     "email": "შეიყვანეთ სწორი ელფოსტის მისამართი",
-    "passwordMin": "მინიმუმ {min} სიმბოლო"
+    "passwordMin": "მინიმუმ {min} სიმბოლო",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "კოდირების აგენტები",

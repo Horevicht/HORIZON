@@ -51,7 +51,9 @@ describe('Dashboard auth (#35)', () => {
   });
 
   it('rejects weak setup credentials', async () => {
-    expect((await call(app, 'POST', '/api/auth/setup', { email: 'bad', password: 'x' })).status).toBe(400);
+    // HoreLLM: the identifier is a user name, not an email — an empty name is
+    // still rejected, and a too-short password stays rejected.
+    expect((await call(app, 'POST', '/api/auth/setup', { email: '', password: 'supersecret' })).status).toBe(400);
     expect((await call(app, 'POST', '/api/auth/setup', { email: 'a@b.com', password: 'short' })).status).toBe(400);
   });
 

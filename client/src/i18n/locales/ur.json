@@ -1310,7 +1310,8 @@
     "required": "درکار ہے۔",
     "url": "http:// یا https:// سے شروع ہونے والا ایک درست URL درج کریں",
     "email": "ایک درست ای میل ایڈریس درج کریں۔",
-    "passwordMin": "کم از کم {min} حروف"
+    "passwordMin": "کم از کم {min} حروف",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "کوڈنگ ایجنٹس",

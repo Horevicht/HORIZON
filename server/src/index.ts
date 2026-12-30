@@ -17,6 +17,12 @@ import { restoreDbBackupIfNeeded, startDbBackupPump } from './lib/db-backup.js';
 import { startBackupScheduler } from './services/backups.js';
 import { startRetentionSweep } from './services/request-retention.js';
 import { userCount } from './services/auth.js';
+import {
+  HORELLM_DEFAULT_USER,
+  HORELLM_DEFAULT_PASSWORD,
+  seedDefaultHoreAccount,
+  resetToDefaultHoreAccount,
+} from './services/auth.js';
 import { generateSetupCode } from './lib/setup-code.js';
 import { warnOnEnvDrift } from './lib/env-drift.js';
 import { warnOnRoutingOverrideDrift } from './services/model-weight-overrides.js';
@@ -66,9 +72,32 @@ async function main() {
     console.log(`[ratelimit] cleared ${expiredCooldowns} expired cooldown${expiredCooldowns === 1 ? '' : 's'}`);
   }
 
+  // HoreLLM: the "router admin" login. Instead of the "create your account"
+  // form on a fresh install, the server seeds a known factory login
+  // (HoreUser / HorePwd) once, and logs it so the operator can't miss it.
+  // The user can change both later in the dashboard; `HORERESET=1` puts the
+  // account back to the factory login (the hardware reset pin).
+  if (process.env.HORERESET === '1') {
+    // A fresh DB has no account to reset — seed the factory login instead, so
+    // HORERESET=1 always leaves HoreUser / HorePwd usable.
+    const reset = resetToDefaultHoreAccount() ?? (seedDefaultHoreAccount() ? true : null);
+    if (reset) {
+      console.log('');
+      console.log(`  [HoreLLM] HORERESET=1: login restored to ${HORELLM_DEFAULT_USER} / ${HORELLM_DEFAULT_PASSWORD}`);
+      console.log('  [HoreLLM] HORERESET takes effect once; remove it and restart to keep your new password.');
+      console.log('');
+    }
+  } else if (seedDefaultHoreAccount()) {
+    console.log('');
+    console.log(`  [HoreLLM] First-run login: ${HORELLM_DEFAULT_USER} / ${HORELLM_DEFAULT_PASSWORD}`);
+    console.log('  [HoreLLM] Change it in the dashboard, or set HORERESET=1 to restore this login later.');
+    console.log('');
+  }
+
   // First-run hardening: when the dashboard is still unclaimed, mint a one-time
-  // setup code and log it. A loopback browser can finish setup without it; a
-  // remote caller must supply it (see routes/auth.ts). Regenerated each boot.
+  // setup code and log it. With the HoreLLM seed above a fresh install already
+  // has an account, so this only fires when the seed was skipped (e.g. an
+  // admin entry in the declarative config claimed the install first).
   if (userCount() === 0) {
     generateSetupCode();
   }

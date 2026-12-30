@@ -40,22 +40,28 @@ export const authRouter = Router();
 // /status, /setup and /login are reachable without a session (bootstrap);
 // /logout and /me validate the token themselves.
 
-// Signing up is the one place the address has to look like an address.
+// HoreLLM: the dashboard login identifier is a user name (default `HoreUser`)
+// or an email address. The field is still called "email" on the wire for
+// compatibility with the upstream API. A single rule validates both shapes:
+// an email-shaped string, OR a plain user name (letters, digits, . _ -).
+// Anything else (empty, spaces, control chars, over-long) is rejected.
+const identifierSchema = z.string().trim().min(1, 'A user name is required').max(254, 'The user name is too long')
+  .refine(v => v.includes('@') ? z.string().email().safeParse(v).success : /^[A-Za-z0-9._-]+$/.test(v),
+    'Use a user name (letters, digits, . _ -) or an email address');
+
+// Signing up is the one place the identifier is checked.
 const signupSchema = z.object({
-  email: z.string().email('A valid email is required'),
+  email: identifierSchema,
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
 
 // Logging in is a lookup, not a registration, so the address is matched rather
 // than validated. The desktop app seeds its hidden account as
 // `desktop@localhost` (server-host.ts), which has no TLD and so could never
-// satisfy z.email() — every login attempt on a desktop install failed with
-// "A valid email is required" before the password was even checked, including
-// the reset-then-sign-in-from-a-browser route suggested in #807. Length rules
-// belong to signup too: an account created under an older policy must still be
-// able to get in.
+// satisfy z.email(). HoreLLM's default login (`HoreUser`) is not an email
+// either, so login accepts any non-empty identifier.
 const loginSchema = z.object({
-  email: z.string().min(1, 'Email is required'),
+  email: z.string().min(1, 'A user name is required'),
   password: z.string().min(1, 'Password is required'),
 });
 
@@ -414,10 +420,12 @@ authRouter.get('/me', (req: Request, res: Response) => {
   });
 });
 
-// Change email (requires active session + current password)
+// Change login identifier (requires active session + current password).
+// HoreLLM: a plain user name is allowed, not only an email (same rule as
+// signup: email-shaped OR letters/digits/._-).
 const changeEmailSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
-  newEmail: z.string().email('A valid email is required'),
+  newEmail: identifierSchema,
 });
 
 authRouter.post('/change-email', (req: Request, res: Response) => {

@@ -1310,7 +1310,8 @@
     "required": "Обов'язковий",
     "url": "Введіть дійсний URL, починаючи з http:// або https://",
     "email": "Введіть дійсну адресу електронної пошти",
-    "passwordMin": "Принаймні {min} символів"
+    "passwordMin": "Принаймні {min} символів",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Агенти для кодування",

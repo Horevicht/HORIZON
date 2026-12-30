@@ -1310,7 +1310,8 @@
     "required": "Bắt buộc",
     "url": "Nhập URL hợp lệ bắt đầu bằng http:// hoặc https://",
     "email": "Nhập địa chỉ email hợp lệ",
-    "passwordMin": "Ít nhất ký tự {min}"
+    "passwordMin": "Ít nhất ký tự {min}",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "Tác nhân lập trình",

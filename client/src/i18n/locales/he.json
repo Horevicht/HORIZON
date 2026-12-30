@@ -1310,7 +1310,8 @@
     "required": "נדרש",
     "url": "הזן URL תקף שמתחיל ב-http:// או https://",
     "email": "הזן כתובת אימייל תקפה",
-    "passwordMin": "לפחות {min} דמויות"
+    "passwordMin": "לפחות {min} דמויות",
+    "userName": "Use a user name (letters, digits, . _ -) or an email address"
   },
   "agents": {
     "title": "סוכני קוד",
