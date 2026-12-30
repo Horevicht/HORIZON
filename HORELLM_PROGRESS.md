@@ -3,6 +3,34 @@
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
 > significativo. Datas no formato ISO (UTC-3 local).
 
+## 2026-12-30 — Fases 0–6 (em andamento)
+
+**Fase atual:** 6 (identidade + testes) concluída → Fases 7/9/10 restantes.
+
+### Concluído nesta etapa
+
+| Item | Evidência |
+|---|---|
+| Identidade HoreLLM no cliente | commit `16022e4c` — título da página, wordmarks de sidebar/auth, subtítulo de updates e strings "Quit" (61 locales + teste) |
+| Modo degradado visível (Fase 4) | commit `e1c9abdd` — banner com contagem de provedores saudáveis |
+| Builds | `npm run build -w client` PASS; `npm run build -w server` PASS (tsc limpo) |
+| Testes do servidor | **PASS** — rotas 191 arquivos/2060 tests; services 168/2581; db+lib 143 arquivos; integração+providers 63/1207; restante 66/1216. Total ≈ **5.861 testes, 0 falhas** |
+| Testes do cliente | **PASS** — 107 arquivos / 722 testes + check:i18n (61 locales, 1489 chaves) |
+| App executando | `node server/dist/index.js` em `http://127.0.0.1:3001` — `/livez` 200, dashboard 200, título "HoreLLM · Unified LLM Router" |
+
+### Problemas encontrados
+
+- **SafariDriver não cria sessão** ("session not created: timed out connecting to a Safari instance") — a inspeção visual automatizada via CDP/WebDriver está BLOCKED neste ambiente; o app foi aberto no navegador padrão com `open` (evidência: servidor responde 200 e a página é servida). Pendente: inspeção visual humana ou mecanismo alternativo.
+- Push intermitente do classifier (resolvido com retries).
+
+### Próximas ações
+
+1. Fase 7: docs pt-BR restantes (instalação, provedores, roteamento, segurança, troubleshooting, arquitetura, roadmap) + decisões arquiteturais.
+2. Fase 5: triagem das 30 vulnerabilidades de dependência (sem `npm audit fix` cego).
+3. Fases 9/10: evidência visual — tentar WebKit/headless alternativo ou pedir inspeção ao usuário.
+
+---
+
 ## 2026-12-30 — Fases 0–2 (concluídas)
 
 **Fase atual:** 2 concluída → 3 (Inteligência) e 9/10 (execução local) pendentes.
