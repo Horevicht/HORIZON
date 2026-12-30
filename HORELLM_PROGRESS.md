@@ -3,6 +3,28 @@
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
 > significativo. Datas no formato ISO (UTC-3 local).
 
+## 2026-12-30 — Acesso tipo "modem": login padrão + reset (pedido do Dr.)
+
+**Pedido:** painel não deve pedir e-mail; primeiro acesso com usuário
+`HoreUser` e senha `HorePwd`; bem explicado no Git; e um "reset" de login
+(analogia: admin de modem/roteador com botão de reset).
+
+**Entregue** — commit `1c71b482` (publicado no GitHub):
+
+| Item | Onde |
+|---|---|
+| Login padrão `HoreUser` / `HorePwd` criado no primeiro boot (banco vazio) | `server/src/services/auth.ts` (`seedDefaultHoreAccount`), `server/src/index.ts` |
+| Reset: `HORERESET=1` restaura o login padrão e derruba sessões | `resetToDefaultHoreAccount`; `scripts/horellm-reset-login.sh` |
+| Identificador = usuário OU e-mail (regra única `[A-Za-z0-9._-]` ou email) | `identifierSchema` no server; `isLoginIdentifier` no client |
+| Docs bem visíveis: README («Login do painel» + «Reset de acesso»), `.env.example`, `docs/pt-BR/acesso-e-login.md` | — |
+| Label "Usuário" e placeholders `HoreUser`/`HorePwd` (pt-BR) + en; 61 locales | `auth.*`, `validation.userName` |
+
+**Testes:** 6 novos (seed/reset unit, login HoreUser, setup malformado rejeitado, client aceita HoreUser e rejeita nome inválido). Server rotas 2064 PASS, auth 82 PASS, client 723 PASS, i18n 1490 chaves PASS, builds OK. Smoke ao vivo no DB novo: login padrão 200 → troca de senha 200 → `HORERESET=1` → padrão 200 e senha antiga 401.
+
+**Nota de segurança:** `HorePwd` é fraco de propósito (como a senha de fábrica do modem) — o doc recomenda trocar após o primeiro login e não expor à LAN/internet antes de trocar.
+
+---
+
 ## 2026-12-30 — Ciclo final (segurança, evidência, ADRs)
 
 **Fase atual:** 5 (segurança) concluída · 9/10 com evidência de renderização · 7 (docs) parcial.
