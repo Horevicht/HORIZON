@@ -60,7 +60,7 @@
     "emailChanged": "បានប្តូរអ៊ីមែលដោយជោគជ័យ។",
     "passwordReset": "បានកំណត់ពាក្យសម្ងាត់ឡើងវិញ។ សូមចូលគណនី។",
     "resetCodeDockerHint": "កំពុងដំណើរការក្នុង Docker មែនទេ? លេខកូដស្ថិតនៅក្នុងកំណត់ហេតុកុងតឺន័រ៖ docker logs <container>។",
-    "desktopSessionFailed": "ផ្ទាំងគ្រប់គ្រងមិនអាចចូលទៅម៉ាស៊ីនមេមូលដ្ឋានបានទេ។ សូមបិទ FreeLLMAPI ហើយបើកវាឡើងវិញ។",
+    "desktopSessionFailed": "ផ្ទាំងគ្រប់គ្រងមិនអាចចូលទៅម៉ាស៊ីនមេមូលដ្ឋានបានទេ។ សូមបិទ HoreLLM ហើយបើកវាឡើងវិញ។",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

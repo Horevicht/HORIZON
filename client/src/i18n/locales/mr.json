@@ -60,7 +60,7 @@
     "emailChanged": "ईमेल यशस्वीरित्या बदलला.",
     "passwordReset": "पासवर्ड रीसेट झाला. कृपया साइन इन करा.",
     "resetCodeDockerHint": "Docker मध्ये चालवत आहात? कोड कंटेनर लॉगमध्ये आहे: docker logs <container>.",
-    "desktopSessionFailed": "डॅशबोर्ड लोकल सर्व्हरमध्ये साइन इन करू शकला नाही. FreeLLMAPI बंद करून पुन्हा उघडा.",
+    "desktopSessionFailed": "डॅशबोर्ड लोकल सर्व्हरमध्ये साइन इन करू शकला नाही. HoreLLM बंद करून पुन्हा उघडा.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

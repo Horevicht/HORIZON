@@ -60,7 +60,7 @@
     "emailChanged": "E-mel berjaya ditukar.",
     "passwordReset": "Kata laluan telah ditetapkan semula. Sila log masuk.",
     "resetCodeDockerHint": "Berjalan dalam Docker? Kod berada dalam log kontena: docker logs <container>.",
-    "desktopSessionFailed": "Papan pemuka tidak dapat log masuk ke pelayan tempatan. Tutup FreeLLMAPI dan buka semula.",
+    "desktopSessionFailed": "Papan pemuka tidak dapat log masuk ke pelayan tempatan. Tutup HoreLLM dan buka semula.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

@@ -60,7 +60,7 @@
     "emailChanged": "மின்னஞ்சல் வெற்றிகரமாக மாற்றப்பட்டது.",
     "passwordReset": "கடவுச்சொல் மீட்டமைக்கப்பட்டது. உள்நுழையவும்.",
     "resetCodeDockerHint": "Docker-இல் இயக்குகிறீர்களா? குறியீடு கண்டெய்னர் பதிவில் உள்ளது: docker logs <container>.",
-    "desktopSessionFailed": "டாஷ்போர்டால் உள்ளூர் சேவையகத்தில் உள்நுழைய முடியவில்லை. FreeLLMAPI-ஐ மூடிவிட்டு மீண்டும் திறக்கவும்.",
+    "desktopSessionFailed": "டாஷ்போர்டால் உள்ளூர் சேவையகத்தில் உள்நுழைய முடியவில்லை. HoreLLM-ஐ மூடிவிட்டு மீண்டும் திறக்கவும்.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

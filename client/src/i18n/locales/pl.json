@@ -60,7 +60,7 @@
     "emailChanged": "E-mail został zmieniony.",
     "passwordReset": "Hasło zresetowane. Zaloguj się ponownie.",
     "resetCodeDockerHint": "Serwer działa w kontenerze Docker? Kod znajduje się w logu kontenera: docker logs <container>.",
-    "desktopSessionFailed": "Panel nie mógł zalogować się do lokalnego serwera. Zamknij FreeLLMAPI i otwórz go ponownie.",
+    "desktopSessionFailed": "Panel nie mógł zalogować się do lokalnego serwera. Zamknij HoreLLM i otwórz go ponownie.",
     "signInWithSso": "Zaloguj się przez {provider}",
     "orContinueWithPassword": "lub kontynuuj przez e-mail",
     "reverifyWithSso": "Potwierdź ponownie przez {provider}",

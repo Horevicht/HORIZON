@@ -60,7 +60,7 @@
     "emailChanged": "Adresse e-mail modifiée avec succès.",
     "passwordReset": "Mot de passe réinitialisé avec succès. Veuillez vous connecter.",
     "resetCodeDockerHint": "Vous utilisez Docker ? Le code se trouve dans le journal du conteneur : docker logs <container>.",
-    "desktopSessionFailed": "Le tableau de bord n'a pas pu se connecter au serveur local. Quittez FreeLLMAPI et rouvrez-le.",
+    "desktopSessionFailed": "Le tableau de bord n'a pas pu se connecter au serveur local. Quittez HoreLLM et rouvrez-le.",
     "signInWithSso": "Se connecter avec {provider}",
     "orContinueWithPassword": "ou continuer par e-mail",
     "reverifyWithSso": "Revérifier avec {provider}",

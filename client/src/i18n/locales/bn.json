@@ -60,7 +60,7 @@
     "emailChanged": "ইমেল সফলভাবে পরিবর্তিত হয়েছে।",
     "passwordReset": "পাসওয়ার্ড রিসেট হয়েছে। সাইন ইন করুন।",
     "resetCodeDockerHint": "Docker-এ চালাচ্ছেন? কোডটি কন্টেইনার লগে আছে: docker logs <container>।",
-    "desktopSessionFailed": "ড্যাশবোর্ড লোকাল সার্ভারে সাইন ইন করতে পারেনি। FreeLLMAPI বন্ধ করে আবার খুলুন।",
+    "desktopSessionFailed": "ড্যাশবোর্ড লোকাল সার্ভারে সাইন ইন করতে পারেনি। HoreLLM বন্ধ করে আবার খুলুন।",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

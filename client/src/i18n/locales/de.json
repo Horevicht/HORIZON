@@ -60,7 +60,7 @@
     "emailChanged": "E-Mail erfolgreich geändert.",
     "passwordReset": "Passwort zurückgesetzt. Bitte melden Sie sich an.",
     "resetCodeDockerHint": "Läuft der Server in Docker? Der Code steht im Container-Log: docker logs <container>.",
-    "desktopSessionFailed": "Das Dashboard konnte sich nicht am lokalen Server anmelden. Beenden Sie FreeLLMAPI und öffnen Sie es erneut.",
+    "desktopSessionFailed": "Das Dashboard konnte sich nicht am lokalen Server anmelden. Beenden Sie HoreLLM und öffnen Sie es erneut.",
     "signInWithSso": "Mit {provider} anmelden",
     "orContinueWithPassword": "oder per E-Mail fortfahren",
     "reverifyWithSso": "Mit {provider} erneut bestätigen",

@@ -60,7 +60,7 @@
     "emailChanged": "Электрондық пошта сәтті өзгертілді.",
     "passwordReset": "Құпиясөз сәтті қалпына келтірілді. Кіріңіз.",
     "resetCodeDockerHint": "Docker ішінде іске қосылған ба? Код контейнер журналында: docker logs <container>.",
-    "desktopSessionFailed": "Басқару тақтасы жергілікті серверге кіре алмады. FreeLLMAPI-ден шығып, оны қайта ашыңыз.",
+    "desktopSessionFailed": "Басқару тақтасы жергілікті серверге кіре алмады. HoreLLM-ден шығып, оны қайта ашыңыз.",
     "signInWithSso": "{provider} арқылы кіру",
     "orContinueWithPassword": "немесе электрондық поштамен жалғастырыңыз",
     "reverifyWithSso": "{provider} арқылы қайта растау",

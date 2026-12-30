@@ -60,7 +60,7 @@
     "emailChanged": "E-mailadres gewijzigd.",
     "passwordReset": "Wachtwoord gereset. Log opnieuw in.",
     "resetCodeDockerHint": "Draait het in Docker? De code staat in de containerlog: docker logs <container>.",
-    "desktopSessionFailed": "Het dashboard kon niet inloggen op de lokale server. Sluit FreeLLMAPI af en open het opnieuw.",
+    "desktopSessionFailed": "Het dashboard kon niet inloggen op de lokale server. Sluit HoreLLM af en open het opnieuw.",
     "signInWithSso": "Inloggen met {provider}",
     "orContinueWithPassword": "of ga verder met e-mail",
     "reverifyWithSso": "Opnieuw verifiëren met {provider}",

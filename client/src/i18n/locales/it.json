@@ -60,7 +60,7 @@
     "emailChanged": "Email modificata con successo.",
     "passwordReset": "Password reimpostata con successo. Accedi di nuovo.",
     "resetCodeDockerHint": "Usi Docker? Il codice è nel log del container: docker logs <container>.",
-    "desktopSessionFailed": "La dashboard non è riuscita ad accedere al server locale. Chiudi FreeLLMAPI e riaprilo.",
+    "desktopSessionFailed": "La dashboard non è riuscita ad accedere al server locale. Chiudi HoreLLM e riaprilo.",
     "signInWithSso": "Accedi con {provider}",
     "orContinueWithPassword": "oppure continua con l'email",
     "reverifyWithSso": "Verifica di nuovo con {provider}",

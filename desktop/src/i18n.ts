@@ -33,7 +33,7 @@ const STRINGS: Record<NativeLocale, Strings> = {
     showInDock: 'Show in Dock',
     openLogs: 'Open Logs Folder',
     openBackups: 'Open Backups Folder',
-    quitApp: 'Quit FreeLLMAPI',
+    quitApp: 'Quit HoreLLM',
     running: 'running',
     requestsToday: 'Requests today',
     tokensToday: 'Tokens today',

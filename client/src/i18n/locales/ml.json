@@ -60,7 +60,7 @@
     "emailChanged": "ഇമെയിൽ വിജയകരമായി മാറ്റി.",
     "passwordReset": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്തു. സൈൻ ഇൻ ചെയ്യുക.",
     "resetCodeDockerHint": "Docker-ൽ പ്രവർത്തിപ്പിക്കുകയാണോ? കോഡ് കണ്ടെയ്നർ ലോഗിലുണ്ട്: docker logs <container>.",
-    "desktopSessionFailed": "ഡാഷ്‌ബോർഡിന് ലോക്കൽ സെർവറിൽ സൈൻ ഇൻ ചെയ്യാനായില്ല. FreeLLMAPI അടച്ച് വീണ്ടും തുറക്കുക.",
+    "desktopSessionFailed": "ഡാഷ്‌ബോർഡിന് ലോക്കൽ സെർവറിൽ സൈൻ ഇൻ ചെയ്യാനായില്ല. HoreLLM അടച്ച് വീണ്ടും തുറക്കുക.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

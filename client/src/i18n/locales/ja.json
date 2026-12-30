@@ -60,7 +60,7 @@
     "emailChanged": "メールアドレスを変更しました。",
     "passwordReset": "パスワードをリセットしました。ログインしてください。",
     "resetCodeDockerHint": "Docker で実行中ですか？コードはコンテナのログにあります: docker logs <container>",
-    "desktopSessionFailed": "ダッシュボードがローカルサーバーにサインインできませんでした。FreeLLMAPI を終了して開き直してください。",
+    "desktopSessionFailed": "ダッシュボードがローカルサーバーにサインインできませんでした。HoreLLM を終了して開き直してください。",
     "signInWithSso": "{provider} でサインイン",
     "orContinueWithPassword": "またはメールで続行",
     "reverifyWithSso": "{provider} で再確認",

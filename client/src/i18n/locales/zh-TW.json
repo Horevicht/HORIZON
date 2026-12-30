@@ -60,7 +60,7 @@
     "emailChanged": "電子郵件已成功變更。",
     "passwordReset": "密碼已重設，請重新登入。",
     "resetCodeDockerHint": "在 Docker 中執行？重設碼在容器日誌中：docker logs <container>",
-    "desktopSessionFailed": "儀表板無法登入本機伺服器。請結束 FreeLLMAPI 並重新開啟。",
+    "desktopSessionFailed": "儀表板無法登入本機伺服器。請結束 HoreLLM 並重新開啟。",
     "signInWithSso": "使用 {provider} 登入",
     "orContinueWithPassword": "或使用電子郵件密碼登入",
     "reverifyWithSso": "使用 {provider} 重新驗證",

@@ -60,7 +60,7 @@
     "emailChanged": "تم تغيير البريد الإلكتروني بنجاح.",
     "passwordReset": "تمت إعادة تعيين كلمة المرور. يرجى تسجيل الدخول.",
     "resetCodeDockerHint": "هل تعمل داخل Docker؟ الرمز موجود في سجل الحاوية: docker logs <container>.",
-    "desktopSessionFailed": "تعذّر على لوحة التحكم تسجيل الدخول إلى الخادم المحلي. أغلق FreeLLMAPI ثم افتحه من جديد.",
+    "desktopSessionFailed": "تعذّر على لوحة التحكم تسجيل الدخول إلى الخادم المحلي. أغلق HoreLLM ثم افتحه من جديد.",
     "signInWithSso": "تسجيل الدخول باستخدام {provider}",
     "orContinueWithPassword": "أو المتابعة بالبريد الإلكتروني",
     "reverifyWithSso": "إعادة التحقق باستخدام {provider}",

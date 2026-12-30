@@ -60,7 +60,7 @@
     "emailChanged": "Đã đổi e-mail thành công.",
     "passwordReset": "Đã đặt lại mật khẩu. Vui lòng đăng nhập.",
     "resetCodeDockerHint": "Đang chạy trong Docker? Mã nằm trong nhật ký của container: docker logs <container>.",
-    "desktopSessionFailed": "Bảng điều khiển không thể đăng nhập vào máy chủ cục bộ. Hãy thoát FreeLLMAPI và mở lại.",
+    "desktopSessionFailed": "Bảng điều khiển không thể đăng nhập vào máy chủ cục bộ. Hãy thoát HoreLLM và mở lại.",
     "signInWithSso": "Đăng nhập bằng {provider}",
     "orContinueWithPassword": "hoặc tiếp tục bằng email",
     "reverifyWithSso": "Xác minh lại bằng {provider}",

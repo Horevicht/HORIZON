@@ -60,7 +60,7 @@
     "emailChanged": "E-mail alterado com sucesso.",
     "passwordReset": "Palavra-passe reposta. Inicie sessão.",
     "resetCodeDockerHint": "Está a usar Docker? O código está no registo do contentor: docker logs <container>.",
-    "desktopSessionFailed": "O painel não conseguiu iniciar sessão no servidor local. Feche o FreeLLMAPI e volte a abri-lo.",
+    "desktopSessionFailed": "O painel não conseguiu iniciar sessão no servidor local. Feche o HoreLLM e volte a abri-lo.",
     "signInWithSso": "Iniciar sessão com {provider}",
     "orContinueWithPassword": "ou continuar com e-mail",
     "reverifyWithSso": "Voltar a verificar com {provider}",

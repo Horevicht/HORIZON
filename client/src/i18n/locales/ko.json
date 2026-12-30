@@ -60,7 +60,7 @@
     "emailChanged": "이메일이 변경되었습니다.",
     "passwordReset": "비밀번호가 재설정되었습니다. 로그인해 주세요.",
     "resetCodeDockerHint": "Docker에서 실행 중인가요? 코드는 컨테이너 로그에 있습니다: docker logs <container>",
-    "desktopSessionFailed": "대시보드가 로컬 서버에 로그인하지 못했습니다. FreeLLMAPI를 종료한 뒤 다시 여세요.",
+    "desktopSessionFailed": "대시보드가 로컬 서버에 로그인하지 못했습니다. HoreLLM를 종료한 뒤 다시 여세요.",
     "signInWithSso": "{provider}(으)로 로그인",
     "orContinueWithPassword": "또는 이메일로 계속",
     "reverifyWithSso": "{provider}(으)로 다시 인증",

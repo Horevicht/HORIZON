@@ -60,7 +60,7 @@
     "emailChanged": "E-mailen er skiftet.",
     "passwordReset": "Adgangskoden er nulstillet. Log ind.",
     "resetCodeDockerHint": "Kører du i Docker? Koden står i containerloggen: docker logs <container>.",
-    "desktopSessionFailed": "Dashboardet kunne ikke logge ind på den lokale server. Afslut FreeLLMAPI, og åbn det igen.",
+    "desktopSessionFailed": "Dashboardet kunne ikke logge ind på den lokale server. Afslut HoreLLM, og åbn det igen.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

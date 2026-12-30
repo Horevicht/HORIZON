@@ -60,7 +60,7 @@
     "emailChanged": "邮箱修改成功。",
     "passwordReset": "密码重置成功，请重新登录。",
     "resetCodeDockerHint": "在 Docker 中运行？重置码在容器日志中：docker logs <container>",
-    "desktopSessionFailed": "控制台无法登录本地服务器。请退出 FreeLLMAPI 并重新打开。",
+    "desktopSessionFailed": "控制台无法登录本地服务器。请退出 HoreLLM 并重新打开。",
     "signInWithSso": "使用 {provider} 登录",
     "orContinueWithPassword": "或使用邮箱密码登录",
     "reverifyWithSso": "使用 {provider} 重新验证",

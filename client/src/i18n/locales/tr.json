@@ -60,7 +60,7 @@
     "emailChanged": "E-posta değiştirildi.",
     "passwordReset": "Şifre sıfırlandı. Lütfen giriş yapın.",
     "resetCodeDockerHint": "Docker içinde mi çalışıyor? Kod konteyner günlüğündedir: docker logs <container>.",
-    "desktopSessionFailed": "Kontrol paneli yerel sunucuya giriş yapamadı. FreeLLMAPI uygulamasını kapatıp yeniden açın.",
+    "desktopSessionFailed": "Kontrol paneli yerel sunucuya giriş yapamadı. HoreLLM uygulamasını kapatıp yeniden açın.",
     "signInWithSso": "{provider} ile oturum aç",
     "orContinueWithPassword": "veya e-posta ile devam et",
     "reverifyWithSso": "{provider} ile yeniden doğrula",

@@ -60,7 +60,7 @@
     "emailChanged": "ელფოსტა წარმატებით შეიცვალა.",
     "passwordReset": "პაროლი აღდგა. გთხოვთ, შედით.",
     "resetCodeDockerHint": "Docker-ში მუშაობთ? კოდი კონტეინერის ჟურნალშია: docker logs <container>.",
-    "desktopSessionFailed": "პანელმა ლოკალურ სერვერზე შესვლა ვერ შეძლო. დახურეთ FreeLLMAPI და ხელახლა გახსენით.",
+    "desktopSessionFailed": "პანელმა ლოკალურ სერვერზე შესვლა ვერ შეძლო. დახურეთ HoreLLM და ხელახლა გახსენით.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",

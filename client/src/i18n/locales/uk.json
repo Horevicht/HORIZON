@@ -60,7 +60,7 @@
     "emailChanged": "E-mail успішно змінено.",
     "passwordReset": "Пароль скинуто. Увійдіть знову.",
     "resetCodeDockerHint": "Використовуєте Docker? Код знаходиться в лозі контейнера: docker logs <container>.",
-    "desktopSessionFailed": "Панель керування не змогла увійти на локальний сервер. Закрийте FreeLLMAPI і відкрийте його знову.",
+    "desktopSessionFailed": "Панель керування не змогла увійти на локальний сервер. Закрийте HoreLLM і відкрийте його знову.",
     "signInWithSso": "Увійти через {provider}",
     "orContinueWithPassword": "або продовжити через email",
     "reverifyWithSso": "Підтвердити через {provider}",

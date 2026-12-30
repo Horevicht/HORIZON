@@ -60,7 +60,7 @@
     "emailChanged": "E-pochta muvaffaqiyatli o'zgartirildi.",
     "passwordReset": "Parol tiklandi. Iltimos, kiring.",
     "resetCodeDockerHint": "Docker ichida ishlayaptimi? Kod konteyner jurnalida: docker logs <container>.",
-    "desktopSessionFailed": "Boshqaruv paneli lokal serverga kira olmadi. FreeLLMAPI dasturini yopib, qayta oching.",
+    "desktopSessionFailed": "Boshqaruv paneli lokal serverga kira olmadi. HoreLLM dasturini yopib, qayta oching.",
     "signInWithSso": "{provider} orqali kirish",
     "orContinueWithPassword": "yoki email bilan davom eting",
     "reverifyWithSso": "{provider} orqali qayta tasdiqlash",

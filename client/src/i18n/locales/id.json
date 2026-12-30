@@ -60,7 +60,7 @@
     "emailChanged": "E-mail berhasil diubah.",
     "passwordReset": "Kata sandi telah direset. Silakan masuk.",
     "resetCodeDockerHint": "Menjalankan di Docker? Kode ada di log container: docker logs <container>.",
-    "desktopSessionFailed": "Dasbor tidak dapat masuk ke server lokal. Tutup FreeLLMAPI lalu buka lagi.",
+    "desktopSessionFailed": "Dasbor tidak dapat masuk ke server lokal. Tutup HoreLLM lalu buka lagi.",
     "signInWithSso": "Masuk dengan {provider}",
     "orContinueWithPassword": "atau lanjutkan dengan email",
     "reverifyWithSso": "Verifikasi ulang dengan {provider}",
