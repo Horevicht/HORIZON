@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "ਮਾਡਲ",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ਖੇਡ ਦਾ ਮੈਦਾਨ",
-    "keys": "ਕੁੰਜੀਆਂ",
-    "analytics": "ਵਿਸ਼ਲੇਸ਼ਣ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "ਪ੍ਰੀਮੀਅਮ",
     "upgrade": "ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
     "settings": "ਸੈਟਿੰਗਾਂ",
@@ -15,9 +15,11 @@
     "switchToChinese": "ਚੀਨੀ ਵਿੱਚ ਬਦਲੋ",
     "switchToEnglish": "ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਬਦਲੋ",
     "modelsMenu": "ਮਾਡਲ ਕਿਸਮਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
-    "agents": "ਏਜੰਟ",
+    "agents": "HoreAgents",
     "logs": "ਲੌਗ",
-    "analyticsMenu": "ਵਿਸ਼ਲੇਸ਼ਣ ਪੰਨੇ"
+    "analyticsMenu": "ਵਿਸ਼ਲੇਸ਼ਣ ਪੰਨੇ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ",

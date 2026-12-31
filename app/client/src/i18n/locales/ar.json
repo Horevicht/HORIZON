@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "نماذج",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ملعب",
-    "keys": "مفاتيح",
-    "analytics": "التحليلات",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "ترقية",
     "settings": "الإعدادات",
@@ -15,9 +15,11 @@
     "switchToChinese": "التبديل إلى الصينية",
     "switchToEnglish": "التبديل إلى اللغة الإنجليزية",
     "modelsMenu": "تصفح أنواع النماذج",
-    "agents": "الوكلاء",
+    "agents": "HoreAgents",
     "logs": "السجلات",
-    "analyticsMenu": "صفحات التحليلات"
+    "analyticsMenu": "صفحات التحليلات",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "أنشئ حسابك",

@@ -1,11 +1,11 @@
 {
   "nav": {
-    "models": "Модельдер",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Сынақ алаңы",
-    "keys": "Кілттер",
-    "agents": "Агенттер",
-    "analytics": "Аналитика",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "agents": "HoreAgents",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Жаңарту",
     "settings": "Баптаулар",
@@ -17,7 +17,9 @@
     "switchToEnglish": "Ағылшын тіліне ауысу",
     "modelsMenu": "Модель түрлерін қарау",
     "logs": "Журналдар",
-    "analyticsMenu": "Аналитика беттері"
+    "analyticsMenu": "Аналитика беттері",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Тіркелгіңізді жасаңыз",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "मॉडेल्स",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "खेळाचे मैदान",
-    "keys": "कळा",
-    "analytics": "विश्लेषण",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "प्रीमियम",
     "upgrade": "अपग्रेड करा",
     "settings": "सेटिंग्ज",
@@ -15,9 +15,11 @@
     "switchToChinese": "चीनी वर स्विच करा",
     "switchToEnglish": "इंग्रजीवर स्विच करा",
     "modelsMenu": "मॉडेल प्रकार ब्राउझ करा",
-    "agents": "एजंट",
+    "agents": "HoreAgents",
     "logs": "लॉग",
-    "analyticsMenu": "विश्लेषण पृष्ठे"
+    "analyticsMenu": "विश्लेषण पृष्ठे",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "तुमचे खाते तयार करा",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Mifano",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Uwanja wa michezo",
-    "keys": "Funguo",
-    "analytics": "Uchanganuzi",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Boresha",
     "settings": "Mipangilio",
@@ -15,9 +15,11 @@
     "switchToChinese": "Badili hadi Kichina",
     "switchToEnglish": "Badili hadi Kiingereza",
     "modelsMenu": "Vinjari aina za mifano",
-    "agents": "Mawakala",
+    "agents": "HoreAgents",
     "logs": "Kumbukumbu",
-    "analyticsMenu": "Kurasa za uchanganuzi"
+    "analyticsMenu": "Kurasa za uchanganuzi",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Fungua akaunti yako",

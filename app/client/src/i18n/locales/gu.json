@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "મોડલ્સ",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "રમતનું મેદાન",
-    "keys": "કીઓ",
-    "analytics": "એનાલિટિક્સ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "પ્રીમિયમ",
     "upgrade": "અપગ્રેડ કરો",
     "settings": "સેટિંગ્સ",
@@ -15,9 +15,11 @@
     "switchToChinese": "ચાઇનીઝ પર સ્વિચ કરો",
     "switchToEnglish": "અંગ્રેજી પર સ્વિચ કરો",
     "modelsMenu": "મોડેલ પ્રકારો બ્રાઉઝ કરો",
-    "agents": "એજન્ટ્સ",
+    "agents": "HoreAgents",
     "logs": "લોગ",
-    "analyticsMenu": "એનાલિટિક્સ પેજ"
+    "analyticsMenu": "એનાલિટિક્સ પેજ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "તમારું એકાઉન્ટ બનાવો",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Модели",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Песочница",
-    "keys": "Ключи",
-    "analytics": "Аналитика",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Премиум",
     "upgrade": "Обновление",
     "settings": "Настройки",
@@ -15,9 +15,11 @@
     "switchToChinese": "Переключиться на китайский",
     "switchToEnglish": "Переключиться на английский",
     "modelsMenu": "Просмотр типов моделей",
-    "agents": "Агенты",
+    "agents": "HoreAgents",
     "logs": "Журнал",
-    "analyticsMenu": "Страницы аналитики"
+    "analyticsMenu": "Страницы аналитики",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Создайте свою учетную запись",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "דגמים",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "מגרש משחקים",
-    "keys": "מפתחות",
-    "analytics": "אנליטיקה",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "פרימיום",
     "upgrade": "שדרוג",
     "settings": "הגדרות",
@@ -15,9 +15,11 @@
     "switchToChinese": "מעבר לסינית",
     "switchToEnglish": "מעבר לאנגלית",
     "modelsMenu": "דפדוף בסוגי דגמים",
-    "agents": "סוכנים",
+    "agents": "HoreAgents",
     "logs": "יומן",
-    "analyticsMenu": "דפי אנליטיקה"
+    "analyticsMenu": "דפי אנליטיקה",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "צור את החשבון שלך",

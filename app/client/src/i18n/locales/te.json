@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "మోడల్స్",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ప్లేగ్రౌండ్",
-    "keys": "కీలు",
-    "analytics": "విశ్లేషణలు",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "ప్రీమియం",
     "upgrade": "అప్‌గ్రేడ్ చేయండి",
     "settings": "సెట్టింగ్‌లు",
@@ -15,9 +15,11 @@
     "switchToChinese": "చైనీస్‌కి మారండి",
     "switchToEnglish": "ఆంగ్లానికి మారండి",
     "modelsMenu": "మోడల్ రకాలను బ్రౌజ్ చేయండి",
-    "agents": "ఏజెంట్లు",
+    "agents": "HoreAgents",
     "logs": "లాగ్‌లు",
-    "analyticsMenu": "విశ్లేషణల పేజీలు"
+    "analyticsMenu": "విశ్లేషణల పేజీలు",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "మీ ఖాతాను సృష్టించండి",

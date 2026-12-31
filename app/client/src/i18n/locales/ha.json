@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Samfura",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "filin wasa",
-    "keys": "Maɓallai",
-    "analytics": "Bincike",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Haɓakawa",
     "settings": "Saituna",
@@ -15,9 +15,11 @@
     "switchToChinese": "Canja zuwa Sinanci",
     "switchToEnglish": "Canja zuwa Turanci",
     "modelsMenu": "Bincika nau'ikan samfuri",
-    "agents": "Wakilai",
+    "agents": "HoreAgents",
     "logs": "Logs",
-    "analyticsMenu": "Shafukan bincike"
+    "analyticsMenu": "Shafukan bincike",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Ƙirƙiri asusun ku",

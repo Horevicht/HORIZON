@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Модели",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Игралиште",
-    "keys": "Кључеви",
-    "analytics": "Аналитика",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Премиум",
     "upgrade": "Надоградите",
     "settings": "Подешавања",
@@ -15,9 +15,11 @@
     "switchToChinese": "Пребаци на кинески",
     "switchToEnglish": "Пребаците се на енглески",
     "modelsMenu": "Прегледајте типове модела",
-    "agents": "Агенти",
+    "agents": "HoreAgents",
     "logs": "Логови",
-    "analyticsMenu": "Странице аналитике"
+    "analyticsMenu": "Странице аналитике",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Креирајте свој налог",

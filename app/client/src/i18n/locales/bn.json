@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "মডেল",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "খেলার মাঠ",
-    "keys": "চাবি",
-    "analytics": "বিশ্লেষণ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "প্রিমিয়াম",
     "upgrade": "আপগ্রেড করুন",
     "settings": "সেটিংস",
@@ -15,9 +15,11 @@
     "switchToChinese": "চাইনিজ এ স্যুইচ করুন",
     "switchToEnglish": "ইংরেজিতে স্যুইচ করুন",
     "modelsMenu": "মডেলের ধরন ব্রাউজ করুন",
-    "agents": "এজেন্ট",
+    "agents": "HoreAgents",
     "logs": "লগ",
-    "analyticsMenu": "বিশ্লেষণ পৃষ্ঠা"
+    "analyticsMenu": "বিশ্লেষণ পৃষ্ঠা",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "আপনার অ্যাকাউন্ট তৈরি করুন",

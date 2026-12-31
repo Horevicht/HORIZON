@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modele",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Locul de joacă",
-    "keys": "Chei",
-    "analytics": "Analiză",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Modernizare",
     "settings": "Setări",
@@ -15,9 +15,11 @@
     "switchToChinese": "Trecerea la chineză",
     "switchToEnglish": "Trecerea la engleză",
     "modelsMenu": "Explorează tipurile de modele",
-    "agents": "Agenți",
+    "agents": "HoreAgents",
     "logs": "Jurnale",
-    "analyticsMenu": "Pagini de analiză"
+    "analyticsMenu": "Pagini de analiză",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Creează-ți contul",

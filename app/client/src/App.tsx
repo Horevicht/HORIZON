@@ -30,6 +30,8 @@ import { apiFetch, logout } from '@/lib/api'
 import { toast } from '@/lib/toast'
 import { ThemeProvider } from '@/theme'
 
+const OPEN_SETTINGS_EVENT = 'horizon:open-settings'
+
 // Route pages are code-split: each loads on first navigation instead of
 // shipping in the entry chunk. Shell, navbar and auth gate stay eager.
 const KeysPage = lazy(() => import('@/pages/KeysPage'))
@@ -47,7 +49,6 @@ const MediaDetailPage = lazy(() => import('@/pages/MediaDetailPage'))
 const EmbeddingDetailPage = lazy(() => import('@/pages/EmbeddingDetailPage'))
 const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage'))
 const LogsPage = lazy(() => import('@/pages/LogsPage'))
-const PremiumPage = lazy(() => import('@/pages/PremiumPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AgentsPage = lazy(() => import('@/pages/AgentsPage'))
 const ConnectAgentPage = lazy(() => import('@/pages/ConnectAgentPage'))
@@ -79,8 +80,9 @@ const navItems = [
   { to: '/playground', labelKey: 'nav.playground' },
   { to: '/keys', labelKey: 'nav.keys' },
   { to: '/agents', labelKey: 'nav.agents' },
+  { to: '/connect', labelKey: 'nav.horeanthropic' },
   { to: '/analytics', labelKey: 'nav.analytics' },
-  { to: '/premium', labelKey: 'nav.premium' },
+  { to: '/horeconfig', labelKey: 'nav.horeconfig' },
 ]
 
 // The modality pages behind "Models"; surfaced in the nav dropdown and
@@ -261,6 +263,12 @@ function Navbar() {
     window.addEventListener(OPEN_UPDATES_EVENT, open)
     return () => window.removeEventListener(OPEN_UPDATES_EVENT, open)
   }, [])
+  // The HoreConfig tab route asks for the settings dialog the same way.
+  useEffect(() => {
+    const open = () => setSettingsOpen(true)
+    window.addEventListener(OPEN_SETTINGS_EVENT, open)
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open)
+  }, [])
   const [credentialsMode, setCredentialsMode] = useState<'password' | 'email' | null>(null)
   const { data: authStatus } = useQuery<AuthStatus>({
     queryKey: ['auth-status'],
@@ -268,8 +276,8 @@ function Navbar() {
     staleTime: 30_000,
   })
   const showLocalCredentials = authStatus?.hasLocalPassword !== false
-  const { data: premium, licensed, isLoading: premiumLoading, isError: premiumError } = usePremium()
-  const showUpgrade = Boolean(premium) && !licensed && !premiumLoading && !premiumError
+  usePremium() // Premium tab removed (Fatia 3)
+  const showUpgrade = false // Premium tab removed (Fatia 3)
 
   return (
     <>
@@ -486,6 +494,18 @@ function AppShell({ children }: { children: ReactNode }) {
   )
 }
 
+// HoreConfig tab: the settings live in a dialog, so the route opens it and
+// returns to the models tab (the dialog takes over from there).
+function HoreConfigRoute() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))
+    navigate('/models', { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return null
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -524,10 +544,10 @@ function App() {
                       <Route path="/agents" element={<AgentsPage />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
                       <Route path="/horeroute" element={<FallbackPage />} />
+                      <Route path="/horeconfig" element={<HoreConfigRoute />} />
                       <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<AnalyticsPage />} />
                       <Route path="/logs" element={<LogsPage />} />
-                      <Route path="/premium" element={<PremiumPage />} />
                       <Route path="/test" element={<Navigate to="/playground" replace />} />
                       <Route path="/health" element={<Navigate to="/keys" replace />} />
                       <Route path="*" element={<NotFoundPage />} />

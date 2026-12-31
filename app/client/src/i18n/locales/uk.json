@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Моделі",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Дитячий майданчик",
-    "keys": "Ключі",
-    "analytics": "Аналітика",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Преміум",
     "upgrade": "Оновлення",
     "settings": "Налаштування",
@@ -15,9 +15,11 @@
     "switchToChinese": "Перейти на китайську",
     "switchToEnglish": "Переключитися на англійську",
     "modelsMenu": "Перегляньте типи моделей",
-    "agents": "Агенти",
+    "agents": "HoreAgents",
     "logs": "Журнал",
-    "analyticsMenu": "Сторінки аналітики"
+    "analyticsMenu": "Сторінки аналітики",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Створіть свій акаунт",

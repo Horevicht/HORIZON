@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Mallit",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Leikkipaikka",
-    "keys": "Avaimet",
-    "analytics": "Analytiikka",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Päivitys",
     "settings": "Asetukset",
@@ -15,9 +15,11 @@
     "switchToChinese": "Siirtyminen kiinaan",
     "switchToEnglish": "Siirtyminen englanniksi",
     "modelsMenu": "Selaa mallityyppejä",
-    "agents": "Agentit",
+    "agents": "HoreAgents",
     "logs": "Lokit",
-    "analyticsMenu": "Analytiikkasivut"
+    "analyticsMenu": "Analytiikkasivut",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Luo tilisi",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modellen",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Speeltuin",
-    "keys": "Sleutels",
-    "analytics": "Analytics",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Upgrade",
     "settings": "Instellingen",
@@ -15,9 +15,11 @@
     "switchToChinese": "Overstappen naar Chinees",
     "switchToEnglish": "Overstap naar Engels",
     "modelsMenu": "Blader door modeltypes",
-    "agents": "Agenten",
+    "agents": "HoreAgents",
     "logs": "Logs",
-    "analyticsMenu": "Analytics-pagina's"
+    "analyticsMenu": "Analytics-pagina's",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Maak je account aan",

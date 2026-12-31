@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modelos",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Parque infantil",
-    "keys": "Chaves",
-    "analytics": "Análise",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Atualização",
     "settings": "Definições",
@@ -15,9 +15,11 @@
     "switchToChinese": "Mudança para o chinês",
     "switchToEnglish": "Mudança para inglês",
     "modelsMenu": "Navegar pelos tipos de modelos",
-    "agents": "Agentes",
+    "agents": "HoreAgents",
     "logs": "Registos",
-    "analyticsMenu": "Páginas de análise"
+    "analyticsMenu": "Páginas de análise",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Crie a sua conta",

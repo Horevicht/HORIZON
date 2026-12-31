@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "ආකෘති",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ක්රීඩා පිටිය",
-    "keys": "යතුරු",
-    "analytics": "විශ්ලේෂණ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "උත්ශ්‍රේණි කරන්න",
     "settings": "සැකසීම්",
@@ -15,9 +15,11 @@
     "switchToChinese": "චීන භාෂාවට මාරු වන්න",
     "switchToEnglish": "ඉංග්‍රීසි වලට මාරු වෙන්න",
     "modelsMenu": "ආකෘති වර්ග පිරික්සන්න",
-    "agents": "නියෝජිතයන්",
+    "agents": "HoreAgents",
     "logs": "ලොග",
-    "analyticsMenu": "විශ්ලේෂණ පිටු"
+    "analyticsMenu": "විශ්ලේෂණ පිටු",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "ඔබගේ ගිණුම සාදන්න",

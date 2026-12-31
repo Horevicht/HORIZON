@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "ಮಾದರಿಗಳು",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ಆಟದ ಮೈದಾನ",
-    "keys": "ಕೀಲಿಗಳು",
-    "analytics": "ಅನಾಲಿಟಿಕ್ಸ್",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "ಪ್ರೀಮಿಯಂ",
     "upgrade": "ನವೀಕರಿಸಿ",
     "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -15,9 +15,11 @@
     "switchToChinese": "ಚೈನೀಸ್‌ಗೆ ಬದಲಿಸಿ",
     "switchToEnglish": "ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಿಸಿ",
     "modelsMenu": "ಮಾದರಿ ಪ್ರಕಾರಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ",
-    "agents": "ಏಜೆಂಟ್‌ಗಳು",
+    "agents": "HoreAgents",
     "logs": "ಲಾಗ್‌ಗಳು",
-    "analyticsMenu": "ಅನಾಲಿಟಿಕ್ಸ್ ಪುಟಗಳು"
+    "analyticsMenu": "ಅನಾಲಿಟಿಕ್ಸ್ ಪುಟಗಳು",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಿ",

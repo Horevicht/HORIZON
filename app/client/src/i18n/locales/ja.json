@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "モデル",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "遊び場",
-    "keys": "キー",
-    "analytics": "分析",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "プレミアム",
     "upgrade": "アップグレード",
     "settings": "設定",
@@ -15,9 +15,11 @@
     "switchToChinese": "中国語に切り替える",
     "switchToEnglish": "英語に切り替える",
     "modelsMenu": "モデルタイプを参照する",
-    "agents": "エージェント",
+    "agents": "HoreAgents",
     "logs": "ログ",
-    "analyticsMenu": "分析ページ"
+    "analyticsMenu": "分析ページ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "アカウントを作成する",

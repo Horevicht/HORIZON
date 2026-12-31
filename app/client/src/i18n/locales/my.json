@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "မော်ဒယ်များ",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "ကစားကွင်း",
-    "keys": "သော့များ",
-    "analytics": "သုံးသပ်ချက်များ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "ပရီးမီယံ",
     "upgrade": "အဆင့်မြှင့်တင်ခြင်း",
     "settings": "ဆက်တင်များ",
@@ -15,9 +15,11 @@
     "switchToChinese": "တရုတ်ဘာသာသို့ ပြောင်းရန်",
     "switchToEnglish": "အင်္ဂလိပ်သို့ ပြောင်းပါ",
     "modelsMenu": "မော်ဒယ်အမျိုးအစားများကို ကြည့်ရှုပါ",
-    "agents": "အေးဂျင့်များ",
+    "agents": "HoreAgents",
     "logs": "မှတ်တမ်းများ",
-    "analyticsMenu": "သုံးသပ်ချက် စာမျက်နှာများ"
+    "analyticsMenu": "သုံးသပ်ချက် စာမျက်နှာများ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "သင့်အကောင့်ကို ဖန်တီးပါ",

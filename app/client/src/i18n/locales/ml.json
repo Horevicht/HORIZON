@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "മോഡലുകൾ",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "കളിസ്ഥലം",
-    "keys": "കീകൾ",
-    "analytics": "അനലിറ്റിക്സ്",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "പ്രീമിയം",
     "upgrade": "നവീകരിക്കുക",
     "settings": "ക്രമീകരണങ്ങൾ",
@@ -15,9 +15,11 @@
     "switchToChinese": "ചൈനീസ് ഭാഷയിലേക്ക് മാറുക",
     "switchToEnglish": "ഇംഗ്ലീഷിലേക്ക് മാറുക",
     "modelsMenu": "മോഡൽ തരങ്ങൾ ബ്രൗസ് ചെയ്യുക",
-    "agents": "ഏജൻ്റുകൾ",
+    "agents": "HoreAgents",
     "logs": "ലോഗുകൾ",
-    "analyticsMenu": "അനലിറ്റിക്സ് പേജുകൾ"
+    "analyticsMenu": "അനലിറ്റിക്സ് പേജുകൾ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",

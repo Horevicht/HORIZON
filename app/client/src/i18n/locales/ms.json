@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Model",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Taman Permainan",
-    "keys": "Kunci",
-    "analytics": "Analitik",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Naik Taraf",
     "settings": "Tetapan",
@@ -15,9 +15,11 @@
     "switchToChinese": "Beralih ke Bahasa Cina",
     "switchToEnglish": "Beralih ke Bahasa Inggeris",
     "modelsMenu": "Semak jenis model",
-    "agents": "Ejen",
+    "agents": "HoreAgents",
     "logs": "Log",
-    "analyticsMenu": "Halaman analitik"
+    "analyticsMenu": "Halaman analitik",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Cipta akaun anda",

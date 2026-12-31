@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Ụdị",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Ebe egwuregwu",
-    "keys": "Igodo",
-    "analytics": "Nchịkọta",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Nweta nkwalite",
     "settings": "Ntọala",
@@ -15,9 +15,11 @@
     "switchToChinese": "Banye na Chinese",
     "switchToEnglish": "Banye na bekee",
     "modelsMenu": "Chọgharịa ụdị nlereanya",
-    "agents": "Ndị ejenti",
+    "agents": "HoreAgents",
     "logs": "Ndekọ",
-    "analyticsMenu": "Ibe nchịkọta"
+    "analyticsMenu": "Ibe nchịkọta",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Mepụta akaụntụ gị",

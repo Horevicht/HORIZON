@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modely",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Hřiště",
-    "keys": "Klíče",
-    "analytics": "Analytika",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Upgrade",
     "settings": "Nastavení",
@@ -15,9 +15,11 @@
     "switchToChinese": "Přechod na čínštinu",
     "switchToEnglish": "Přechod na angličtinu",
     "modelsMenu": "Procházet typy modelů",
-    "agents": "Agenti",
+    "agents": "HoreAgents",
     "logs": "Logy",
-    "analyticsMenu": "Stránky analytiky"
+    "analyticsMenu": "Stránky analytiky",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Vytvořte si účet",

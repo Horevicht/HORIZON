@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "ម៉ូដែល",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "កន្លែងលេងក្មេង",
-    "keys": "សោ",
-    "analytics": "វិភាគ",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "ធ្វើឱ្យប្រសើរឡើង",
     "settings": "ការកំណត់",
@@ -15,9 +15,11 @@
     "switchToChinese": "ប្ដូរទៅភាសាចិន",
     "switchToEnglish": "ប្ដូរទៅភាសាអង់គ្លេស",
     "modelsMenu": "រុករកប្រភេទម៉ូដែល",
-    "agents": "ភ្នាក់ងារ",
+    "agents": "HoreAgents",
     "logs": "កំណត់ហេតុ",
-    "analyticsMenu": "ទំព័រវិភាគ"
+    "analyticsMenu": "ទំព័រវិភាគ",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "បង្កើតគណនីរបស់អ្នក",

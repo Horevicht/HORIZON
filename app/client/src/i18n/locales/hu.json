@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modellek",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Játszótér",
-    "keys": "Kulcsok",
-    "analytics": "Elemzés",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Prémium",
     "upgrade": "Fejlesztés",
     "settings": "Beállítások",
@@ -15,9 +15,11 @@
     "switchToChinese": "Átállás kínaira",
     "switchToEnglish": "Átállás angolra",
     "modelsMenu": "Böngészés modelltípusok",
-    "agents": "Ügynökök",
+    "agents": "HoreAgents",
     "logs": "Napló",
-    "analyticsMenu": "Elemzési oldalak"
+    "analyticsMenu": "Elemzési oldalak",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Hozza létre a fiókot",

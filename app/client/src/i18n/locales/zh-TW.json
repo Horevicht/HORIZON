@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "模型",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "遊樂場",
-    "keys": "金鑰",
-    "analytics": "分析",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "高級版",
     "upgrade": "升級",
     "settings": "設定",
@@ -15,9 +15,11 @@
     "switchToChinese": "切換為中文",
     "switchToEnglish": "切換為英文",
     "modelsMenu": "瀏覽模型類型",
-    "agents": "代理程式",
+    "agents": "HoreAgents",
     "logs": "日誌",
-    "analyticsMenu": "分析頁面"
+    "analyticsMenu": "分析頁面",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "建立您的帳號",

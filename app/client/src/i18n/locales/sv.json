@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modeller",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Lekplats",
-    "keys": "Nycklar",
-    "analytics": "Analys",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Uppgradering",
     "settings": "Inställningar",
@@ -15,9 +15,11 @@
     "switchToChinese": "Byt till kinesiska",
     "switchToEnglish": "Byta till engelska",
     "modelsMenu": "Bläddra bland modelltyper",
-    "agents": "Agenter",
+    "agents": "HoreAgents",
     "logs": "Loggar",
-    "analyticsMenu": "Analyssidor"
+    "analyticsMenu": "Analyssidor",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Skapa ditt konto",

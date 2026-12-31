@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "모델",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "놀이터",
-    "keys": "열쇠",
-    "analytics": "분석",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "프리미엄",
     "upgrade": "업그레이드",
     "settings": "설정",
@@ -15,9 +15,11 @@
     "switchToChinese": "중국어로 전환",
     "switchToEnglish": "영어로 전환",
     "modelsMenu": "모델 유형 찾아보기",
-    "agents": "에이전트",
+    "agents": "HoreAgents",
     "logs": "로그",
-    "analyticsMenu": "분석 페이지"
+    "analyticsMenu": "분석 페이지",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "계정 만들기",

@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modeliai",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Žaidimų aikštelė",
-    "keys": "Raktai",
-    "analytics": "Analizė",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Atnaujinimas",
     "settings": "Nustatymai",
@@ -15,9 +15,11 @@
     "switchToChinese": "Perėjimas prie kinų kalbos",
     "switchToEnglish": "Perėjimas prie anglų kalbos",
     "modelsMenu": "Naršyti modelių tipus",
-    "agents": "Agentai",
+    "agents": "HoreAgents",
     "logs": "Žurnalas",
-    "analyticsMenu": "Analizės puslapiai"
+    "analyticsMenu": "Analizės puslapiai",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Sukurkite savo paskyrą",

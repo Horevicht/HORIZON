@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Awọn awoṣe",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Ibi isereile",
-    "keys": "Awọn bọtini",
-    "analytics": "Atupale",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Igbesoke",
     "settings": "Eto",
@@ -15,9 +15,11 @@
     "switchToChinese": "Yipada si Kannada",
     "switchToEnglish": "Yipada si English",
     "modelsMenu": "Kiri awoṣe orisi",
-    "agents": "Awọn aṣoju",
+    "agents": "HoreAgents",
     "logs": "Àkọọlẹ",
-    "analyticsMenu": "Awọn oju-iwe atupale"
+    "analyticsMenu": "Awọn oju-iwe atupale",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Ṣẹda akọọlẹ rẹ",

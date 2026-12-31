@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "மாதிரிகள்",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "விளையாட்டு மைதானம்",
-    "keys": "விசைகள்",
-    "analytics": "பகுப்பாய்வு",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "பிரீமியம்",
     "upgrade": "மேம்படுத்து",
     "settings": "அமைப்புகள்",
@@ -15,9 +15,11 @@
     "switchToChinese": "சீன மொழிக்கு மாறவும்",
     "switchToEnglish": "ஆங்கிலத்திற்கு மாறவும்",
     "modelsMenu": "மாதிரி வகைகளை உலாவவும்",
-    "agents": "முகவர்கள்",
+    "agents": "HoreAgents",
     "logs": "பதிவுகள்",
-    "analyticsMenu": "பகுப்பாய்வு பக்கங்கள்"
+    "analyticsMenu": "பகுப்பாய்வு பக்கங்கள்",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "உங்கள் கணக்கை உருவாக்கவும்",

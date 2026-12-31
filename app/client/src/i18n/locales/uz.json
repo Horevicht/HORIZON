@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Modellar",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "O'yin maydonchasi",
-    "keys": "Kalitlar",
-    "analytics": "Analitika",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "Yangilash",
     "settings": "Sozlamalar",
@@ -15,9 +15,11 @@
     "switchToChinese": "Xitoy tiliga o'tish",
     "switchToEnglish": "Ingliz tiliga o'tish",
     "modelsMenu": "Model turlarini ko'rib chiqing",
-    "agents": "Agentlar",
+    "agents": "HoreAgents",
     "logs": "Jurnal",
-    "analyticsMenu": "Analitika sahifalari"
+    "analyticsMenu": "Analitika sahifalari",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Hisob qaydnomangizni yarating",

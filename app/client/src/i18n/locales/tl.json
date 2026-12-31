@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "Mga Modelo",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "Palaruan",
-    "keys": "Mga Susi",
-    "analytics": "Analitika",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "Premium",
     "upgrade": "I-upgrade",
     "settings": "Mga Setting",
@@ -15,9 +15,11 @@
     "switchToChinese": "Lumipat sa Chinese",
     "switchToEnglish": "Lumipat sa Ingles",
     "modelsMenu": "Mag-browse ng mga uri ng modelo",
-    "agents": "Mga Agent",
+    "agents": "HoreAgents",
     "logs": "Mga Log",
-    "analyticsMenu": "Mga pahina ng analitika"
+    "analyticsMenu": "Mga pahina ng analitika",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "Gumawa ng iyong account",

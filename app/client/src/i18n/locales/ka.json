@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "მოდელები",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "სათამაშო მოედანი",
-    "keys": "გასაღებები",
-    "analytics": "ანალიტიკა",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "პრემიუმი",
     "upgrade": "განახლება",
     "settings": "პარამეტრები",
@@ -15,9 +15,11 @@
     "switchToChinese": "ჩინურზე გადართვა",
     "switchToEnglish": "ინგლისურზე გადართვა",
     "modelsMenu": "მოდელის ტიპების დათვალიერება",
-    "agents": "აგენტები",
+    "agents": "HoreAgents",
     "logs": "ჟურნალი",
-    "analyticsMenu": "ანალიტიკის გვერდები"
+    "analyticsMenu": "ანალიტიკის გვერდები",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "შექმენით თქვენი ანგარიში",

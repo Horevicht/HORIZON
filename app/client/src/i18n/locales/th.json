@@ -1,10 +1,10 @@
 {
   "nav": {
-    "models": "โมเดล",
+    "models": "HoreLLM",
     "horeroute": "HoreRoute",
-    "playground": "สนามเด็กเล่น",
-    "keys": "กุญแจ",
-    "analytics": "การวิเคราะห์",
+    "playground": "HorePlayground",
+    "keys": "HoreAPI",
+    "analytics": "HoreAnalysis",
     "premium": "พรีเมี่ยม",
     "upgrade": "อัพเกรด",
     "settings": "การตั้งค่า",
@@ -15,9 +15,11 @@
     "switchToChinese": "เปลี่ยนไปใช้ภาษาจีน",
     "switchToEnglish": "เปลี่ยนเป็นภาษาอังกฤษ",
     "modelsMenu": "เรียกดูประเภทโมเดล",
-    "agents": "เอเจนต์",
+    "agents": "HoreAgents",
     "logs": "บันทึก",
-    "analyticsMenu": "หน้าการวิเคราะห์"
+    "analyticsMenu": "หน้าการวิเคราะห์",
+    "horeanthropic": "HoreAnthropic",
+    "horeconfig": "HoreConfig"
   },
   "auth": {
     "createYourAccount": "สร้างบัญชีของคุณ",
