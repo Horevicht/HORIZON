@@ -19,7 +19,8 @@
     "logs": "Журнал",
     "analyticsMenu": "Страницы аналитики",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Создайте свою учетную запись",

@@ -19,7 +19,8 @@
     "logs": "Nhật ký",
     "analyticsMenu": "Trang phân tích",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Tạo tài khoản của bạn",

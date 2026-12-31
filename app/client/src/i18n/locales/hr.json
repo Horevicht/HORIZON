@@ -19,7 +19,8 @@
     "logs": "Logovi",
     "analyticsMenu": "Stranice analitike",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Kreirajte svoj račun",

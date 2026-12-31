@@ -19,7 +19,8 @@
     "logs": "Kumbukumbu",
     "analyticsMenu": "Kurasa za uchanganuzi",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Fungua akaunti yako",

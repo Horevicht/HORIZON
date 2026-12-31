@@ -19,7 +19,8 @@
     "logs": "Lokit",
     "analyticsMenu": "Analytiikkasivut",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Luo tilisi",

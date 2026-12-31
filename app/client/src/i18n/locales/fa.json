@@ -19,7 +19,8 @@
     "logs": "لاگ‌ها",
     "analyticsMenu": "صفحه‌های تجزیه و تحلیل",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "حساب کاربری خود را ایجاد کنید",

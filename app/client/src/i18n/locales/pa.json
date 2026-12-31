@@ -19,7 +19,8 @@
     "logs": "ਲੌਗ",
     "analyticsMenu": "ਵਿਸ਼ਲੇਸ਼ਣ ਪੰਨੇ",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ",

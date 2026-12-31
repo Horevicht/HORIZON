@@ -19,7 +19,8 @@
     "logs": "Logg",
     "analyticsMenu": "Analysesider",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Opprett kontoen din",

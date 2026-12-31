@@ -19,7 +19,8 @@
     "logs": "Mga Log",
     "analyticsMenu": "Mga pahina ng analitika",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Gumawa ng iyong account",

@@ -19,7 +19,8 @@
     "logs": "မှတ်တမ်းများ",
     "analyticsMenu": "သုံးသပ်ချက် စာမျက်နှာများ",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "သင့်အကောင့်ကို ဖန်တီးပါ",

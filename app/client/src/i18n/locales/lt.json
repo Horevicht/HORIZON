@@ -19,7 +19,8 @@
     "logs": "Žurnalas",
     "analyticsMenu": "Analizės puslapiai",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Sukurkite savo paskyrą",

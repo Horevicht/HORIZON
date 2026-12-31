@@ -19,7 +19,8 @@
     "logs": "Günlükler",
     "analyticsMenu": "Analitik sayfaları",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Hesabınızı oluşturun",

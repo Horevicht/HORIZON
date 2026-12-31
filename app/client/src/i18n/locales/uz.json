@@ -19,7 +19,8 @@
     "logs": "Jurnal",
     "analyticsMenu": "Analitika sahifalari",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Hisob qaydnomangizni yarating",

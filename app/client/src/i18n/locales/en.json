@@ -19,7 +19,8 @@
     "logs": "Logs",
     "analyticsMenu": "Analytics pages",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Set up your login",

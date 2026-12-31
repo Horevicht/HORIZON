@@ -19,7 +19,8 @@
     "logs": "లాగ్‌లు",
     "analyticsMenu": "విశ్లేషణల పేజీలు",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "మీ ఖాతాను సృష్టించండి",

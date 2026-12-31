@@ -19,7 +19,8 @@
     "logs": "السجلات",
     "analyticsMenu": "صفحات التحليلات",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "أنشئ حسابك",

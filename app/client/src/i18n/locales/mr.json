@@ -19,7 +19,8 @@
     "logs": "लॉग",
     "analyticsMenu": "विश्लेषण पृष्ठे",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "तुमचे खाते तयार करा",

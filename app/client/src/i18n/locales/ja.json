@@ -19,7 +19,8 @@
     "logs": "ログ",
     "analyticsMenu": "分析ページ",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "アカウントを作成する",

@@ -19,7 +19,8 @@
     "logs": "መዝገቦች",
     "analyticsMenu": "የአፈጻጸም ገጾች",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "መለያዎን ይፍጠሩ",

@@ -19,7 +19,8 @@
     "logs": "日志",
     "analyticsMenu": "分析页面",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "创建账号",

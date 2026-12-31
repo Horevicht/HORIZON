@@ -19,7 +19,8 @@
     "logs": "Καταγραφές",
     "analyticsMenu": "Σελίδες ανάλυσης",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Δημιουργήστε τον λογαριασμό σας",

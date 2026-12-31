@@ -19,7 +19,8 @@
     "logs": "লগ",
     "analyticsMenu": "বিশ্লেষণ পৃষ্ঠা",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "আপনার অ্যাকাউন্ট তৈরি করুন",

@@ -19,7 +19,8 @@
     "logs": "Logy",
     "analyticsMenu": "Stránky analytiky",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Vytvorte si účet",

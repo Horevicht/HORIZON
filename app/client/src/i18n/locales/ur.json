@@ -19,7 +19,8 @@
     "logs": "لاگز",
     "analyticsMenu": "تجزیات کے صفحات",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "اپنا اکاؤنٹ بنائیں",

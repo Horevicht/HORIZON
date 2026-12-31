@@ -19,7 +19,8 @@
     "logs": "Jurnale",
     "analyticsMenu": "Pagini de analiză",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Creează-ți contul",

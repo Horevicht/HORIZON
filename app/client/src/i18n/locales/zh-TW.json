@@ -19,7 +19,8 @@
     "logs": "日誌",
     "analyticsMenu": "分析頁面",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "建立您的帳號",

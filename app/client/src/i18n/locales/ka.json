@@ -19,7 +19,8 @@
     "logs": "ჟურნალი",
     "analyticsMenu": "ანალიტიკის გვერდები",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "შექმენით თქვენი ანგარიში",

@@ -19,7 +19,8 @@
     "logs": "Log",
     "analyticsMenu": "Halaman analitik",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Cipta akaun anda",

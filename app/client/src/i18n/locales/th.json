@@ -19,7 +19,8 @@
     "logs": "บันทึก",
     "analyticsMenu": "หน้าการวิเคราะห์",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "สร้างบัญชีของคุณ",

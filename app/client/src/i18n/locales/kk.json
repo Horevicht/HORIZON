@@ -19,7 +19,8 @@
     "logs": "Журналдар",
     "analyticsMenu": "Аналитика беттері",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "Тіркелгіңізді жасаңыз",

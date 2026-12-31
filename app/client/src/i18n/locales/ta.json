@@ -19,7 +19,8 @@
     "logs": "பதிவுகள்",
     "analyticsMenu": "பகுப்பாய்வு பக்கங்கள்",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "உங்கள் கணக்கை உருவாக்கவும்",

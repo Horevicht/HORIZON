@@ -20,7 +20,7 @@ import { openCommandPalette } from '@/components/command-palette-state'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { UpdatesDialog } from '@/components/updates-dialog'
-import { OPEN_UPDATES_EVENT } from '@/lib/updates'
+import { OPEN_UPDATES_EVENT, openUpdates } from '@/lib/updates'
 import { Toaster } from '@/components/toaster'
 import { UpdateReminder } from '@/components/update-reminder'
 import { NewBuildPrompt } from '@/components/new-build-prompt'
@@ -83,6 +83,7 @@ const navItems = [
   { to: '/connect', labelKey: 'nav.horeanthropic' },
   { to: '/analytics', labelKey: 'nav.analytics' },
   { to: '/horeconfig', labelKey: 'nav.horeconfig' },
+  { to: '/horeota', labelKey: 'nav.horeota' },
 ]
 
 // The modality pages behind "Models"; surfaced in the nav dropdown and
@@ -496,6 +497,17 @@ function AppShell({ children }: { children: ReactNode }) {
 
 // HoreConfig tab: the settings live in a dialog, so the route opens it and
 // returns to the models tab (the dialog takes over from there).
+// HoreOTA tab: opens the Updates dialog (same event the pill uses) and returns.
+function HoreOtaRoute() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    openUpdates()
+    navigate('/models', { replace: true })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return null
+}
+
 function HoreConfigRoute() {
   const navigate = useNavigate()
   useEffect(() => {
@@ -545,6 +557,7 @@ function App() {
                       <Route path="/connect" element={<ConnectAgentPage />} />
                       <Route path="/horeroute" element={<FallbackPage />} />
                       <Route path="/horeconfig" element={<HoreConfigRoute />} />
+                      <Route path="/horeota" element={<HoreOtaRoute />} />
                       <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<AnalyticsPage />} />
                       <Route path="/logs" element={<LogsPage />} />

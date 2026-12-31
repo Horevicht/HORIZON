@@ -19,7 +19,8 @@
     "logs": "ලොග",
     "analyticsMenu": "විශ්ලේෂණ පිටු",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "ඔබගේ ගිණුම සාදන්න",

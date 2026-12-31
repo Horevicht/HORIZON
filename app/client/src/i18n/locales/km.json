@@ -19,7 +19,8 @@
     "logs": "កំណត់ហេតុ",
     "analyticsMenu": "ទំព័រវិភាគ",
     "horeanthropic": "HoreAnthropic",
-    "horeconfig": "HoreConfig"
+    "horeconfig": "HoreConfig",
+    "horeota": "HoreOTA"
   },
   "auth": {
     "createYourAccount": "បង្កើតគណនីរបស់អ្នក",
