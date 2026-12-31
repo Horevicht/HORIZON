@@ -1590,5 +1590,16 @@
     "colRoute": "Rota",
     "colTier": "Nível",
     "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416."
+  },
+  "horeanthropic": {
+    "title": "HoreAnthropic",
+    "description": "Integração com o Claude Desktop: o perfil que o Claude importa.",
+    "notFound": "Perfil HoreRoute.json não encontrado (o bridge ainda não bootou?).",
+    "profileLabel": "Perfil do Claude Desktop (HoreRoute.json)",
+    "baseUrl": "Base URL",
+    "download": "Baixar HoreRoute.json",
+    "modelsTitle": "Modelos expostos ao Claude",
+    "colModel": "ID",
+    "colLabel": "Label"
   }
 }

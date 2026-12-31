@@ -38,6 +38,7 @@ const KeysPage = lazy(() => import('@/pages/KeysPage'))
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
 const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
+const HoreAnthropicPage = lazy(() => import('@/pages/HoreAnthropicPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
 const EmbeddingsPage = lazy(() => import('@/pages/EmbeddingsPage'))
@@ -81,7 +82,7 @@ const navItems = [
   { to: '/playground', labelKey: 'nav.playground' },
   { to: '/keys', labelKey: 'nav.keys' },
   { to: '/agents', labelKey: 'nav.agents' },
-  { to: '/connect', labelKey: 'nav.horeanthropic' },
+  { to: '/horeanthropic', labelKey: 'nav.horeanthropic' },
   { to: '/analytics', labelKey: 'nav.analytics' },
   { to: '/horeconfig', labelKey: 'nav.horeconfig' },
   { to: '/horeota', labelKey: 'nav.horeota' },
@@ -561,6 +562,7 @@ function App() {
                       <Route path="/horeconfig" element={<HoreConfigRoute />} />
                       <Route path="/horeota" element={<HoreOtaRoute />} />
                       <Route path="/horebridges" element={<HoreBridgesPage />} />
+                      <Route path="/horeanthropic" element={<HoreAnthropicPage />} />
                       <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<AnalyticsPage />} />
                       <Route path="/logs" element={<LogsPage />} />
