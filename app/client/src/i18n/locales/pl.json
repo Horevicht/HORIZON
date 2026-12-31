@@ -20,7 +20,8 @@
     "analyticsMenu": "Strony analityki",
     "horeanthropic": "HoreAnthropic",
     "horeconfig": "HoreConfig",
-    "horeota": "HoreOTA"
+    "horeota": "HoreOTA",
+    "horebridges": "HoreBRIDGES"
   },
   "auth": {
     "createYourAccount": "Utwórz swoje konto",
@@ -1577,5 +1578,17 @@
     "delete": "Usuń poziom",
     "saveFailed": "Nie udało się zapisać poziomów.",
     "loadFailed": "Nie udało się wczytać poziomów."
+  },
+  "horebridges": {
+    "title": "HoreBRIDGES",
+    "description": "A estratégia do bridge: como o Claude Desktop fala com o HORIZON.",
+    "flowClaude": "Claude Desktop",
+    "flowRouter": "Rotas do HORIZON (auto / auto:amd / auto:nvidia / Ollama)",
+    "slotsTitle": "Slots de modelo expostos ao Claude",
+    "colModel": "ID no Claude",
+    "colLabel": "Slot",
+    "colRoute": "Rota",
+    "colTier": "Nível",
+    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416."
   }
 }

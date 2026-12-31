@@ -20,7 +20,8 @@
     "analyticsMenu": "분석 페이지",
     "horeanthropic": "HoreAnthropic",
     "horeconfig": "HoreConfig",
-    "horeota": "HoreOTA"
+    "horeota": "HoreOTA",
+    "horebridges": "HoreBRIDGES"
   },
   "auth": {
     "createYourAccount": "계정 만들기",
@@ -1577,5 +1578,17 @@
     "delete": "단계 삭제",
     "saveFailed": "단계를 저장하지 못했습니다.",
     "loadFailed": "단계를 불러오지 못했습니다."
+  },
+  "horebridges": {
+    "title": "HoreBRIDGES",
+    "description": "A estratégia do bridge: como o Claude Desktop fala com o HORIZON.",
+    "flowClaude": "Claude Desktop",
+    "flowRouter": "Rotas do HORIZON (auto / auto:amd / auto:nvidia / Ollama)",
+    "slotsTitle": "Slots de modelo expostos ao Claude",
+    "colModel": "ID no Claude",
+    "colLabel": "Slot",
+    "colRoute": "Rota",
+    "colTier": "Nível",
+    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416."
   }
 }

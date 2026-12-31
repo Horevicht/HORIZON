@@ -37,6 +37,7 @@ const OPEN_SETTINGS_EVENT = 'horizon:open-settings'
 const KeysPage = lazy(() => import('@/pages/KeysPage'))
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
+const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
 const EmbeddingsPage = lazy(() => import('@/pages/EmbeddingsPage'))
@@ -84,6 +85,7 @@ const navItems = [
   { to: '/analytics', labelKey: 'nav.analytics' },
   { to: '/horeconfig', labelKey: 'nav.horeconfig' },
   { to: '/horeota', labelKey: 'nav.horeota' },
+  { to: '/horebridges', labelKey: 'nav.horebridges' },
 ]
 
 // The modality pages behind "Models"; surfaced in the nav dropdown and
@@ -558,6 +560,7 @@ function App() {
                       <Route path="/horeroute" element={<FallbackPage />} />
                       <Route path="/horeconfig" element={<HoreConfigRoute />} />
                       <Route path="/horeota" element={<HoreOtaRoute />} />
+                      <Route path="/horebridges" element={<HoreBridgesPage />} />
                       <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<AnalyticsPage />} />
                       <Route path="/logs" element={<LogsPage />} />
