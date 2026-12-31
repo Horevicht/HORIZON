@@ -1,0 +1,46 @@
+{
+  "$schemaVersion": 2,
+  "inference": {
+    "provider": "gateway",
+    "baseUrl": "http://127.0.0.1:31416/",
+    "credential": {
+      "kind": "static",
+      "authScheme": "x-api-key",
+      "apiKey": "__API_KEY__"
+    }
+  },
+  "models": {
+    "discoveryEnabled": false,
+    "list": [
+      {
+        "name": "claude-opus-5-6",
+        "labelOverride": "HoreAMD",
+        "behavesAs": "claude-opus-5-6",
+        "maxEffort": "max",
+        "anthropicFamilyTier": "opus",
+        "isFamilyDefault": true
+      },
+      {
+        "name": "claude-sonnet-4-6",
+        "labelOverride": "HoreNVIDIA",
+        "behavesAs": "claude-sonnet-4-6",
+        "maxEffort": "max",
+        "anthropicFamilyTier": "sonnet",
+        "isFamilyDefault": true
+      },
+      {
+        "name": "claude-haiku-5-5",
+        "labelOverride": "HoreAUTO",
+        "behavesAs": "claude-haiku-5-5",
+        "maxEffort": "max",
+        "anthropicFamilyTier": "haiku",
+        "isFamilyDefault": true
+      },
+      {
+        "name": "claude-3-5-haiku-20241022",
+        "labelOverride": "HoreOLLAMA",
+        "behavesAs": "claude-3-5-haiku-20241022"
+      }
+    ]
+  }
+}

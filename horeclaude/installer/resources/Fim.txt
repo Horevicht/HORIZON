@@ -1,0 +1,11 @@
+Faltam três passos para conversar
+
+1. Para usar HoreAUTO, abra o FreeLLMAPI e copie a chave unificada. Se só vai usar Ollama, pule este passo.
+
+2. Abra o Finder, entre em Aplicativos e clique duas vezes em Configurar HoreRoute. Cole a chave quando solicitado e pressione Enter. A chave fica invisível. Pressione Enter para pular o endereço do HoreBox se não for usá-lo.
+
+3. O Finder selecionará HoreRoute.json. No Claude Desktop, abra Developer → Configure Third-Party Inference… e escolha Import configuration… no seletor do canto superior direito. Selecione o arquivo, clique em Apply Changes e depois em Relaunch now.
+
+Se o menu Developer estiver oculto, use Help → Troubleshooting → Enable Developer Mode.
+
+Guia e ajuda em github.com/Horevicht/HoreClaude

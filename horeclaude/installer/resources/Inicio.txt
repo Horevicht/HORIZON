@@ -1,0 +1,11 @@
+HoreClaude • Instalação do HoreRoute
+
+Use a conta do Mac que vai conversar pelo Claude. Você precisará da senha de administrador para instalar.
+
+Antes de continuar, instale o Python 3.9 ou mais recente de python.org/downloads/macos/. Se já tem Python 3 compatível, pule essa etapa.
+
+O instalador adiciona o configurador em Aplicativos e inicia o HoreRoute sempre que você entrar nesta conta. O serviço recebe pedidos do Claude no próprio Mac e reduz o contexto antes de encaminhá-los.
+
+O Claude Desktop, o FreeLLMAPI e o Ollama são instalados à parte. O Tailscale só é necessário para acessar o HoreBox pela rede privada.
+
+Guia completo em github.com/Horevicht/HoreClaude
