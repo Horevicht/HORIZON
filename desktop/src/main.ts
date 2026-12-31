@@ -14,6 +14,7 @@ import { logLoopbackState } from './loopback-check.js';
 import { todayStats, hourlyRequests, successRateToday } from './stats.js';
 import { normalizeLocale, nativeStrings, type NativeLocale } from './i18n.js';
 import { installGpuRecovery } from './gpu-recovery-host.js';
+import { startBridge, stopBridge } from './bridge-host.js';
 import { checkDashboardFiles } from './dashboard-health-host.js';
 import { initUpdater, getUpdateState, checkForUpdates, downloadUpdate, installUpdate, checkFromTray } from './updater.js';
 import { gatewayBaseUrl, parseBaseUrlKind } from './base-urls.js';
@@ -26,8 +27,8 @@ const DEFAULT_PORT = 31415;
 // Lean posture: one instance, menu-bar only. GPU stays ON — vibrancy
 // (the popover/dashboard glass) needs GPU compositing; with hardware
 // acceleration disabled, transparent windows render an opaque white.
-app.setName('FreeLLMAPI');
-app.setPath('userData', path.join(app.getPath('appData'), 'FreeLLMAPI'));
+app.setName('HoreBRIDGES');
+app.setPath('userData', path.join(app.getPath('appData'), 'HoreBRIDGES'));
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -289,6 +290,7 @@ if (!app.requestSingleInstanceLock()) {
   }
 
   app.whenReady().then(async () => {
+    app.on('before-quit', () => stopBridge());
     applyAppMenu();
     applyDockVisibility(loadConfig().showInDock ?? true);
 
@@ -343,6 +345,7 @@ if (!app.requestSingleInstanceLock()) {
         preferredPort: cfg.port ?? DEFAULT_PORT,
       });
       resolvedPort = port;
+      startBridge();
       // Before the first window opens: Windows' loopback can be broken (#2660).
       if (usesInProcessDashboard(process.platform)) serveDashboardInProcess(server, port);
       if (process.platform === 'win32') void logLoopbackState();

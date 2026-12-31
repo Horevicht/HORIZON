@@ -1,5 +1,5 @@
-appId: com.freellmapi.desktop
-productName: FreeLLMAPI
+appId: com.horebridges.desktop
+productName: HoreBRIDGES
 copyright: Copyright © 2026 Tash Ahmed
 directories:
   output: dist-electron
@@ -34,6 +34,8 @@ asarUnpack:
 extraResources:
   - from: client-dist
     to: client-dist
+  - from: bridge
+    to: bridge
 mac:
   artifactName: "${productName}-${version}-macos-${arch}.${ext}"
   category: public.app-category.developer-tools
