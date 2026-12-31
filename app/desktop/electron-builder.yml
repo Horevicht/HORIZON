@@ -1,5 +1,5 @@
 appId: com.horebridges.desktop
-productName: HoreBRIDGES
+productName: HORIZON
 copyright: Copyright © 2026 Tash Ahmed
 directories:
   output: dist-electron
