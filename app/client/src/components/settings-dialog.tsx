@@ -548,9 +548,7 @@ function PreviewSection({ state }: { state: CompressionState }) {
 
 type SystemDateMode = 'off' | 'web_search' | 'always'
 
-function GeneralSection({ open }: { open: boolean }) {
-  const { t } = useI18n()
-  const { theme, setTheme } = useTheme()
+function useGeneralSettings(active: boolean) {
   const loginItem = useDesktopLoginItem()
   const [systemDateMode, setSystemDateMode] = useState<SystemDateMode>('off')
   const [readyOnlyModels, setReadyOnlyModels] = useState(false)
@@ -558,7 +556,7 @@ function GeneralSection({ open }: { open: boolean }) {
   const [keepPartialAnswers, setKeepPartialAnswers] = useState(false)
 
   useEffect(() => {
-    if (!open) return
+    if (!active) return
     let cancelled = false
     apiFetch<{ mode: SystemDateMode }>('/api/settings/system-date')
       .then(res => {
@@ -583,7 +581,7 @@ function GeneralSection({ open }: { open: boolean }) {
       })
       .catch(() => { /* keep default when offline/test env */ })
     return () => { cancelled = true }
-  }, [open])
+  }, [active])
 
   function updateReadyOnlyModels(next: boolean) {
     const prev = readyOnlyModels
@@ -637,9 +635,39 @@ function GeneralSection({ open }: { open: boolean }) {
     })
   }
 
+  return {
+    loginItem,
+    systemDateMode,
+    readyOnlyModels,
+    providerModels,
+    keepPartialAnswers,
+    updateSystemDateMode,
+    updateReadyOnlyModels,
+    updateProviderModels,
+    updateKeepPartialAnswers,
+  }
+}
+
+function GeneralSection({
+  systemDateMode,
+  updateSystemDateMode,
+  readyOnlyModels,
+  updateReadyOnlyModels,
+  providerModels,
+  updateProviderModels,
+  keepPartialAnswers,
+  updateKeepPartialAnswers,
+  loginItem,
+  showHeader = true,
+}: ReturnType<typeof useGeneralSettings> & { showHeader?: boolean }) {
+  const { t } = useI18n()
+  const { theme, setTheme } = useTheme()
+
   return (
     <>
-      <SectionHeader title={t('settings.sectionGeneral')} description={t('settings.generalDescription')} />
+      {showHeader && (
+        <SectionHeader title={t('settings.sectionGeneral')} description={t('settings.generalDescription')} />
+      )}
       <Row label={t('settings.language')} control={<LanguageCombobox />} />
       <Row
         label={t('settings.theme')}
@@ -727,33 +755,20 @@ function GeneralSection({ open }: { open: boolean }) {
   )
 }
 
-export function SettingsDialog({
-  open,
-  onOpenChange,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
+// The settings without any dialog chrome: the SettingsDialog popup and the
+// HoreConfig page both host this body, so the HoreConfig tab and the in-app
+// shortcut can never drift apart.
+export function SettingsSections({ initialSection = 'general' }: { initialSection?: SectionId }) {
   const { t } = useI18n()
-  const [section, setSection] = useState<SectionId>('general')
-  const state = useCompressionSettings(open)
+  const [section, setSection] = useState<SectionId>(initialSection)
+  const general = useGeneralSettings(true)
+  const state = useCompressionSettings(true)
   const { config, busy, error, save } = state
   const compressionSection = section !== 'general'
   const loading = compressionSection && !config && busy === 'load'
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogPopup maxWidth="max-w-3xl" className="flex flex-col overflow-y-hidden p-0">
-        <div className="flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6">
-          <DialogTitle>{t('settings.title')}</DialogTitle>
-          <DialogClose
-            aria-label={t('common.dismiss')}
-            className="-me-1 rounded-lg p-1 text-muted-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <X className="size-4" />
-          </DialogClose>
-        </div>
-
+    <>
         <div className="flex min-h-0 flex-1 flex-col sm:flex-row">
           {/* Sidebar on ≥sm, scrollable tab strip below it — the same
               breakpoint-swap the navbar uses for its own navigation. */}
@@ -785,7 +800,7 @@ export function SettingsDialog({
 
           {/* min-height keeps the popup from resizing as sections are switched. */}
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:min-h-[27rem] sm:px-6 sm:py-6">
-            {section === 'general' && <GeneralSection open={open} />}
+            {section === 'general' && <GeneralSection {...general} />}
             {loading && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Loader2 className="size-4 animate-spin" />
@@ -818,6 +833,32 @@ export function SettingsDialog({
             </button>
           </div>
         )}
+    </>
+  )
+}
+
+export function SettingsDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const { t } = useI18n()
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogPopup maxWidth="max-w-3xl" className="flex flex-col overflow-y-hidden p-0">
+        <div className="flex items-center justify-between gap-4 border-b px-5 py-4 sm:px-6">
+          <DialogTitle>{t('settings.title')}</DialogTitle>
+          <DialogClose
+            aria-label={t('common.dismiss')}
+            className="-me-1 rounded-lg p-1 text-muted-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <X className="size-4" />
+          </DialogClose>
+        </div>
+        {open && <SettingsSections />}
       </DialogPopup>
     </Dialog>
   )

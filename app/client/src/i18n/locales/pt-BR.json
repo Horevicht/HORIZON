@@ -1601,5 +1601,9 @@
     "modelsTitle": "Modelos expostos ao Claude",
     "colModel": "ID",
     "colLabel": "Label"
+  },
+  "horeconfig": {
+    "title": "HoreConfig",
+    "description": "Configurações gerais do app: idioma, tema, listagem de modelos, injeção de data e compressão."
   }
 }

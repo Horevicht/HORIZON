@@ -30,7 +30,6 @@ import { apiFetch, logout } from '@/lib/api'
 import { toast } from '@/lib/toast'
 import { ThemeProvider } from '@/theme'
 
-const OPEN_SETTINGS_EVENT = 'horizon:open-settings'
 
 // Route pages are code-split: each loads on first navigation instead of
 // shipping in the entry chunk. Shell, navbar and auth gate stay eager.
@@ -39,6 +38,7 @@ const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
 const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
 const HoreAnthropicPage = lazy(() => import('@/pages/HoreAnthropicPage'))
+const HoreConfigPage = lazy(() => import('@/pages/HoreConfigPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
 const EmbeddingsPage = lazy(() => import('@/pages/EmbeddingsPage'))
@@ -267,12 +267,6 @@ function Navbar() {
     window.addEventListener(OPEN_UPDATES_EVENT, open)
     return () => window.removeEventListener(OPEN_UPDATES_EVENT, open)
   }, [])
-  // The HoreConfig tab route asks for the settings dialog the same way.
-  useEffect(() => {
-    const open = () => setSettingsOpen(true)
-    window.addEventListener(OPEN_SETTINGS_EVENT, open)
-    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open)
-  }, [])
   const [credentialsMode, setCredentialsMode] = useState<'password' | 'email' | null>(null)
   const { data: authStatus } = useQuery<AuthStatus>({
     queryKey: ['auth-status'],
@@ -498,23 +492,11 @@ function AppShell({ children }: { children: ReactNode }) {
   )
 }
 
-// HoreConfig tab: the settings live in a dialog, so the route opens it and
-// returns to the models tab (the dialog takes over from there).
 // HoreOTA tab: opens the Updates dialog (same event the pill uses) and returns.
 function HoreOtaRoute() {
   const navigate = useNavigate()
   useEffect(() => {
     openUpdates()
-    navigate('/models', { replace: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  return null
-}
-
-function HoreConfigRoute() {
-  const navigate = useNavigate()
-  useEffect(() => {
-    window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))
     navigate('/models', { replace: true })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -559,7 +541,7 @@ function App() {
                       <Route path="/agents" element={<AgentsPage />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
                       <Route path="/horeroute" element={<FallbackPage />} />
-                      <Route path="/horeconfig" element={<HoreConfigRoute />} />
+                      <Route path="/horeconfig" element={<HoreConfigPage />} />
                       <Route path="/horeota" element={<HoreOtaRoute />} />
                       <Route path="/horebridges" element={<HoreBridgesPage />} />
                       <Route path="/horeanthropic" element={<HoreAnthropicPage />} />
