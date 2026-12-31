@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 import argparse, http.client, http.server, hmac, json, os, pathlib, select, socket, tempfile, threading, time, urllib.parse, uuid
-PORT = 31416
-UPSTREAM = int(os.environ.get("HOREROUTE_UPSTREAM", "31415"))
+PORT = int(os.environ.get("HOREROUTE_PORT", "31416"))
+_UP = os.environ.get("HOREROUTE_UPSTREAM", "http://127.0.0.1:31420")
+_UP = _UP if "://" in _UP else "http://127.0.0.1:" + _UP
+_UPU = urllib.parse.urlsplit(_UP)
+UPSTREAM_HOST = _UPU.hostname or "127.0.0.1"
+UPSTREAM = _UPU.port or 31420
+VERSION = "1.0.0"
 LOCAL = "claude-3-5-haiku-20241022"
 LEGACY_LOCAL = "claude-sonnet-4-5"
 LOCAL_LABEL = "HoreOLLAMA"
@@ -144,8 +149,30 @@ class Bridge(http.server.BaseHTTPRequestHandler):
             self.wfile.write(data);self.wfile.flush()
         except OSError:pass
         self.close_connection=True
-    def do_GET(self):self.forward()
+    def do_GET(self):
+        path=urllib.parse.urlsplit(self.path).path.rstrip('/')
+        if path=='/health':return self.health()
+        if path=='/ready':return self.ready()
+        self.forward()
     def do_POST(self):self.forward()
+    def health(self):
+        self._json(200,{'ok':True,'status':'ready','bridge':'ready','version':VERSION,'upstream_port':self.server.upstream_port})
+    def ready(self):
+        ok=False
+        try:
+            c=http.client.HTTPConnection(self.server.upstream_host,self.server.upstream_port,timeout=2)
+            c.request('GET','/health')
+            r=c.getresponse();r.read(256);ok=(r.status<500);c.close()
+        except (OSError,http.client.HTTPException):ok=False
+        self._json(200 if ok else 503,{'ok':ok,'status':'ready' if ok else 'degraded','bridge':'ready','version':VERSION,'upstream':'ready' if ok else 'unavailable','upstream_port':self.server.upstream_port})
+    def _json(self,code,obj):
+        try:
+            data=json.dumps(obj).encode()
+            self.send_response(code);self.send_header('Content-Type','application/json')
+            self.send_header('Content-Length',str(len(data)));self.send_header('Connection','close');self.end_headers()
+            self.wfile.write(data);self.wfile.flush()
+        except OSError:pass
+        self.close_connection=True
     def forward(self):
         self.close_connection=True
         self.connection.settimeout(60)
@@ -224,7 +251,7 @@ class Bridge(http.server.BaseHTTPRequestHandler):
             if not self.server.upstream_key:
                 return self.error_json(503, 'Abra Configurar HoreRoute e informe a chave do FreeLLMAPI.')
             headers['x-api-key']=self.server.upstream_key
-            conn = http.client.HTTPConnection('127.0.0.1', self.server.upstream_port, timeout=600)
+            conn = http.client.HTTPConnection(self.server.upstream_host, self.server.upstream_port, timeout=600)
         stop=threading.Event()
         def monitor():
             while not stop.wait(.3):
@@ -358,6 +385,7 @@ def main():
         keyfile = args.exportacao.expanduser().parent.parent / 'freellm.key'
         server.upstream_key = (keyfile.read_text().strip() if keyfile.is_file() else '') if args.service else key
         server.upstream_port=UPSTREAM
+        server.upstream_host=UPSTREAM_HOST
         server.power = HorePower(OLLAMA_HOST) if OLLAMA_HOST not in ('127.0.0.1', 'localhost') else None
         inference['baseUrl']=f'http://127.0.0.1:{PORT}/'
         for mid,route,label,tier in CANON:
