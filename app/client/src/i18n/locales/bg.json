@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Модели",
+    "horeroute": "HoreRoute",
     "playground": "Детска площадка",
     "keys": "Ключове",
     "analytics": "Аналитика",
@@ -60,7 +61,7 @@
     "emailChanged": "Имейлът е сменен.",
     "passwordReset": "Паролата е нулирана. Влезте отново.",
     "resetCodeDockerHint": "Работите в Docker? Кодът е в лога на контейнера: docker logs <container>.",
-    "desktopSessionFailed": "Таблото не успя да влезе в локалния сървър. Затворете HoreLLM и го отворете отново.",
+    "desktopSessionFailed": "Таблото не успя да влезе в локалния сървър. Затворете HORIZON и го отворете отново.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Преглед",
     "generalDescription": "Език и външен вид на този панел.",
     "startAtLogin": "Стартиране при стартиране на системата",
-    "startAtLoginHelp": "Автоматично стартирайте HoreLLM при влизане в компютъра си.",
+    "startAtLoginHelp": "Автоматично стартирайте HORIZON при влизане в компютъра си.",
     "advancedDescription": "Прагове и предпазители на веригата за компресия.",
     "compressionTitle": "Компресия на промпта",
     "compressionDescription": "Намалете размера на заявката преди маршрутизиране, като запазите код, грешки, пътища, числа и дефиниции на инструменти.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Тази инсталация не съдържа информация за commit.",
     "checkFailed": "Актуализациите не можаха да бъдат проверени.",
     "autoUpdateCheck": "Автоматична проверка за актуализации",
-    "restartAfterUpdate": "Рестартирайте HoreLLM след завършване на компилацията.",
+    "restartAfterUpdate": "Рестартирайте HORIZON след завършване на компилацията.",
     "downloadUpdate": "Изтегли актуализацията",
     "downloadingUpdate": "Изтегляне… {percent}%",
     "restartToUpdate": "Рестартирай за актуализиране",
-    "updateReadyHint": "Изтеглено. HoreLLM архивира данните ви, рестартира и отваря новата версия.",
+    "updateReadyHint": "Изтеглено. HORIZON архивира данните ви, рестартира и отваря новата версия.",
     "updateInstallFailed": "Актуализацията не можа да се инсталира.",
     "updateNow": "Актуализирай сега",
-    "updatingContainer": "Изтегля се новият образ и се рестартира. Страницата ще се презареди, когато HoreLLM се върне.",
+    "updatingContainer": "Изтегля се новият образ и се рестартира. Страницата ще се презареди, когато HORIZON се върне.",
     "updateNowFailed": "Актуализаторът не прие заявката. Проверете дали контейнерът watchtower работи.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Месечен бюджет за жетони",
     "remaining": "Останали",
     "used": "Употребявана",
-    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън HoreLLM, не се отчита.",
+    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън HORIZON, не се отчита.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "НОВО",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Опитай пак",
       "error": "Обобщението Wrapped не можа да се зареди.",
       "emptyTitle": "Все още няма активност",
@@ -1200,7 +1201,7 @@
     "activating": "Активирам...",
     "keyHint": "Ключът ви е в имейла за покупка и на страницата след плащане. Изгуби го?",
     "recoverKey": "Възстановете го на уебсайта",
-    "upsellTitle": "HoreLLM Premium: 19 $ на година",
+    "upsellTitle": "HORIZON Premium: 19 $ на година",
     "upsellDescription": "Нови безплатни модели веднага щом се появят, вместо 30 дни по-късно. Един ключ, всяко устройство. Отмени по всяко време; Рутерът остава свободен завинаги.",
     "aheadLabel": "Нови модели в живия поток, които още не са в безплатния каталог",
     "ownKeys": "Заявките продължават да използват вашите собствени ключове за доставчици и безплатните им лимити.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Крайна точка",
     "documentation": "Документация",
     "connect": {
-      "button": "Свързване с HoreLLM",
+      "button": "Свързване с HORIZON",
       "details": "Подробности за настройката",
       "gateway": "Локален шлюз",
       "saved": "Конфигурацията е запазена",
@@ -1348,7 +1349,7 @@
       "all": "Агенти",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Настолното приложение ChatGPT използва същите настройки, затова и то преминава към HoreLLM. Можете да отмените това тук по всяко време.",
+      "shared": "Настолното приложение ChatGPT използва същите настройки, затова и то преминава към HORIZON. Можете да отмените това тук по всяко време.",
       "undone": "Предишните ви настройки са върнати. Рестартирайте {name} и настолното приложение ChatGPT, ако са отворени."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Инсталирана е по-нова версия на HoreLLM.",
+    "newBuild": "Инсталирана е по-нова версия на HORIZON.",
     "reload": "Презареди"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Свързване на агент",
-    "body": "{client} на този компютър иска да използва вашия рутер HoreLLM.",
+    "body": "{client} на този компютър иска да използва вашия рутер HORIZON.",
     "code": "Проверете дали агентът ви показва същия код:",
     "access": "Одобрението му дава вашия единен API ключ и включва MCP сървъра. Той не може да вижда ключовете ви за доставчици.",
     "approve": "Одобряване",

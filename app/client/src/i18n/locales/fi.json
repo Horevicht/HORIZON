@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Mallit",
+    "horeroute": "HoreRoute",
     "playground": "Leikkipaikka",
     "keys": "Avaimet",
     "analytics": "Analytiikka",
@@ -60,7 +61,7 @@
     "emailChanged": "Sähköposti vaihdettu.",
     "passwordReset": "Salasana palautettu. Kirjaudu sisään.",
     "resetCodeDockerHint": "Onko käytössä Docker? Koodi on kontin lokissa: docker logs <container>.",
-    "desktopSessionFailed": "Hallintapaneeli ei voinut kirjautua paikalliselle palvelimelle. Sulje HoreLLM ja avaa se uudelleen.",
+    "desktopSessionFailed": "Hallintapaneeli ei voinut kirjautua paikalliselle palvelimelle. Sulje HORIZON ja avaa se uudelleen.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Esikatselu",
     "generalDescription": "Tämän hallintapaneelin kieli ja ulkoasu.",
     "startAtLogin": "Käynnistä järjestelmän käynnistyessä",
-    "startAtLoginHelp": "Käynnistä HoreLLM automaattisesti, kun kirjaudut tietokoneelle.",
+    "startAtLoginHelp": "Käynnistä HORIZON automaattisesti, kun kirjaudut tietokoneelle.",
     "advancedDescription": "Pakkausputken raja-arvot ja turvakytkimet.",
     "compressionTitle": "Promptien pakkaus",
     "compressionDescription": "Pienennä pyynnön kokoa ennen reititystä säilyttäen koodin, virheet, polut, numerot ja työkalumääritykset.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Tämä asennus ei sisällä commit-tietoja.",
     "checkFailed": "Päivitysten tarkistaminen epäonnistui.",
     "autoUpdateCheck": "Automaattinen päivitystarkistus",
-    "restartAfterUpdate": "Käynnistä HoreLLM uudelleen koonnin valmistuttua.",
+    "restartAfterUpdate": "Käynnistä HORIZON uudelleen koonnin valmistuttua.",
     "downloadUpdate": "Lataa päivitys",
     "downloadingUpdate": "Ladataan… {percent} %",
     "restartToUpdate": "Käynnistä uudelleen päivittääksesi",
-    "updateReadyHint": "Ladattu. HoreLLM varmuuskopioi tietosi, käynnistyy uudelleen ja avaa uuden version.",
+    "updateReadyHint": "Ladattu. HORIZON varmuuskopioi tietosi, käynnistyy uudelleen ja avaa uuden version.",
     "updateInstallFailed": "Päivitystä ei voitu asentaa.",
     "updateNow": "Päivitä nyt",
-    "updatingContainer": "Ladataan uutta imagea ja käynnistetään uudelleen. Sivu latautuu uudelleen, kun HoreLLM palaa.",
+    "updatingContainer": "Ladataan uutta imagea ja käynnistetään uudelleen. Sivu latautuu uudelleen, kun HORIZON palaa.",
     "updateNowFailed": "Päivittäjä ei hyväksynyt pyyntöä. Tarkista, että watchtower-kontti on käynnissä.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Kuukausittainen token-budjetti",
     "remaining": "jäljelle jääminen",
     "used": "käytetty",
-    "usedScopeHint": "Chat-pyynnöt tämän kalenterikuukauden alusta, vain malleissa, joilla on julkaistu kuukausikiintiö. Kaikki mallit yhteensä käyttivät {total}. Liikennettä, jonka lähetät palveluntarjoajalle HoreLLM:n ulkopuolella, ei lasketa.",
+    "usedScopeHint": "Chat-pyynnöt tämän kalenterikuukauden alusta, vain malleissa, joilla on julkaistu kuukausikiintiö. Kaikki mallit yhteensä käyttivät {total}. Liikennettä, jonka lähetät palveluntarjoajalle HORIZON:n ulkopuolella, ei lasketa.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "UUSI",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Yritä uudelleen",
       "error": "Wrapped-yhteenvedon lataus epäonnistui.",
       "emptyTitle": "Ei vielä toimintaa",
@@ -1200,7 +1201,7 @@
     "activating": "Aktivoidaan...",
     "keyHint": "Avaimesi löytyy ostosähköpostistasi ja jälkikassasivulta. Kadotitko sen?",
     "recoverKey": "Palauta se verkkosivuilta",
-    "upsellTitle": "HoreLLM Premium: 19 $ vuodessa",
+    "upsellTitle": "HORIZON Premium: 19 $ vuodessa",
     "upsellDescription": "Uusia ilmaisia malleja heti kun ne ovat olemassa, eivätkä 30 päivän päästä. Yksi avain, jokainen laite. Peruuta milloin tahansa; Reititin pysyy vapaana ikuisesti.",
     "aheadLabel": "Uudet mallit live-syötteessä, eivät vielä ilmaisessa luettelossa",
     "ownKeys": "Pyynnöt käyttävät edelleen omia palveluntarjoaja-avaimiasi ja palveluntarjoajien ilmaisia rajoja.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Päätepiste",
     "documentation": "Dokumentaatio",
     "connect": {
-      "button": "Yhdistä HoreLLMin",
+      "button": "Yhdistä HORIZONin",
       "details": "Asetusten tiedot",
       "gateway": "Paikallinen yhdyskäytävä",
       "saved": "Asetukset tallennettu",
@@ -1348,7 +1349,7 @@
       "all": "Agentit",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT-työpöytäsovellus käyttää samoja asetuksia, joten sekin siirtyy HoreLLMin. Voit kumota tämän täällä milloin tahansa.",
+      "shared": "ChatGPT-työpöytäsovellus käyttää samoja asetuksia, joten sekin siirtyy HORIZONin. Voit kumota tämän täällä milloin tahansa.",
       "undone": "Aiemmat asetuksesi on palautettu. Käynnistä {name} ja ChatGPT-työpöytäsovellus uudelleen, jos ne ovat auki."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "HoreLLM:n uudempi versio on asennettu.",
+    "newBuild": "HORIZON:n uudempi versio on asennettu.",
     "reload": "Lataa uudelleen"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Yhdistä agentti",
-    "body": "{client} tällä tietokoneella haluaa käyttää HoreLLM-reititintäsi.",
+    "body": "{client} tällä tietokoneella haluaa käyttää HORIZON-reititintäsi.",
     "code": "Tarkista, että agenttisi näyttää saman koodin:",
     "access": "Hyväksyminen antaa sille yhtenäisen API-avaimesi ja kytkee MCP-palvelimen päälle. Se ei näe palveluntarjoajien avaimiasi.",
     "approve": "Hyväksy",

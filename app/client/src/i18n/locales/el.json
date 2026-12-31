@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Μοντέλα",
+    "horeroute": "HoreRoute",
     "playground": "Παιδική χαρά",
     "keys": "Κλειδιά",
     "analytics": "Ανάλυση",
@@ -60,7 +61,7 @@
     "emailChanged": "Το e-mail άλλαξε.",
     "passwordReset": "Ο κωδικός επαναφέρθηκε. Συνδεθείτε.",
     "resetCodeDockerHint": "Εκτελείται σε Docker; Ο κωδικός βρίσκεται στο αρχείο καταγραφής του container: docker logs <container>.",
-    "desktopSessionFailed": "Ο πίνακας ελέγχου δεν μπόρεσε να συνδεθεί στον τοπικό διακομιστή. Κλείστε το HoreLLM και ανοίξτε το ξανά.",
+    "desktopSessionFailed": "Ο πίνακας ελέγχου δεν μπόρεσε να συνδεθεί στον τοπικό διακομιστή. Κλείστε το HORIZON και ανοίξτε το ξανά.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Προεπισκόπηση",
     "generalDescription": "Γλώσσα και εμφάνιση αυτού του πίνακα ελέγχου.",
     "startAtLogin": "Εκκίνηση κατά την εκκίνηση του συστήματος",
-    "startAtLoginHelp": "Εκκινήστε αυτόματα το HoreLLM όταν συνδέεστε στον υπολογιστή σας.",
+    "startAtLoginHelp": "Εκκινήστε αυτόματα το HORIZON όταν συνδέεστε στον υπολογιστή σας.",
     "advancedDescription": "Όρια και διακόπτες ασφαλείας για τη ροή συμπίεσης.",
     "compressionTitle": "Συμπίεση prompt",
     "compressionDescription": "Μειώστε το μέγεθος του αιτήματος πριν από τη δρομολόγηση, διατηρώντας κώδικα, σφάλματα, διαδρομές, αριθμούς και ορισμούς εργαλείων.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Αυτή η εγκατάσταση δεν περιλαμβάνει πληροφορίες commit.",
     "checkFailed": "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.",
     "autoUpdateCheck": "Αυτόματος έλεγχος ενημερώσεων",
-    "restartAfterUpdate": "Επανεκκινήστε το HoreLLM μετά την ολοκλήρωση του build.",
+    "restartAfterUpdate": "Επανεκκινήστε το HORIZON μετά την ολοκλήρωση του build.",
     "downloadUpdate": "Λήψη ενημέρωσης",
     "downloadingUpdate": "Λήψη… {percent}%",
     "restartToUpdate": "Επανεκκίνηση για ενημέρωση",
-    "updateReadyHint": "Η λήψη ολοκληρώθηκε. Το HoreLLM δημιουργεί αντίγραφο ασφαλείας των δεδομένων σας, επανεκκινείται και ανοίγει τη νέα έκδοση.",
+    "updateReadyHint": "Η λήψη ολοκληρώθηκε. Το HORIZON δημιουργεί αντίγραφο ασφαλείας των δεδομένων σας, επανεκκινείται και ανοίγει τη νέα έκδοση.",
     "updateInstallFailed": "Η ενημέρωση δεν ήταν δυνατό να εγκατασταθεί.",
     "updateNow": "Ενημέρωση τώρα",
-    "updatingContainer": "Λήψη της νέας εικόνας και επανεκκίνηση. Η σελίδα θα φορτωθεί ξανά όταν επιστρέψει το HoreLLM.",
+    "updatingContainer": "Λήψη της νέας εικόνας και επανεκκίνηση. Η σελίδα θα φορτωθεί ξανά όταν επιστρέψει το HORIZON.",
     "updateNowFailed": "Το πρόγραμμα ενημέρωσης δεν δέχτηκε το αίτημα. Ελέγξτε ότι εκτελείται το κοντέινερ watchtower.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Μηνιαίος προϋπολογισμός token",
     "remaining": "υπόλοιπο",
     "used": "μεταχειρισμένο",
-    "usedScopeHint": "Αιτήματα συνομιλίας από την αρχή αυτού του ημερολογιακού μήνα, μόνο σε μοντέλα με δημοσιευμένο μηνιαίο όριο. Όλα τα μοντέλα μαζί χρησιμοποίησαν {total}. Η κίνηση που στέλνετε σε πάροχο εκτός HoreLLM δεν μετράται.",
+    "usedScopeHint": "Αιτήματα συνομιλίας από την αρχή αυτού του ημερολογιακού μήνα, μόνο σε μοντέλα με δημοσιευμένο μηνιαίο όριο. Όλα τα μοντέλα μαζί χρησιμοποίησαν {total}. Η κίνηση που στέλνετε σε πάροχο εκτός HORIZON δεν μετράται.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "ΝΕΟ",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Επανάληψη",
       "error": "Αποτυχία φόρτωσης της σύνοψης Wrapped.",
       "emptyTitle": "Καμία δραστηριότητα ακόμη",
@@ -1200,7 +1201,7 @@
     "activating": "Ενεργοποίηση...",
     "keyHint": "Το κλειδί σας βρίσκεται στο email αγοράς και στη σελίδα μετά την ολοκλήρωση της αγοράς. Το χάσατε;",
     "recoverKey": "Ανακτήστε το στον ιστότοπο",
-    "upsellTitle": "HoreLLM Premium: 19 $ τον χρόνο",
+    "upsellTitle": "HORIZON Premium: 19 $ τον χρόνο",
     "upsellDescription": "Νέα δωρεάν μοντέλα τη στιγμή που υπάρχουν, αντί για 30 ημέρες αργότερα. Ένα κλειδί, κάθε συσκευή. Ακύρωση ανά πάσα στιγμή. Ο δρομολογητής παραμένει ελεύθερος για πάντα.",
     "aheadLabel": "Νέα μοντέλα στη ζωντανή ροή που δεν υπάρχουν ακόμη στον δωρεάν κατάλογο",
     "ownKeys": "Τα αιτήματα συνεχίζουν να χρησιμοποιούν τα δικά σας κλειδιά παρόχων και τα δωρεάν όριά τους.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Τελικό σημείο",
     "documentation": "Τεκμηρίωση",
     "connect": {
-      "button": "Σύνδεση με HoreLLM",
+      "button": "Σύνδεση με HORIZON",
       "details": "Λεπτομέρειες ρύθμισης",
       "gateway": "Τοπική πύλη",
       "saved": "Οι ρυθμίσεις αποθηκεύτηκαν",
@@ -1348,7 +1349,7 @@
       "all": "Πράκτορες",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Η εφαρμογή ChatGPT για υπολογιστή χρησιμοποιεί τις ίδιες ρυθμίσεις, οπότε περνά και αυτή στο HoreLLM. Μπορείτε να το αναιρέσετε εδώ οποτεδήποτε.",
+      "shared": "Η εφαρμογή ChatGPT για υπολογιστή χρησιμοποιεί τις ίδιες ρυθμίσεις, οπότε περνά και αυτή στο HORIZON. Μπορείτε να το αναιρέσετε εδώ οποτεδήποτε.",
       "undone": "Οι προηγούμενες ρυθμίσεις σας επανήλθαν. Επανεκκινήστε το {name} και την εφαρμογή ChatGPT αν είναι ανοιχτά."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Έχει εγκατασταθεί νεότερη έκδοση του HoreLLM.",
+    "newBuild": "Έχει εγκατασταθεί νεότερη έκδοση του HORIZON.",
     "reload": "Επαναφόρτωση"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Σύνδεση πράκτορα",
-    "body": "Το {client} σε αυτόν τον υπολογιστή θέλει να χρησιμοποιήσει τον δρομολογητή HoreLLM σας.",
+    "body": "Το {client} σε αυτόν τον υπολογιστή θέλει να χρησιμοποιήσει τον δρομολογητή HORIZON σας.",
     "code": "Ελέγξτε ότι ο πράκτοράς σας εμφανίζει τον ίδιο κωδικό:",
     "access": "Με την έγκριση λαμβάνει το ενιαίο κλειδί API σας και ενεργοποιείται ο διακομιστής MCP. Δεν μπορεί να δει τα κλειδιά παρόχων σας.",
     "approve": "Έγκριση",

@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "ಮಾದರಿಗಳು",
+    "horeroute": "HoreRoute",
     "playground": "ಆಟದ ಮೈದಾನ",
     "keys": "ಕೀಲಿಗಳು",
     "analytics": "ಅನಾಲಿಟಿಕ್ಸ್",
@@ -60,7 +61,7 @@
     "emailChanged": "ಇಮೇಲ್ ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ.",
     "passwordReset": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಸೈನ್ ಇನ್ ಮಾಡಿ.",
     "resetCodeDockerHint": "Docker ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ? ಕೋಡ್ ಕಂಟೈನರ್ ಲಾಗ್‌ನಲ್ಲಿದೆ: docker logs <container>.",
-    "desktopSessionFailed": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಸ್ಥಳೀಯ ಸರ್ವರ್‌ಗೆ ಸೈನ್ ಇನ್ ಆಗಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. HoreLLM ಅನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.",
+    "desktopSessionFailed": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಸ್ಥಳೀಯ ಸರ್ವರ್‌ಗೆ ಸೈನ್ ಇನ್ ಆಗಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. HORIZON ಅನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "ಪೂರ್ವವೀಕ್ಷಣೆ",
     "generalDescription": "ಈ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನ ಭಾಷೆ ಮತ್ತು ನೋಟ.",
     "startAtLogin": "ಸಿಸ್ಟಮ್ ಸ್ಟಾರ್ಟ್ಅಪ್ನಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ",
-    "startAtLoginHelp": "ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ HoreLLM ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ.",
+    "startAtLoginHelp": "ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿದಾಗ HORIZON ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭಿಸಿ.",
     "advancedDescription": "ಸಂಕೋಚನ ಪೈಪ್‌ಲೈನ್‌ಗಾಗಿ ಮಿತಿಗಳು ಮತ್ತು ಸುರಕ್ಷತಾ ಸ್ವಿಚ್‌ಗಳು.",
     "compressionTitle": "ಪ್ರಾಂಪ್ಟ್ ಸಂಕೋಚನ",
     "compressionDescription": "ಕೋಡ್, ದೋಷಗಳು, ಪಾತ್‌ಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಟೂಲ್ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ಉಳಿಸಿಕೊಂಡು ರೂಟಿಂಗ್‌ಗೆ ಮೊದಲು ವಿನಂತಿಯ ಗಾತ್ರವನ್ನು ಕಡಿಮೆ ಮಾಡಿ.",
@@ -178,14 +179,14 @@
     "notGitInstall": "ಈ ಸ್ಥಾಪನೆಯು ಕಮಿಟ್ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಿಲ್ಲ.",
     "checkFailed": "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
     "autoUpdateCheck": "ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣ ಪರಿಶೀಲನೆ",
-    "restartAfterUpdate": "ಬಿಲ್ಡ್ ಪೂರ್ಣಗೊಂಡ ನಂತರ HoreLLM ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.",
+    "restartAfterUpdate": "ಬಿಲ್ಡ್ ಪೂರ್ಣಗೊಂಡ ನಂತರ HORIZON ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.",
     "downloadUpdate": "ಅಪ್‌ಡೇಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
     "downloadingUpdate": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… {percent}%",
     "restartToUpdate": "ಅಪ್‌ಡೇಟ್ ಮಾಡಲು ಮರುಪ್ರಾರಂಭಿಸಿ",
-    "updateReadyHint": "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ. HoreLLM ನಿಮ್ಮ ಡೇಟಾದ ಬ್ಯಾಕಪ್ ತೆಗೆದು, ಮರುಪ್ರಾರಂಭಿಸಿ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ತೆರೆಯುತ್ತದೆ.",
+    "updateReadyHint": "ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ. HORIZON ನಿಮ್ಮ ಡೇಟಾದ ಬ್ಯಾಕಪ್ ತೆಗೆದು, ಮರುಪ್ರಾರಂಭಿಸಿ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ತೆರೆಯುತ್ತದೆ.",
     "updateInstallFailed": "ಅಪ್‌ಡೇಟ್ ಅನ್ನು ಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ.",
     "updateNow": "ಈಗಲೇ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
-    "updatingContainer": "ಹೊಸ ಇಮೇಜ್ ಎಳೆಯಲಾಗುತ್ತಿದೆ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ. HoreLLM ಮರಳಿದಾಗ ಈ ಪುಟ ಮರುಲೋಡ್ ಆಗುತ್ತದೆ.",
+    "updatingContainer": "ಹೊಸ ಇಮೇಜ್ ಎಳೆಯಲಾಗುತ್ತಿದೆ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ. HORIZON ಮರಳಿದಾಗ ಈ ಪುಟ ಮರುಲೋಡ್ ಆಗುತ್ತದೆ.",
     "updateNowFailed": "ಅಪ್‌ಡೇಟರ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ. watchtower ಕಂಟೇನರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "ಮಾಸಿಕ ಟೋಕನ್ ಬಜೆಟ್",
     "remaining": "ಉಳಿದಿದೆ",
     "used": "ಬಳಸಲಾಗಿದೆ",
-    "usedScopeHint": "ಈ ಕ್ಯಾಲೆಂಡರ್ ತಿಂಗಳ ಆರಂಭದಿಂದ ಚಾಟ್ ವಿನಂತಿಗಳು, ಪ್ರಕಟಿತ ಮಾಸಿಕ ಕೋಟಾ ಇರುವ ಮಾದರಿಗಳಲ್ಲಿ ಮಾತ್ರ. ಎಲ್ಲಾ ಮಾದರಿಗಳು ಒಟ್ಟಾಗಿ {total} ಬಳಸಿವೆ. HoreLLM ಹೊರಗೆ ಪೂರೈಕೆದಾರರಿಗೆ ಕಳುಹಿಸುವ ಟ್ರಾಫಿಕ್ ಎಣಿಕೆಯಾಗುವುದಿಲ್ಲ.",
+    "usedScopeHint": "ಈ ಕ್ಯಾಲೆಂಡರ್ ತಿಂಗಳ ಆರಂಭದಿಂದ ಚಾಟ್ ವಿನಂತಿಗಳು, ಪ್ರಕಟಿತ ಮಾಸಿಕ ಕೋಟಾ ಇರುವ ಮಾದರಿಗಳಲ್ಲಿ ಮಾತ್ರ. ಎಲ್ಲಾ ಮಾದರಿಗಳು ಒಟ್ಟಾಗಿ {total} ಬಳಸಿವೆ. HORIZON ಹೊರಗೆ ಪೂರೈಕೆದಾರರಿಗೆ ಕಳುಹಿಸುವ ಟ್ರಾಫಿಕ್ ಎಣಿಕೆಯಾಗುವುದಿಲ್ಲ.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "ಹೊಸದು",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
       "error": "Wrapped ಸಾರಾಂಶವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
       "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಇಲ್ಲ",
@@ -1200,7 +1201,7 @@
     "activating": "ಸಕ್ರಿಯಗೊಳಿಸಲಾಗುತ್ತಿದೆ...",
     "keyHint": "ನಿಮ್ಮ ಕೀ ನಿಮ್ಮ ಖರೀದಿ ಇಮೇಲ್‌ನಲ್ಲಿ ಮತ್ತು ನಂತರದ ಚೆಕ್‌ಔಟ್ ಪುಟದಲ್ಲಿದೆ. ಅದನ್ನು ಕಳೆದುಕೊಂಡೆ?",
     "recoverKey": "ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಅದನ್ನು ಮರುಪಡೆಯಿರಿ",
-    "upsellTitle": "HoreLLM Premium: ವರ್ಷಕ್ಕೆ $19",
+    "upsellTitle": "HORIZON Premium: ವರ್ಷಕ್ಕೆ $19",
     "upsellDescription": "30 ದಿನಗಳ ನಂತರದ ಬದಲಿಗೆ ಹೊಸ ಉಚಿತ ಮಾದರಿಗಳು ಅಸ್ತಿತ್ವದಲ್ಲಿವೆ. ಒಂದು ಕೀ, ಪ್ರತಿ ಸಾಧನ. ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಮಾಡಿ; ರೂಟರ್ ಶಾಶ್ವತವಾಗಿ ಉಚಿತವಾಗಿರುತ್ತದೆ.",
     "aheadLabel": "ಲೈವ್ ಫೀಡ್‌ನಲ್ಲಿರುವ, ಉಚಿತ ಕ್ಯಾಟಲಾಗ್‌ನಲ್ಲಿ ಇನ್ನೂ ಇಲ್ಲದ ಹೊಸ ಮಾದರಿಗಳು",
     "ownKeys": "ವಿನಂತಿಗಳು ಈಗಲೂ ನಿಮ್ಮ ಸ್ವಂತ ಪೂರೈಕೆದಾರ ಕೀಗಳನ್ನು ಮತ್ತು ಪೂರೈಕೆದಾರರ ಉಚಿತ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ.",
@@ -1332,7 +1333,7 @@
     "endpoint": "ಅಂತಿಮ ಬಿಂದು",
     "documentation": "ದಾಖಲಾತಿ",
     "connect": {
-      "button": "HoreLLM ಗೆ ಸಂಪರ್ಕಿಸಿ",
+      "button": "HORIZON ಗೆ ಸಂಪರ್ಕಿಸಿ",
       "details": "ಸೆಟಪ್ ವಿವರಗಳು",
       "gateway": "ಸ್ಥಳೀಯ ಗೇಟ್‌ವೇ",
       "saved": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
@@ -1348,7 +1349,7 @@
       "all": "ಏಜೆಂಟ್‌ಗಳು",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ಕೂಡ ಇದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದೂ HoreLLMಗೆ ಬದಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಇಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಬಹುದು.",
+      "shared": "ChatGPT ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ಕೂಡ ಇದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದೂ HORIZONಗೆ ಬದಲಾಗುತ್ತದೆ. ನೀವು ಇದನ್ನು ಇಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಬಹುದು.",
       "undone": "ನಿಮ್ಮ ಹಿಂದಿನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮರಳಿವೆ. {name} ಮತ್ತು ChatGPT ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್ ತೆರೆದಿದ್ದರೆ ಮರುಪ್ರಾರಂಭಿಸಿ."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "HoreLLM ನ ಹೊಸ ಆವೃತ್ತಿ ಸ್ಥಾಪಿಸಲಾಗಿದೆ.",
+    "newBuild": "HORIZON ನ ಹೊಸ ಆವೃತ್ತಿ ಸ್ಥಾಪಿಸಲಾಗಿದೆ.",
     "reload": "ಮರುಲೋಡ್"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "ಏಜೆಂಟ್ ಸಂಪರ್ಕಿಸಿ",
-    "body": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ {client} ನಿಮ್ಮ HoreLLM ರೂಟರ್ ಬಳಸಲು ಬಯಸುತ್ತದೆ.",
+    "body": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ {client} ನಿಮ್ಮ HORIZON ರೂಟರ್ ಬಳಸಲು ಬಯಸುತ್ತದೆ.",
     "code": "ನಿಮ್ಮ ಏಜೆಂಟ್ ಅದೇ ಕೋಡ್ ತೋರಿಸುತ್ತಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ:",
     "access": "ಅನುಮೋದಿಸಿದರೆ ಅದಕ್ಕೆ ನಿಮ್ಮ ಏಕೀಕೃತ API ಕೀ ಸಿಗುತ್ತದೆ ಮತ್ತು MCP ಸರ್ವರ್ ಆನ್ ಆಗುತ್ತದೆ. ಅದು ನಿಮ್ಮ ಪೂರೈಕೆದಾರರ ಕೀಗಳನ್ನು ನೋಡಲಾರದು.",
     "approve": "ಅನುಮೋದಿಸಿ",

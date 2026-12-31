@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modeli",
+    "horeroute": "HoreRoute",
     "playground": "Igralište",
     "keys": "Ključevi",
     "analytics": "Analitika",
@@ -60,7 +61,7 @@
     "emailChanged": "E-pošta je promijenjena.",
     "passwordReset": "Lozinka je poništena. Prijavite se.",
     "resetCodeDockerHint": "Koristite Docker? Kod se nalazi u zapisu kontejnera: docker logs <container>.",
-    "desktopSessionFailed": "Nadzorna ploča nije se uspjela prijaviti na lokalni poslužitelj. Zatvorite HoreLLM i ponovno ga otvorite.",
+    "desktopSessionFailed": "Nadzorna ploča nije se uspjela prijaviti na lokalni poslužitelj. Zatvorite HORIZON i ponovno ga otvorite.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Pregled",
     "generalDescription": "Jezik i izgled ove nadzorne ploče.",
     "startAtLogin": "Pokreni pri pokretanju sustava",
-    "startAtLoginHelp": "Automatski pokrenite HoreLLM prilikom prijave na računalo.",
+    "startAtLoginHelp": "Automatski pokrenite HORIZON prilikom prijave na računalo.",
     "advancedDescription": "Pragovi i sigurnosne sklopke kompresijskog lanca.",
     "compressionTitle": "Kompresija promptova",
     "compressionDescription": "Smanjite veličinu zahtjeva prije usmjeravanja uz očuvanje koda, grešaka, putanja, brojeva i definicija alata.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Ova instalacija ne sadrži informacije o commitovima.",
     "checkFailed": "Nije moguće provjeriti ažuriranja.",
     "autoUpdateCheck": "Automatska provjera ažuriranja",
-    "restartAfterUpdate": "Ponovno pokrenite HoreLLM nakon dovršetka izgradnje.",
+    "restartAfterUpdate": "Ponovno pokrenite HORIZON nakon dovršetka izgradnje.",
     "downloadUpdate": "Preuzmi ažuriranje",
     "downloadingUpdate": "Preuzimanje… {percent} %",
     "restartToUpdate": "Ponovno pokreni za ažuriranje",
-    "updateReadyHint": "Preuzeto. HoreLLM sigurnosno kopira vaše podatke, ponovno se pokreće i otvara novu verziju.",
+    "updateReadyHint": "Preuzeto. HORIZON sigurnosno kopira vaše podatke, ponovno se pokreće i otvara novu verziju.",
     "updateInstallFailed": "Ažuriranje se nije moglo instalirati.",
     "updateNow": "Ažuriraj sada",
-    "updatingContainer": "Preuzimanje nove slike i ponovno pokretanje. Stranica će se ponovno učitati kad se HoreLLM vrati.",
+    "updatingContainer": "Preuzimanje nove slike i ponovno pokretanje. Stranica će se ponovno učitati kad se HORIZON vrati.",
     "updateNowFailed": "Ažurirač nije prihvatio zahtjev. Provjerite radi li kontejner watchtower.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Mjesečni budžet tokena",
     "remaining": "Preostali",
     "used": "Korišteno",
-    "usedScopeHint": "Zahtjevi za chat od početka ovog kalendarskog mjeseca, samo za modele s objavljenom mjesečnom kvotom. Svi modeli zajedno potrošili su {total}. Promet koji šaljete pružatelju izvan HoreLLM-ja ne broji se.",
+    "usedScopeHint": "Zahtjevi za chat od početka ovog kalendarskog mjeseca, samo za modele s objavljenom mjesečnom kvotom. Svi modeli zajedno potrošili su {total}. Promet koji šaljete pružatelju izvan HORIZON-ja ne broji se.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "NOVO",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Pokušaj ponovno",
       "error": "Nije moguće učitati sažetak Wrapped.",
       "emptyTitle": "Još nema aktivnosti",
@@ -1200,7 +1201,7 @@
     "activating": "Aktiviram...",
     "keyHint": "Vaš ključ nalazi se u e-mailu za kupnju i na stranici nakon plaćanja. Izgubio kontrolu?",
     "recoverKey": "Pronađite ga na web stranici",
-    "upsellTitle": "HoreLLM Premium: 19 $ godišnje",
+    "upsellTitle": "HORIZON Premium: 19 $ godišnje",
     "upsellDescription": "Novi besplatni modeli čim se pojave, umjesto 30 dana kasnije. Jedan ključ, svaki uređaj. Otkažite u bilo koje vrijeme; Ruter ostaje slobodan zauvijek.",
     "aheadLabel": "Novi modeli u feedu uživo koji još nisu u besplatnom katalogu",
     "ownKeys": "Zahtjevi i dalje koriste vaše vlastite ključeve pružatelja i njihova besplatna ograničenja.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Krajnja točka",
     "documentation": "Dokumentacija",
     "connect": {
-      "button": "Poveži s HoreLLM",
+      "button": "Poveži s HORIZON",
       "details": "Pojedinosti postavljanja",
       "gateway": "Lokalni pristupnik",
       "saved": "Konfiguracija spremljena",
@@ -1348,7 +1349,7 @@
       "all": "Agenti",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Aplikacija ChatGPT za računalo koristi iste postavke pa i ona prelazi na HoreLLM. To ovdje možete poništiti u bilo kojem trenutku.",
+      "shared": "Aplikacija ChatGPT za računalo koristi iste postavke pa i ona prelazi na HORIZON. To ovdje možete poništiti u bilo kojem trenutku.",
       "undone": "Vaše prijašnje postavke su vraćene. Ponovno pokrenite {name} i aplikaciju ChatGPT za računalo ako su otvoreni."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Instalirana je novija verzija HoreLLM-ja.",
+    "newBuild": "Instalirana je novija verzija HORIZON-ja.",
     "reload": "Ponovno učitaj"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Povežite agenta",
-    "body": "{client} na ovom računalu želi koristiti vaš usmjerivač HoreLLM.",
+    "body": "{client} na ovom računalu želi koristiti vaš usmjerivač HORIZON.",
     "code": "Provjerite prikazuje li vaš agent isti kod:",
     "access": "Odobrenjem dobiva vaš jedinstveni API ključ i uključuje se MCP poslužitelj. Ne može vidjeti vaše ključeve pružatelja.",
     "approve": "Odobri",

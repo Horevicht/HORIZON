@@ -75,6 +75,7 @@ const queryClient = new QueryClient({
 
 const navItems = [
   { to: '/models', labelKey: 'nav.models' },
+  { to: '/horeroute', labelKey: 'nav.horeroute' },
   { to: '/playground', labelKey: 'nav.playground' },
   { to: '/keys', labelKey: 'nav.keys' },
   { to: '/agents', labelKey: 'nav.agents' },
@@ -522,7 +523,8 @@ function App() {
                       <Route path="/keys" element={<KeysPage />} />
                       <Route path="/agents" element={<AgentsPage />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
-                      <Route path="/fallback" element={<Navigate to="/models/chat" replace />} />
+                      <Route path="/horeroute" element={<FallbackPage />} />
+                      <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<AnalyticsPage />} />
                       <Route path="/logs" element={<LogsPage />} />
                       <Route path="/premium" element={<PremiumPage />} />

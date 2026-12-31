@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modellar",
+    "horeroute": "HoreRoute",
     "playground": "O'yin maydonchasi",
     "keys": "Kalitlar",
     "analytics": "Analitika",
@@ -60,7 +61,7 @@
     "emailChanged": "E-pochta muvaffaqiyatli o'zgartirildi.",
     "passwordReset": "Parol tiklandi. Iltimos, kiring.",
     "resetCodeDockerHint": "Docker ichida ishlayaptimi? Kod konteyner jurnalida: docker logs <container>.",
-    "desktopSessionFailed": "Boshqaruv paneli lokal serverga kira olmadi. HoreLLM dasturini yopib, qayta oching.",
+    "desktopSessionFailed": "Boshqaruv paneli lokal serverga kira olmadi. HORIZON dasturini yopib, qayta oching.",
     "signInWithSso": "{provider} orqali kirish",
     "orContinueWithPassword": "yoki email bilan davom eting",
     "reverifyWithSso": "{provider} orqali qayta tasdiqlash",
@@ -126,7 +127,7 @@
     "sectionPreview": "Oldindan ko'rish",
     "generalDescription": "Ushbu boshqaruv panelining tili va ko'rinishi.",
     "startAtLogin": "Tizim ishga tushganda ishga tushirish",
-    "startAtLoginHelp": "Kompyuteringizga kirganingizda HoreLLM avtomatik ravishda ishga tushsin.",
+    "startAtLoginHelp": "Kompyuteringizga kirganingizda HORIZON avtomatik ravishda ishga tushsin.",
     "advancedDescription": "Siqish jarayoni uchun chegaralar va xavfsizlik kalitlari.",
     "compressionTitle": "Promptni siqish",
     "compressionDescription": "Kod, xatolar, yo'llar, raqamlar va vosita ta'riflarini saqlagan holda marshrutlashdan oldin so'rov hajmini kamaytiring.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Bu o'rnatishda commit ma'lumoti mavjud emas.",
     "checkFailed": "Yangilanishlarni tekshirib bo'lmadi.",
     "autoUpdateCheck": "Avtomatik yangilanish tekshiruvi",
-    "restartAfterUpdate": "Build tugagach, HoreLLM'ni qayta ishga tushiring.",
+    "restartAfterUpdate": "Build tugagach, HORIZON'ni qayta ishga tushiring.",
     "downloadUpdate": "Yangilanishni yuklab olish",
     "downloadingUpdate": "Yuklab olinmoqda… {percent}%",
     "restartToUpdate": "Yangilash uchun qayta ishga tushirish",
-    "updateReadyHint": "Yuklab olindi. HoreLLM maʼlumotlaringizning zaxira nusxasini oladi, qayta ishga tushadi va yangi versiyani ochadi.",
+    "updateReadyHint": "Yuklab olindi. HORIZON maʼlumotlaringizning zaxira nusxasini oladi, qayta ishga tushadi va yangi versiyani ochadi.",
     "updateInstallFailed": "Yangilanishni o‘rnatib bo‘lmadi.",
     "updateNow": "Hozir yangilash",
-    "updatingContainer": "Yangi obraz yuklab olinmoqda va qayta ishga tushirilmoqda. HoreLLM qaytganda bu sahifa qayta yuklanadi.",
+    "updatingContainer": "Yangi obraz yuklab olinmoqda va qayta ishga tushirilmoqda. HORIZON qaytganda bu sahifa qayta yuklanadi.",
     "updateNowFailed": "Yangilovchi so‘rovni qabul qilmadi. watchtower konteyneri ishlayotganini tekshiring.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Oylik token byudjeti",
     "remaining": "qolgan",
     "used": "ishlatilgan",
-    "usedScopeHint": "Ushbu kalendar oyi boshidan beri chat so'rovlari, faqat e'lon qilingan oylik kvotasi bor modellarda. Barcha modellar birgalikda {total} ishlatdi. HoreLLM'dan tashqarida provayderga yuborgan trafikingiz hisoblanmaydi.",
+    "usedScopeHint": "Ushbu kalendar oyi boshidan beri chat so'rovlari, faqat e'lon qilingan oylik kvotasi bor modellarda. Barcha modellar birgalikda {total} ishlatdi. HORIZON'dan tashqarida provayderga yuborgan trafikingiz hisoblanmaydi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "YANGI",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Qayta urinish",
       "error": "Wrapped xulosasini yuklab bo‘lmadi.",
       "emptyTitle": "Hozircha faollik yo‘q",
@@ -1200,7 +1201,7 @@
     "activating": "Faollashtirilmoqda…",
     "keyHint": "Sizning kalitingiz xaridingiz elektron pochtasida va to'lovdan keyingi sahifada. Yo'qotdingizmi?",
     "recoverKey": "Uni veb-saytda tiklang",
-    "upsellTitle": "HoreLLM Premium: yiliga $19",
+    "upsellTitle": "HORIZON Premium: yiliga $19",
     "upsellDescription": "Yangi bepul modellar 30 kundan keyin emas, balki mavjud bo'lgan paytda paydo bo'ladi. Bitta kalit, har bir qurilma. Istalgan vaqtda bekor qilish; router abadiy bepul qoladi.",
     "aheadLabel": "Jonli tasmadagi, bepul katalogda hali yo'q yangi modellar",
     "ownKeys": "So'rovlar avvalgidek o'zingizning provayder kalitlaringiz va provayderlarning bepul limitlaridan foydalanadi.",
@@ -1332,7 +1333,7 @@
     "endpoint": "So'nggi nuqta",
     "documentation": "Hujjatlar",
     "connect": {
-      "button": "HoreLLM’ga ulash",
+      "button": "HORIZON’ga ulash",
       "details": "Sozlash tafsilotlari",
       "gateway": "Mahalliy shlyuz",
       "saved": "Sozlamalar saqlandi",
@@ -1348,7 +1349,7 @@
       "all": "Agentlar",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT kompyuter ilovasi ham shu sozlamalardan foydalanadi, shuning uchun u ham HoreLLM'ga o'tadi. Buni shu yerda istalgan vaqtda bekor qilishingiz mumkin.",
+      "shared": "ChatGPT kompyuter ilovasi ham shu sozlamalardan foydalanadi, shuning uchun u ham HORIZON'ga o'tadi. Buni shu yerda istalgan vaqtda bekor qilishingiz mumkin.",
       "undone": "Avvalgi sozlamalaringiz tiklandi. {name} va ChatGPT kompyuter ilovasi ochiq bo'lsa, qayta ishga tushiring."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "HoreLLM ning yangiroq versiyasi o‘rnatilgan.",
+    "newBuild": "HORIZON ning yangiroq versiyasi o‘rnatilgan.",
     "reload": "Qayta yuklash"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Agentni ulash",
-    "body": "Ushbu kompyuterdagi {client} HoreLLM routeringizdan foydalanmoqchi.",
+    "body": "Ushbu kompyuterdagi {client} HORIZON routeringizdan foydalanmoqchi.",
     "code": "Agentingiz aynan shu kodni ko'rsatayotganini tekshiring:",
     "access": "Tasdiqlansa, u yagona API kalitingizni oladi va MCP serveri yoqiladi. U provayder kalitlaringizni ko'ra olmaydi.",
     "approve": "Tasdiqlash",

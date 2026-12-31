@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modelos",
+    "horeroute": "HoreRoute",
     "playground": "Playground",
     "keys": "Chaves",
     "analytics": "Análises",
@@ -60,7 +61,7 @@
     "emailChanged": "Usuário alterado com sucesso.",
     "passwordReset": "Senha redefinida com sucesso. Por favor, entre novamente.",
     "resetCodeDockerHint": "Está usando Docker? O código está no log do contêiner: docker logs <container>.",
-    "desktopSessionFailed": "O painel não conseguiu entrar no servidor local. Feche o HoreLLM e abra-o novamente.",
+    "desktopSessionFailed": "O painel não conseguiu entrar no servidor local. Feche o HORIZON e abra-o novamente.",
     "signInWithSso": "Entrar com {provider}",
     "orContinueWithPassword": "ou continuar com e-mail",
     "reverifyWithSso": "Verificar novamente com {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Prévia",
     "generalDescription": "Idioma e aparência deste painel.",
     "startAtLogin": "Iniciar ao iniciar o sistema",
-    "startAtLoginHelp": "Inicia o HoreLLM automaticamente quando você entra no computador.",
+    "startAtLoginHelp": "Inicia o HORIZON automaticamente quando você entra no computador.",
     "advancedDescription": "Limites e chaves de segurança do pipeline de compressão.",
     "compressionTitle": "Compressão de prompts",
     "compressionDescription": "Reduza o tamanho das solicitações antes do roteamento, preservando código, erros, caminhos, números e definições de ferramentas.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Esta instalação não inclui informações do commit.",
     "checkFailed": "Não foi possível verificar se há atualizações.",
     "autoUpdateCheck": "Verificação automática de atualizações",
-    "restartAfterUpdate": "Reinicie o HoreLLM após a conclusão da build.",
+    "restartAfterUpdate": "Reinicie o HORIZON após a conclusão da build.",
     "downloadUpdate": "Baixar atualização",
     "downloadingUpdate": "Baixando… {percent}%",
     "restartToUpdate": "Reiniciar para atualizar",
-    "updateReadyHint": "Baixado. O HoreLLM faz backup dos seus dados, reinicia e abre a nova versão.",
+    "updateReadyHint": "Baixado. O HORIZON faz backup dos seus dados, reinicia e abre a nova versão.",
     "updateInstallFailed": "Não foi possível instalar a atualização.",
     "updateNow": "Atualizar agora",
-    "updatingContainer": "Baixando a nova imagem e reiniciando. Esta página recarrega quando o HoreLLM voltar.",
+    "updatingContainer": "Baixando a nova imagem e reiniciando. Esta página recarrega quando o HORIZON voltar.",
     "updateNowFailed": "O atualizador não aceitou a solicitação. Verifique se o contêiner watchtower está em execução.",
     "injectSystemDate": "Data do sistema no prompt",
     "injectSystemDateHelp": "Antepõe a data UTC de hoje (YYYY-MM-DD) ao prompt de sistema para o modelo buscar informações atuais na web. Ignorado se quem chama já incluiu uma data.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Orçamento mensal de tokens",
     "remaining": "restante",
     "used": "usados",
-    "usedScopeHint": "Pedidos de chat desde o início deste mês, só em modelos com cota mensal publicada. Todos os modelos juntos usaram {total}. O tráfego que você envia a um provedor fora do HoreLLM não é contado.",
+    "usedScopeHint": "Pedidos de chat desde o início deste mês, só em modelos com cota mensal publicada. Todos os modelos juntos usaram {total}. O tráfego que você envia a um provedor fora do HORIZON não é contado.",
     "legendRemainingTitle": "Restante / orçamento mensal de {name} ({platform})",
     "noPublishedQuota": "+{count} sem cota publicada",
     "noPublishedQuotaTitle": "Esses modelos não têm orçamento mensal de tokens documentado, então não há restante a exibir.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "NOVO",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Tentar novamente",
       "error": "Não foi possível carregar o resumo do Wrapped.",
       "emptyTitle": "Nenhuma atividade ainda",
@@ -1200,7 +1201,7 @@
     "activating": "Ativando…",
     "keyHint": "Sua chave está no e-mail de compra e na página pós-pagamento. Perdeu?",
     "recoverKey": "Recupere-a no site",
-    "upsellTitle": "HoreLLM Premium: US$ 19 por ano",
+    "upsellTitle": "HORIZON Premium: US$ 19 por ano",
     "upsellDescription": "Novos modelos gratuitos no momento em que existem, em vez de 30 dias depois. Uma chave, todos os dispositivos. Cancele quando quiser; o roteador continua gratuito para sempre.",
     "aheadLabel": "Modelos novos no feed ao vivo que ainda não estão no catálogo gratuito",
     "ownKeys": "As solicitações continuam usando suas próprias chaves de provedor e os limites gratuitos dos provedores.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Endpoint",
     "documentation": "Documentação",
     "connect": {
-      "button": "Conectar ao HoreLLM",
+      "button": "Conectar ao HORIZON",
       "details": "Detalhes da configuração",
       "gateway": "Gateway local",
       "saved": "Configuração salva",
@@ -1348,7 +1349,7 @@
       "all": "Agentes",
       "find": "Search",
       "cursor": "O editor centrado em IA; ele passa pela nuvem da Cursor, então precisa de uma URL pública.",
-      "shared": "O aplicativo de desktop do ChatGPT usa estas mesmas configurações, então ele também muda para o HoreLLM. Você pode desfazer isso aqui quando quiser.",
+      "shared": "O aplicativo de desktop do ChatGPT usa estas mesmas configurações, então ele também muda para o HORIZON. Você pode desfazer isso aqui quando quiser.",
       "undone": "Suas configurações anteriores voltaram. Reinicie o {name} e o aplicativo de desktop do ChatGPT se estiverem abertos."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Uma versão mais recente do HoreLLM está instalada.",
+    "newBuild": "Uma versão mais recente do HORIZON está instalada.",
     "reload": "Recarregar"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Conectar um agente",
-    "body": "{client}, neste computador, quer usar seu roteador HoreLLM.",
+    "body": "{client}, neste computador, quer usar seu roteador HORIZON.",
     "code": "Confira se o seu agente mostra o mesmo código:",
     "access": "Ao aprovar, ele recebe sua chave de API unificada e o servidor MCP é ativado. Ele não pode ver suas chaves de provedores.",
     "approve": "Aprovar",

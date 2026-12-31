@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modeller",
+    "horeroute": "HoreRoute",
     "playground": "Lekeplass",
     "keys": "Nøkler",
     "analytics": "Analyse",
@@ -60,7 +61,7 @@
     "emailChanged": "E-posten er endret.",
     "passwordReset": "Passordet er tilbakestilt. Logg inn.",
     "resetCodeDockerHint": "Kjører du i Docker? Koden står i containerloggen: docker logs <container>.",
-    "desktopSessionFailed": "Dashbordet kunne ikke logge inn på den lokale serveren. Avslutt HoreLLM og åpne det på nytt.",
+    "desktopSessionFailed": "Dashbordet kunne ikke logge inn på den lokale serveren. Avslutt HORIZON og åpne det på nytt.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Forhåndsvisning",
     "generalDescription": "Språk og utseende for dette dashbordet.",
     "startAtLogin": "Start ved systemoppstart",
-    "startAtLoginHelp": "Start HoreLLM automatisk når du logger på datamaskinen.",
+    "startAtLoginHelp": "Start HORIZON automatisk når du logger på datamaskinen.",
     "advancedDescription": "Terskler og sikkerhetsbrytere for komprimeringspipelinen.",
     "compressionTitle": "Promptkomprimering",
     "compressionDescription": "Reduser forespørselsstørrelsen før ruting, samtidig som kode, feil, stier, tall og verktøydefinisjoner bevares.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Denne installasjonen inneholder ikke commit-informasjon.",
     "checkFailed": "Kunne ikke se etter oppdateringer.",
     "autoUpdateCheck": "Automatisk oppdateringssjekk",
-    "restartAfterUpdate": "Start HoreLLM på nytt etter at byggingen er fullført.",
+    "restartAfterUpdate": "Start HORIZON på nytt etter at byggingen er fullført.",
     "downloadUpdate": "Last ned oppdatering",
     "downloadingUpdate": "Laster ned… {percent} %",
     "restartToUpdate": "Start på nytt for å oppdatere",
-    "updateReadyHint": "Lastet ned. HoreLLM tar sikkerhetskopi av dataene dine, starter på nytt og åpner den nye versjonen.",
+    "updateReadyHint": "Lastet ned. HORIZON tar sikkerhetskopi av dataene dine, starter på nytt og åpner den nye versjonen.",
     "updateInstallFailed": "Oppdateringen kunne ikke installeres.",
     "updateNow": "Oppdater nå",
-    "updatingContainer": "Henter det nye imaget og starter på nytt. Siden lastes inn på nytt når HoreLLM er tilbake.",
+    "updatingContainer": "Henter det nye imaget og starter på nytt. Siden lastes inn på nytt når HORIZON er tilbake.",
     "updateNowFailed": "Oppdateringstjenesten godtok ikke forespørselen. Sjekk at watchtower-containeren kjører.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Månedlig tokenbudsjett",
     "remaining": "Gjenværende",
     "used": "Brukt",
-    "usedScopeHint": "Chatforespørsler siden starten av denne kalendermåneden, bare på modeller med en publisert månedskvote. Alle modeller til sammen brukte {total}. Trafikk du sender til en leverandør utenom HoreLLM, telles ikke.",
+    "usedScopeHint": "Chatforespørsler siden starten av denne kalendermåneden, bare på modeller med en publisert månedskvote. Alle modeller til sammen brukte {total}. Trafikk du sender til en leverandør utenom HORIZON, telles ikke.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "NY",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Prøv igjen",
       "error": "Kunne ikke laste inn Wrapped-sammendraget.",
       "emptyTitle": "Ingen aktivitet ennå",
@@ -1200,7 +1201,7 @@
     "activating": "Aktiverer...",
     "keyHint": "Nøkkelen din er i kjøps-e-posten og på siden etter utsjekk. Mistet den?",
     "recoverKey": "Hent det tilbake på nettsiden",
-    "upsellTitle": "HoreLLM Premium: 19 $ i året",
+    "upsellTitle": "HORIZON Premium: 19 $ i året",
     "upsellDescription": "Nye gratis modeller i det øyeblikket de finnes, i stedet for 30 dager senere. Én nøkkel, hver enhet. Avbestill når som helst; Ruteren er gratis for alltid.",
     "aheadLabel": "Nye modeller i live-feeden som ennå ikke er i gratiskatalogen",
     "ownKeys": "Forespørsler bruker fortsatt dine egne leverandørnøkler og leverandørenes gratisgrenser.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Endepunkt",
     "documentation": "Dokumentasjon",
     "connect": {
-      "button": "Koble til HoreLLM",
+      "button": "Koble til HORIZON",
       "details": "Oppsettsdetaljer",
       "gateway": "Lokal gateway",
       "saved": "Konfigurasjon lagret",
@@ -1348,7 +1349,7 @@
       "all": "Agenter",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT-skrivebordsappen bruker de samme innstillingene, så den bytter også til HoreLLM. Du kan angre dette her når som helst.",
+      "shared": "ChatGPT-skrivebordsappen bruker de samme innstillingene, så den bytter også til HORIZON. Du kan angre dette her når som helst.",
       "undone": "De tidligere innstillingene dine er tilbake. Start {name} og ChatGPT-skrivebordsappen på nytt hvis de er åpne."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "En nyere versjon av HoreLLM er installert.",
+    "newBuild": "En nyere versjon av HORIZON er installert.",
     "reload": "Last inn på nytt"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Koble til en agent",
-    "body": "{client} på denne datamaskinen vil bruke HoreLLM-ruteren din.",
+    "body": "{client} på denne datamaskinen vil bruke HORIZON-ruteren din.",
     "code": "Kontroller at agenten din viser den samme koden:",
     "access": "Hvis du godkjenner, får den den samlede API-nøkkelen din, og MCP-serveren slås på. Den kan ikke se leverandørnøklene dine.",
     "approve": "Godkjenn",

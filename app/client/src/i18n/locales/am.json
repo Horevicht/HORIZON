@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "ሞዴሎች",
+    "horeroute": "HoreRoute",
     "playground": "የመጫወቻ ሜዳ",
     "keys": "ቁልፎች",
     "analytics": "የአፈጻጸም",
@@ -60,7 +61,7 @@
     "emailChanged": "ኢሜይል በተሳካ ሁኔታ ተቀይሯል።",
     "passwordReset": "የይለፍ ቃል ዳግም ተጀምሯል። እባክዎ ይግቡ።",
     "resetCodeDockerHint": "በ Docker ውስጥ እየሮጠ ነው? ኮዱ በኮንቴይነሩ መዝገብ ውስጥ ነው፦ docker logs <container>።",
-    "desktopSessionFailed": "ዳሽቦርዱ ወደ አካባቢያዊ አገልጋዩ መግባት አልቻለም። HoreLLM ን ዘግተው እንደገና ይክፈቱት።",
+    "desktopSessionFailed": "ዳሽቦርዱ ወደ አካባቢያዊ አገልጋዩ መግባት አልቻለም። HORIZON ን ዘግተው እንደገና ይክፈቱት።",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "ቅድመ-እይታ",
     "generalDescription": "የዚህ ዳሽቦርድ ቋንቋ እና አቀራረብ።",
     "startAtLogin": "በስርዓት ሲጀመር ይጀምሩ",
-    "startAtLoginHelp": "ወደ ኮምፒውተርዎ ሲገቡ HoreLLM በራስ-ሰር ያስነሱ",
+    "startAtLoginHelp": "ወደ ኮምፒውተርዎ ሲገቡ HORIZON በራስ-ሰር ያስነሱ",
     "advancedDescription": "የጭመቃ ሂደት ገደቦች እና የደህንነት መቀየሪያዎች።",
     "compressionTitle": "የፕሮምፕት ጭመቃ",
     "compressionDescription": "ኮድን፣ ስህተቶችን፣ ዱካዎችን፣ ቁጥሮችን እና የመሣሪያ ትርጓሜዎችን በመጠበቅ ከመላክ በፊት የጥያቄውን መጠን ይቀንሱ።",
@@ -178,14 +179,14 @@
     "notGitInstall": "ይህ ጭነት የcommit መረጃን አያካትትም።",
     "checkFailed": "ዝማኔዎችን መፈተሽ አልተቻለም።",
     "autoUpdateCheck": "ራስ-ሰር የዝማኔ ፍተሻ",
-    "restartAfterUpdate": "ግንባታው ከተጠናቀቀ በኋላ HoreLLMን እንደገና ያስጀምሩ።",
+    "restartAfterUpdate": "ግንባታው ከተጠናቀቀ በኋላ HORIZONን እንደገና ያስጀምሩ።",
     "downloadUpdate": "ዝማኔ አውርድ",
     "downloadingUpdate": "በማውረድ ላይ… {percent}%",
     "restartToUpdate": "ለማዘመን እንደገና አስጀምር",
-    "updateReadyHint": "ወርዷል። HoreLLM ውሂብዎን ያስቀምጣል፣ እንደገና ይጀምራል እና አዲሱን ስሪት ይከፍታል።",
+    "updateReadyHint": "ወርዷል። HORIZON ውሂብዎን ያስቀምጣል፣ እንደገና ይጀምራል እና አዲሱን ስሪት ይከፍታል።",
     "updateInstallFailed": "ዝማኔው ሊጫን አልቻለም።",
     "updateNow": "አሁን አዘምን",
-    "updatingContainer": "አዲሱን ምስል እያወረደ እንደገና በመጀመር ላይ። HoreLLM ሲመለስ ይህ ገጽ እንደገና ይጫናል።",
+    "updatingContainer": "አዲሱን ምስል እያወረደ እንደገና በመጀመር ላይ። HORIZON ሲመለስ ይህ ገጽ እንደገና ይጫናል።",
     "updateNowFailed": "አዘማኙ ጥያቄውን አልተቀበለም። የwatchtower ኮንቴይነር እየሰራ መሆኑን ያረጋግጡ።",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "ወርሃዊ ማስመሰያ በጀት",
     "remaining": "የቀረው",
     "used": "ጥቅም ላይ ውሏል",
-    "usedScopeHint": "ከዚህ የቀን መቁጠሪያ ወር መጀመሪያ ጀምሮ ያሉ የውይይት ጥያቄዎች፣ የታተመ ወርሃዊ ኮታ ባላቸው ሞዴሎች ላይ ብቻ። ሁሉም ሞዴሎች በአንድ ላይ {total} ተጠቅመዋል። ከHoreLLM ውጭ ወደ አቅራቢ የሚልኩት ትራፊክ አይቆጠርም።",
+    "usedScopeHint": "ከዚህ የቀን መቁጠሪያ ወር መጀመሪያ ጀምሮ ያሉ የውይይት ጥያቄዎች፣ የታተመ ወርሃዊ ኮታ ባላቸው ሞዴሎች ላይ ብቻ። ሁሉም ሞዴሎች በአንድ ላይ {total} ተጠቅመዋል። ከHORIZON ውጭ ወደ አቅራቢ የሚልኩት ትራፊክ አይቆጠርም።",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "አዲስ",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "እንደገና ሞክር",
       "error": "የWrapped ማጠቃለያን መጫን አልተቻለም።",
       "emptyTitle": "እስካሁን ምንም እንቅስቃሴ የለም",
@@ -1200,7 +1201,7 @@
     "activating": "በማንቃት ላይ...",
     "keyHint": "ቁልፍዎ በግዢ ኢሜልዎ እና በድህረ-ተመዝግቦ መውጫ ገጽ ላይ ነው። አጣው?",
     "recoverKey": "በድር ጣቢያው ላይ መልሰው ያግኙት",
-    "upsellTitle": "HoreLLM Premium: በዓመት $19",
+    "upsellTitle": "HORIZON Premium: በዓመት $19",
     "upsellDescription": "ከ 30 ቀናት በኋላ ሳይሆን አዲስ ነፃ ሞዴሎች ባሉበት ቅጽበት። አንድ ቁልፍ, እያንዳንዱ መሣሪያ. በማንኛውም ጊዜ ሰርዝ; ራውተር ለዘላለም ነፃ ሆኖ ይቆያል።",
     "aheadLabel": "በቀጥታ ዝርዝሩ ውስጥ ያሉ፣ በነፃው ካታሎግ ውስጥ ገና የሌሉ አዲስ ሞዴሎች",
     "ownKeys": "ጥያቄዎች አሁንም የራስዎን የአቅራቢ ቁልፎች እና የአቅራቢዎችን ነፃ ገደቦች ይጠቀማሉ።",
@@ -1332,7 +1333,7 @@
     "endpoint": "የመዳረሻ ነጥብ",
     "documentation": "ሰነዶች",
     "connect": {
-      "button": "ከHoreLLM ጋር አገናኝ",
+      "button": "ከHORIZON ጋር አገናኝ",
       "details": "የማዋቀሪያ ዝርዝሮች",
       "gateway": "የአካባቢ መግቢያ",
       "saved": "ቅንብሮቹ ተቀምጠዋል",
@@ -1348,7 +1349,7 @@
       "all": "ወኪሎች",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "የChatGPT ዴስክቶፕ መተግበሪያም እነዚሁን ቅንብሮች ይጠቀማል፣ ስለዚህ እሱም ወደ HoreLLM ይቀየራል። ይህን እዚህ በማንኛውም ጊዜ መቀልበስ ይችላሉ።",
+      "shared": "የChatGPT ዴስክቶፕ መተግበሪያም እነዚሁን ቅንብሮች ይጠቀማል፣ ስለዚህ እሱም ወደ HORIZON ይቀየራል። ይህን እዚህ በማንኛውም ጊዜ መቀልበስ ይችላሉ።",
       "undone": "የቀድሞ ቅንብሮችዎ ተመልሰዋል። {name} እና የChatGPT ዴስክቶፕ መተግበሪያ ክፍት ከሆኑ እንደገና ያስጀምሩ።"
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "አዲስ የHoreLLM ስሪት ተጭኗል።",
+    "newBuild": "አዲስ የHORIZON ስሪት ተጭኗል።",
     "reload": "እንደገና ጫን"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "ወኪል ያገናኙ",
-    "body": "በዚህ ኮምፒውተር ላይ ያለው {client} የHoreLLM ራውተርዎን መጠቀም ይፈልጋል።",
+    "body": "በዚህ ኮምፒውተር ላይ ያለው {client} የHORIZON ራውተርዎን መጠቀም ይፈልጋል።",
     "code": "ወኪልዎ ተመሳሳይ ኮድ እንደሚያሳይ ያረጋግጡ፦",
     "access": "ማጽደቅ የተዋሃደ የAPI ቁልፍዎን ይሰጠዋል እና የMCP አገልጋዩን ያበራል። የአቅራቢ ቁልፎችዎን ማየት አይችልም።",
     "approve": "አጽድቅ",

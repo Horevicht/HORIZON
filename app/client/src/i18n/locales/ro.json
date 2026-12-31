@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modele",
+    "horeroute": "HoreRoute",
     "playground": "Locul de joacă",
     "keys": "Chei",
     "analytics": "Analiză",
@@ -60,7 +61,7 @@
     "emailChanged": "E-mailul a fost schimbat.",
     "passwordReset": "Parola a fost resetată. Autentifică-te.",
     "resetCodeDockerHint": "Rulezi în Docker? Codul se află în jurnalul containerului: docker logs <container>.",
-    "desktopSessionFailed": "Panoul de control nu s-a putut autentifica la serverul local. Închide HoreLLM și deschide-l din nou.",
+    "desktopSessionFailed": "Panoul de control nu s-a putut autentifica la serverul local. Închide HORIZON și deschide-l din nou.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Previzualizare",
     "generalDescription": "Limba și aspectul acestui panou.",
     "startAtLogin": "Pornește la pornirea sistemului",
-    "startAtLoginHelp": "Lansați automat HoreLLM când vă conectați la computer.",
+    "startAtLoginHelp": "Lansați automat HORIZON când vă conectați la computer.",
     "advancedDescription": "Praguri și comutatoare de siguranță pentru lanțul de comprimare.",
     "compressionTitle": "Comprimarea prompturilor",
     "compressionDescription": "Reduce dimensiunea cererilor înainte de rutare, păstrând codul, erorile, căile, numerele și definițiile instrumentelor.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Această instalare nu include informații despre commit.",
     "checkFailed": "Nu s-au putut verifica actualizările.",
     "autoUpdateCheck": "Verificare automată a actualizărilor",
-    "restartAfterUpdate": "Repornește HoreLLM după finalizarea compilării.",
+    "restartAfterUpdate": "Repornește HORIZON după finalizarea compilării.",
     "downloadUpdate": "Descarcă actualizarea",
     "downloadingUpdate": "Se descarcă… {percent}%",
     "restartToUpdate": "Repornește pentru actualizare",
-    "updateReadyHint": "Descărcat. HoreLLM face o copie de rezervă a datelor, repornește și deschide noua versiune.",
+    "updateReadyHint": "Descărcat. HORIZON face o copie de rezervă a datelor, repornește și deschide noua versiune.",
     "updateInstallFailed": "Actualizarea nu a putut fi instalată.",
     "updateNow": "Actualizează acum",
-    "updatingContainer": "Se descarcă noua imagine și se repornește. Pagina se reîncarcă când HoreLLM revine.",
+    "updatingContainer": "Se descarcă noua imagine și se repornește. Pagina se reîncarcă când HORIZON revine.",
     "updateNowFailed": "Actualizatorul nu a acceptat cererea. Verifică dacă containerul watchtower rulează.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Buget lunar pentru tokenuri",
     "remaining": "rămas",
     "used": "Utilizare",
-    "usedScopeHint": "Cereri de chat de la începutul acestei luni calendaristice, doar pentru modelele cu o cotă lunară publicată. Toate modelele împreună au folosit {total}. Traficul pe care îl trimiteți unui furnizor în afara HoreLLM nu este numărat.",
+    "usedScopeHint": "Cereri de chat de la începutul acestei luni calendaristice, doar pentru modelele cu o cotă lunară publicată. Toate modelele împreună au folosit {total}. Traficul pe care îl trimiteți unui furnizor în afara HORIZON nu este numărat.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "Wrapped 2026",
       "new": "NOU",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Reîncearcă",
       "error": "Nu s-a putut încărca rezumatul Wrapped.",
       "emptyTitle": "Nicio activitate încă",
@@ -1200,7 +1201,7 @@
     "activating": "Activare...",
     "keyHint": "Cheia ta este în adresa de email de achiziție și pe pagina de după finalizarea comenzii. Ai pierdut-o?",
     "recoverKey": "Recuperează-l pe site",
-    "upsellTitle": "HoreLLM Premium: 19 $ pe an",
+    "upsellTitle": "HORIZON Premium: 19 $ pe an",
     "upsellDescription": "Modele noi gratuite imediat ce apar, nu după 30 de zile. O singură cheie, fiecare dispozitiv. Anulează oricând; Routerul rămâne liber pentru totdeauna.",
     "aheadLabel": "Modele noi în fluxul live, care nu sunt încă în catalogul gratuit",
     "ownKeys": "Cererile folosesc în continuare propriile chei de furnizor și limitele gratuite ale furnizorilor.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Endpoint",
     "documentation": "Documentație",
     "connect": {
-      "button": "Conectare la HoreLLM",
+      "button": "Conectare la HORIZON",
       "details": "Detalii de configurare",
       "gateway": "Gateway local",
       "saved": "Configurare salvată",
@@ -1348,7 +1349,7 @@
       "all": "Agenți",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "Aplicația ChatGPT pentru desktop folosește aceleași setări, deci trece și ea la HoreLLM. Poți anula aici oricând.",
+      "shared": "Aplicația ChatGPT pentru desktop folosește aceleași setări, deci trece și ea la HORIZON. Poți anula aici oricând.",
       "undone": "Setările tale anterioare au revenit. Repornește {name} și aplicația ChatGPT pentru desktop dacă sunt deschise."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "Este instalată o versiune mai nouă de HoreLLM.",
+    "newBuild": "Este instalată o versiune mai nouă de HORIZON.",
     "reload": "Reîncarcă"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Conectează un agent",
-    "body": "{client} de pe acest computer vrea să folosească routerul tău HoreLLM.",
+    "body": "{client} de pe acest computer vrea să folosească routerul tău HORIZON.",
     "code": "Verifică dacă agentul tău afișează același cod:",
     "access": "Prin aprobare primește cheia ta API unificată, iar serverul MCP este pornit. Nu poate vedea cheile furnizorilor tăi.",
     "approve": "Aprobă",

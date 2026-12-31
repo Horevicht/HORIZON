@@ -1,6 +1,7 @@
 {
   "nav": {
     "models": "Modeller",
+    "horeroute": "HoreRoute",
     "playground": "Legeplads",
     "keys": "Nøgler",
     "analytics": "Analyse",
@@ -60,7 +61,7 @@
     "emailChanged": "E-mailen er skiftet.",
     "passwordReset": "Adgangskoden er nulstillet. Log ind.",
     "resetCodeDockerHint": "Kører du i Docker? Koden står i containerloggen: docker logs <container>.",
-    "desktopSessionFailed": "Dashboardet kunne ikke logge ind på den lokale server. Afslut HoreLLM, og åbn det igen.",
+    "desktopSessionFailed": "Dashboardet kunne ikke logge ind på den lokale server. Afslut HORIZON, og åbn det igen.",
     "signInWithSso": "Sign in with {provider}",
     "orContinueWithPassword": "or continue with email",
     "reverifyWithSso": "Re-verify with {provider}",
@@ -126,7 +127,7 @@
     "sectionPreview": "Forhåndsvisning",
     "generalDescription": "Sprog og udseende for dette dashboard.",
     "startAtLogin": "Start ved systemstart",
-    "startAtLoginHelp": "Start HoreLLM automatisk, når du logger på din computer.",
+    "startAtLoginHelp": "Start HORIZON automatisk, når du logger på din computer.",
     "advancedDescription": "Tærskler og sikkerhedskontakter for komprimeringspipelinen.",
     "compressionTitle": "Promptkomprimering",
     "compressionDescription": "Reducer forespørgslens størrelse før routing, mens kode, fejl, stier, tal og værktøjsdefinitioner bevares.",
@@ -178,14 +179,14 @@
     "notGitInstall": "Denne installation indeholder ikke commit-oplysninger.",
     "checkFailed": "Det var ikke muligt at søge efter opdateringer.",
     "autoUpdateCheck": "Automatisk opdateringstjek",
-    "restartAfterUpdate": "Genstart HoreLLM, når buildet er færdigt.",
+    "restartAfterUpdate": "Genstart HORIZON, når buildet er færdigt.",
     "downloadUpdate": "Hent opdatering",
     "downloadingUpdate": "Henter… {percent} %",
     "restartToUpdate": "Genstart for at opdatere",
-    "updateReadyHint": "Hentet. HoreLLM tager backup af dine data, genstarter og åbner den nye version.",
+    "updateReadyHint": "Hentet. HORIZON tager backup af dine data, genstarter og åbner den nye version.",
     "updateInstallFailed": "Opdateringen kunne ikke installeres.",
     "updateNow": "Opdater nu",
-    "updatingContainer": "Henter det nye image og genstarter. Siden genindlæses, når HoreLLM er tilbage.",
+    "updatingContainer": "Henter det nye image og genstarter. Siden genindlæses, når HORIZON er tilbage.",
     "updateNowFailed": "Opdateringstjenesten afviste anmodningen. Tjek at watchtower-containeren kører.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
@@ -221,7 +222,7 @@
     "monthlyTokenBudget": "Månedligt token-budget",
     "remaining": "Resten",
     "used": "Brugt",
-    "usedScopeHint": "Chatforespørgsler siden starten af denne kalendermåned, kun på modeller med en offentliggjort månedlig kvote. Alle modeller tilsammen brugte {total}. Trafik, du sender til en udbyder uden om HoreLLM, tælles ikke med.",
+    "usedScopeHint": "Chatforespørgsler siden starten af denne kalendermåned, kun på modeller med en offentliggjort månedlig kvote. Alle modeller tilsammen brugte {total}. Trafik, du sender til en udbyder uden om HORIZON, tælles ikke med.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -952,7 +953,7 @@
     "wrapped": {
       "button": "2026 Wrapped",
       "new": "NY",
-      "title": "HoreLLM Wrapped",
+      "title": "HORIZON Wrapped",
       "retry": "Prøv igen",
       "error": "Kunne ikke indlæse Wrapped-oversigten.",
       "emptyTitle": "Ingen aktivitet endnu",
@@ -1200,7 +1201,7 @@
     "activating": "Aktiverer...",
     "keyHint": "Din nøgle er i din købsmail og på post-checkout-siden. Mistet den?",
     "recoverKey": "Genopret den på hjemmesiden",
-    "upsellTitle": "HoreLLM Premium: 19 $ om året",
+    "upsellTitle": "HORIZON Premium: 19 $ om året",
     "upsellDescription": "Nye gratis modeller i det øjeblik, de eksisterer, i stedet for 30 dage senere. Én nøgle, hver enhed. Annuller når som helst; Routeren forbliver fri for evigt.",
     "aheadLabel": "Nye modeller i live-feedet, som endnu ikke er i det gratis katalog",
     "ownKeys": "Forespørgsler bruger stadig dine egne udbydernøgler og udbydernes gratis grænser.",
@@ -1332,7 +1333,7 @@
     "endpoint": "Endpoint",
     "documentation": "Dokumentation",
     "connect": {
-      "button": "Forbind til HoreLLM",
+      "button": "Forbind til HORIZON",
       "details": "Opsætningsdetaljer",
       "gateway": "Lokal gateway",
       "saved": "Konfiguration gemt",
@@ -1348,7 +1349,7 @@
       "all": "Agenter",
       "find": "Search",
       "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
-      "shared": "ChatGPT-skrivebordsappen bruger de samme indstillinger, så den skifter også til HoreLLM. Du kan altid fortryde det her.",
+      "shared": "ChatGPT-skrivebordsappen bruger de samme indstillinger, så den skifter også til HORIZON. Du kan altid fortryde det her.",
       "undone": "Dine tidligere indstillinger er tilbage. Genstart {name} og ChatGPT-skrivebordsappen, hvis de er åbne."
     },
     "descriptions": {
@@ -1380,7 +1381,7 @@
   "update": {
     "available": "New version available",
     "dismiss": "Dismiss",
-    "newBuild": "En nyere version af HoreLLM er installeret.",
+    "newBuild": "En nyere version af HORIZON er installeret.",
     "reload": "Genindlæs"
   },
   "freeTier": {
@@ -1552,7 +1553,7 @@
   },
   "agentLink": {
     "title": "Forbind en agent",
-    "body": "{client} på denne computer vil bruge din HoreLLM-router.",
+    "body": "{client} på denne computer vil bruge din HORIZON-router.",
     "code": "Kontrollér, at din agent viser den samme kode:",
     "access": "Hvis du godkender, får den din samlede API-nøgle, og MCP-serveren slås til. Den kan ikke se dine udbydernøgler.",
     "approve": "Godkend",
