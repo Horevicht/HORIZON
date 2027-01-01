@@ -96,6 +96,7 @@ const modelItems = [
   { to: '/models/decision', labelKey: 'decision.tab' },
   { to: '/models/search', labelKey: 'search.tab' },
   { to: '/models/fusion', labelKey: 'models.fusionTab' },
+  { to: '/models/chat/playground', labelKey: 'nav.playground' },
 ]
 
 // Nav entries rendered as a split control: the label still navigates, and a

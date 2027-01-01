@@ -27,6 +27,9 @@ export interface DesktopConfig {
   // Windows GPU-process recovery step for one app version (#1759). See
   // gpu-recovery.ts.
   gpuRecovery?: GpuRecoveryState;
+  // GitHub token used by the updater when the release repo is private
+  // (Horevicht/HORIZON). Read-only, fine-grained, only 'Contents' needed.
+  updateToken?: string;
 }
 
 function configPath(): string {

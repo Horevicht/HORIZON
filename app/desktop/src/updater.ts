@@ -52,6 +52,8 @@ function withCheckTimeout<T>(p: Promise<T>, what: string): Promise<T> {
 }
 
 export interface UpdaterHooks {
+  /** Optional GitHub token for a private release repo (see initUpdater). */
+  getUpdateToken?: () => string;
   /** The dashboard's opt-in (settings table `update_check_enabled`). */
   autoCheckEnabled: () => boolean;
   /** Writes a database backup and returns its file name; runs before every
@@ -137,6 +139,11 @@ export function initUpdater(options: UpdaterHooks): void {
     autoUpdater.forceDevUpdateConfig = true;
     autoUpdater.setFeedURL({ provider: 'generic', url: process.env.FREEAPI_UPDATE_FEED });
   }
+  // The release repo (Horevicht/HORIZON) is private: GitHub answers 404 to an
+  // unauthenticated feed fetch, so the updater needs a read-only token. It comes
+  // from HORIZON_UPDATE_TOKEN or the desktop config's updateToken.
+  const updateToken = (process.env.HORIZON_UPDATE_TOKEN ?? (options.getUpdateToken?.() ?? '')).trim();
+  if (updateToken) autoUpdater.addAuthHeader(`Bearer ${updateToken}`);
   autoUpdater.logger = console;
   autoUpdater.autoDownload = false;
   // A downloaded update installs on the next ordinary quit as well, so an

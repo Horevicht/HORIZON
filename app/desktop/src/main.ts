@@ -336,6 +336,7 @@ if (!app.requestSingleInstanceLock()) {
         try { return outboundProxyUrl(); } catch { return ''; }
       },
       getLocale: () => locale,
+      getUpdateToken: () => loadConfig().updateToken ?? '',
       // The Linux tray menu is attached, not rebuilt per click (#1804).
       onChange: () => refreshTrayMenu(),
     });
