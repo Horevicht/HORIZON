@@ -22,7 +22,12 @@
     "horeconfig": "HoreConfig",
     "horeota": "HoreOTA",
     "horebridges": "HoreBRIDGES",
-    "horememory": "HoreMemoryCard"
+    "horememory": "HoreMemoryCard",
+    "horebridgesMenu": "HoreBRIDGES sections",
+    "horeconfigMenu": "HoreConfig sections",
+    "horerouteMenu": "HoreRoute sections",
+    "horescaleMenu": "HoreScale sections",
+    "horescale": "HoreScale"
   },
   "auth": {
     "createYourAccount": "Kreirajte svoj račun",
@@ -428,7 +433,8 @@
     "decisionSetupHelp": "Decision routing asks a free decision model which strategy fits each request. It needs a key for one of these providers. Both have a free tier, no card needed.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "No decision model is turned on yet. Turn one on under Models → Decision.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "movedHint": "Routing strategy moved to HoreRoute → Estratégia de roteamento"
   },
   "penaltyInspector": {
     "title": "Tlak glodalice",
@@ -1610,7 +1616,8 @@
     "title": "HoreConfig",
     "description": "General app settings: language, theme, model listing, date injection and compression.",
     "tabGeneral": "General",
-    "otaHint": "Checks for a new HORIZON release on GitHub and installs it (OTA)."
+    "otaHint": "Checks for a new HORIZON release on GitHub and installs it (OTA).",
+    "tabRemote": "Remote access"
   },
   "horeroute": {
     "title": "HoreRoute",
@@ -1644,7 +1651,40 @@
     "guide2": "Click the configuration selector (top-right) → Import configuration…",
     "guide3": "Choose the HoreRoute.json downloaded here (or apply the edited profile directly).",
     "guide4": "Apply Changes → Relaunch now, open a new conversation and pick HoreAUTO.",
-    "guideNote": "HoreBridge now runs inside HORIZON (port 31416 — the old 31415 legacy port is not needed anymore)."
+    "guideNote": "HoreBridge now runs inside HORIZON (port 31416 — the old 31415 legacy port is not needed anymore).",
+    "wizard": {
+      "title": "Guided setup",
+      "subtitle": "Set up a fresh machine step by step, or insert a memory card to skip it.",
+      "stepCard": "Card",
+      "stepKey": "Key & profile",
+      "stepImport": "Import into Claude",
+      "stepDone": "Done",
+      "insertCard": "Insert memory card",
+      "cardHint": "A memory card carries keys, models, routes and profiles: it is the shortcut that skips the guided setup.",
+      "imported": "Memory card imported.",
+      "welcome": "This wizard takes you from a clean HORIZON install to a Claude Desktop talking to the local HoreRoute gateway.",
+      "welcomeCard": "Already have a memory card? Insert it above to bypass the configuration.",
+      "checkKey": "Unified API key is present",
+      "checkProfile": "HoreRoute.json exists at {path}",
+      "checkGateway": "HoreRoute gateway is ready",
+      "testConnection": "Test connection",
+      "copyKey": "Copy key",
+      "guide1": "Open Claude Desktop → Developer → Configure Third-Party Inference…",
+      "guide2": "Choose \"Import configuration…\"",
+      "guide3": "Pick HoreRoute.json (downloaded above)",
+      "guide4": "Click Apply Changes",
+      "guide5": "Click Relaunch Now",
+      "downloadProfile": "Download HoreRoute.json",
+      "copyPath": "Copy path",
+      "doneNote": "HoreScale (Tailscale remote access) is optional — it runs only on your machine.",
+      "openGateway": "Open gateway",
+      "back": "Back",
+      "next": "Next",
+      "skip": "Continue without card"
+    },
+    "tabGateway": "Gateway",
+    "tabStrategy": "Routing strategy",
+    "tabWizard": "Guided setup"
   },
   "horememory": {
     "title": "HoreMemoryCard",
@@ -1667,5 +1707,25 @@
     "confirmImport": "Confirmar importação",
     "imported": "Cartão importado.",
     "backup": "backup"
+  },
+  "horescale": {
+    "description": "Integrates HORIZON routes with Tailscale for remote access. Tailscale is installed separately by you.",
+    "overview": "Overview",
+    "remoteTab": "Remote access",
+    "notInstalled": "Tailscale is not installed on this machine.",
+    "installHint": "Download Tailscale from tailscale.com, sign in and connect — then come back here.",
+    "download": "Download Tailscale",
+    "notRunning": "Tailscale is installed but not connected.",
+    "startHint": "Open the Tailscale app and sign in to bring the node online.",
+    "running": "Connected",
+    "dashboardUrl": "Dashboard",
+    "openaiUrl": "OpenAI base URL",
+    "anthropicUrl": "Anthropic (HoreBridge) base URL",
+    "lanHint": "HORIZON only listens on 127.0.0.1 unless LAN access is enabled in the tray menu (or in HoreConfig → Remote access).",
+    "peerOnline": "online",
+    "peerOffline": "offline",
+    "step1": "Install Tailscale from tailscale.com/download/mac and sign in to your account.",
+    "step2": "Connect — this Mac gets a 100.x.y.z address visible only to your tailnet.",
+    "step3": "Enable LAN access in the tray menu so HORIZON listens on 0.0.0.0, then use the Remote access tab."
   }
 }

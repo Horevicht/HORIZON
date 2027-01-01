@@ -16,8 +16,12 @@ export function getDashboardWindow(): BrowserWindow | null {
 // window is an on-demand view. The session token rides in via
 // additionalArguments so the CJS preload can seed localStorage before any
 // page script runs (no login flash, no reload).
-export function openDashboard(port: number, token: string): void {
+export function openDashboard(port: number, token: string, route = '/'): void {
   if (dashboardWindow && !dashboardWindow.isDestroyed()) {
+    if (route && route !== '/') {
+      // Deep link: the window already loaded the SPA, so navigate it in place.
+      void dashboardWindow.loadURL(`http://127.0.0.1:${port}${route}`).catch(() => {});
+    }
     dashboardWindow.show();
     dashboardWindow.focus();
     return;
@@ -43,7 +47,7 @@ export function openDashboard(port: number, token: string): void {
 
   // Before loadURL, so the first load is watched too (#2477).
   watchDashboardHealth(dashboardWindow);
-  dashboardWindow.loadURL(`http://127.0.0.1:${port}`).catch(() => {
+  dashboardWindow.loadURL(`http://127.0.0.1:${port}${route}`).catch(() => {
     // did-fail-load already logs the failure and recovers.
   });
   dashboardWindow.on('closed', () => {

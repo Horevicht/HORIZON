@@ -6,21 +6,21 @@ import { UpdatesDialog } from '@/components/updates-dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { useI18n } from '@/i18n'
+import { HoreScaleRemote } from '@/components/hore-scale-remote'
 
 // HoreConfig — the configuration hub: general settings (the SettingsDialog
 // body), HoreOTA (the Updates dialog, inline), HoreMemoryCard (export/import
 // the card) and HoreRoute (the old gateway page). Those three stopped being
 // top-level tabs; they live here as sub-tabs.
 const HoreMemoryCardPage = lazy(() => import('@/pages/HoreMemoryCardPage'))
-const HoreRoutePage = lazy(() => import('@/pages/HoreRoutePage'))
 
-type ConfigTab = 'general' | 'ota' | 'memory' | 'route'
+type ConfigTab = 'general' | 'ota' | 'memory' | 'remote'
 
 const TABS: { value: ConfigTab; labelKey: string }[] = [
   { value: 'general', labelKey: 'horeconfig.tabGeneral' },
   { value: 'ota', labelKey: 'nav.horeota' },
   { value: 'memory', labelKey: 'nav.horememory' },
-  { value: 'route', labelKey: 'nav.horeroute' },
+  { value: 'remote', labelKey: 'horeconfig.tabRemote' },
 ]
 
 export default function HoreConfigPage() {
@@ -80,7 +80,7 @@ export default function HoreConfigPage() {
           )}
           <Suspense fallback={<Skeleton className="h-40 w-full" />}>
             {tab === 'memory' && <HoreMemoryCardPage />}
-            {tab === 'route' && <HoreRoutePage />}
+            {tab === 'remote' && <HoreScaleRemote />}
           </Suspense>
         </>
       )}

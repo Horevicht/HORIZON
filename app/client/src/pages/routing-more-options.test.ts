@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest'
 // disclosure because it explains what routing is doing right now.
 const here = path.dirname(fileURLToPath(import.meta.url))
 const localeDir = path.join(here, '../i18n/locales')
-const page = readFileSync(path.join(here, 'FallbackPage.tsx'), 'utf8')
+const page = readFileSync(path.join(here, '../components/routing-strategy.tsx'), 'utf8')
 
 const locales = readdirSync(localeDir)
   .filter(name => name.endsWith('.json'))

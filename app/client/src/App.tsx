@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { MutationCache, QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { ChevronDown, KeyRound, LogOut, Menu, MoreHorizontal, RefreshCw, Search, Settings, Sparkles } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
@@ -37,6 +37,8 @@ const KeysPage = lazy(() => import('@/pages/KeysPage'))
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
 const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
+const HoreScalePage = lazy(() => import('@/pages/HoreScalePage'))
+const HoreRoutePage = lazy(() => import('@/pages/HoreRoutePage'))
 const HoreConfigPage = lazy(() => import('@/pages/HoreConfigPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
@@ -76,6 +78,8 @@ const queryClient = new QueryClient({
 const navItems = [
   { to: '/horebridges', labelKey: 'nav.horebridges' },
   { to: '/models', labelKey: 'nav.models' },
+  { to: '/horeroute', labelKey: 'nav.horeroute' },
+  { to: '/horescale', labelKey: 'nav.horescale' },
   { to: '/keys', labelKey: 'nav.keys' },
   { to: '/horeconfig', labelKey: 'nav.horeconfig' },
 ]
@@ -102,10 +106,55 @@ const navMenus: Record<
   string,
   { ariaKey: string; items: { to: string; labelKey: string }[]; isActive: (pathname: string) => boolean }
 > = {
+  '/horebridges': {
+    ariaKey: 'nav.horebridgesMenu',
+    items: [
+      { to: '/horebridges', labelKey: 'horebridges.tabBridge' },
+      { to: '/horebridges?tab=anthropic', labelKey: 'nav.horeanthropic' },
+      { to: '/horebridges?tab=agents', labelKey: 'nav.agents' },
+      { to: '/horebridges?tab=analytics', labelKey: 'nav.analytics' },
+    ],
+    isActive: (pathname) => pathname.startsWith('/horebridges'),
+  },
   '/models': {
     ariaKey: 'nav.modelsMenu',
     items: modelItems,
     isActive: (pathname) => pathname.startsWith('/models'),
+  },
+  '/keys': {
+    ariaKey: 'nav.keysMenu',
+    items: [
+      { to: '/keys', labelKey: 'nav.keys' },
+      { to: '/connect', labelKey: 'agentLink.title' },
+    ],
+    isActive: (pathname) => pathname === '/keys' || pathname === '/connect',
+  },
+  '/horeroute': {
+    ariaKey: 'nav.horerouteMenu',
+    items: [
+      { to: '/horeroute', labelKey: 'horeroute.tabGateway' },
+      { to: '/horeroute?tab=strategy', labelKey: 'horeroute.tabStrategy' },
+      { to: '/horeroute?tab=wizard', labelKey: 'horeroute.tabWizard' },
+    ],
+    isActive: (pathname) => pathname === '/horeroute',
+  },
+  '/horescale': {
+    ariaKey: 'nav.horescaleMenu',
+    items: [
+      { to: '/horescale', labelKey: 'horescale.overview' },
+      { to: '/horescale?tab=remote', labelKey: 'horescale.remoteTab' },
+    ],
+    isActive: (pathname) => pathname.startsWith('/horescale'),
+  },
+  '/horeconfig': {
+    ariaKey: 'nav.horeconfigMenu',
+    items: [
+      { to: '/horeconfig', labelKey: 'horeconfig.tabGeneral' },
+      { to: '/horeconfig?tab=ota', labelKey: 'nav.horeota' },
+      { to: '/horeconfig?tab=memory', labelKey: 'nav.horememory' },
+      { to: '/horeconfig?tab=remote', labelKey: 'horeconfig.tabRemote' },
+    ],
+    isActive: (pathname) => pathname.startsWith('/horeconfig'),
   },
 }
 
@@ -128,14 +177,6 @@ function NavItem({ to, children }: { to: string; children: React.ReactNode }) {
   )
 }
 
-function Brand() {
-  return (
-    <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-70">
-      <span className="inline-block size-2 rounded-full bg-foreground" />
-      <span className="font-semibold tracking-tight text-sm">HoreBRIDGES</span>
-    </Link>
-  )
-}
 
 // True when the dashboard runs inside the desktop shell (Electron preload
 // sets this). The navbar then doubles as the window title bar: draggable,
@@ -271,7 +312,6 @@ function Navbar() {
           className={`mx-auto flex max-w-6xl items-center px-4 sm:px-6 ${isMacDesktop ? 'pl-20 sm:pl-20' : ''}`}
           style={isMacDesktop ? { minHeight: 52 } : undefined}
         >
-          <Brand />
           <nav
             className="ms-10 hidden items-center gap-6 md:flex"
             style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}
@@ -433,7 +473,7 @@ function PageBoundary({ children }: { children: ReactNode }) {
 // segment matches every modality page too: with a definite viewport height the
 // document never scrolls, so the padded container itself scrolls instead.
 function isPlaygroundPath(pathname: string): boolean {
-  return pathname === '/playground' || pathname === '/models/chat/playground' || pathname.startsWith('/models/')
+  return pathname === '/playground' || pathname === '/models/chat/playground'
 }
 
 // The shell's content container. A full-bleed route drops the max-width and the
@@ -514,13 +554,14 @@ function App() {
                       <Route path="/keys" element={<KeysPage />} />
                       <Route path="/agents" element={<Navigate to="/horebridges?tab=agents" replace />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
-                      <Route path="/horeroute" element={<Navigate to="/horeconfig?tab=route" replace />} />
+                      <Route path="/horeroute" element={<HoreRoutePage />} />
                       <Route path="/horememory" element={<Navigate to="/horeconfig?tab=memory" replace />} />
                       <Route path="/horeconfig" element={<HoreConfigPage />} />
                       <Route path="/horeota" element={<Navigate to="/horeconfig?tab=ota" replace />} />
                       <Route path="/horebridges" element={<HoreBridgesPage />} />
+                      <Route path="/horescale" element={<HoreScalePage />} />
                       <Route path="/horeanthropic" element={<Navigate to="/horebridges?tab=anthropic" replace />} />
-                      <Route path="/fallback" element={<Navigate to="/horeconfig?tab=route" replace />} />
+                      <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
                       <Route path="/analytics" element={<Navigate to="/horebridges?tab=analytics" replace />} />
                       <Route path="/logs" element={<LogsPage />} />
                       <Route path="/test" element={<Navigate to="/models/chat/playground" replace />} />

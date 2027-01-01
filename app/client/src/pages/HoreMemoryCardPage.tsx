@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Download, Upload, KeyRound, KeyRoundIcon } from 'lucide-react'
+import { useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
+import { Download, KeyRound, KeyRoundIcon } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { MemoryCardImport } from '@/components/memory-card-import'
 import { apiFetch } from '@/lib/api'
 import { useI18n } from '@/i18n'
 
@@ -11,27 +12,15 @@ import { useI18n } from '@/i18n'
 // configuração (provedores, perfis, modelos, rotas, settings + o perfil do
 // Claude) com ou sem as chaves de provedor. Sem chaves = cartão de "reset":
 // provedores e modelos viajam, as chaves ficam para o usuário recadastrar.
-interface CardManifest {
-  schema: string
-  created: string
-  withKeys: boolean
-  counts: Record<string, number>
-  hasClaude?: boolean
-  sameEncryptionKey?: boolean
-}
-interface Card { manifest: CardManifest; config: Record<string, unknown[]> }
 
 export default function HoreMemoryCardPage() {
   const { t } = useI18n()
-  const queryClient = useQueryClient()
   const [withKeys, setWithKeys] = useState(true)
-  const [pending, setPending] = useState<{ name: string; card: Card; info: CardManifest } | null>(null)
   const [result, setResult] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
 
   const exportCard = useMutation({
-    mutationFn: () => apiFetch<Card>('/api/horizon/memory-card/export', {
+    mutationFn: () => apiFetch<import('@/components/memory-card-import').Card>('/api/horizon/memory-card/export', {
       method: 'POST',
       body: JSON.stringify({ withKeys }),
     }),
@@ -51,33 +40,7 @@ export default function HoreMemoryCardPage() {
     onError: (e) => setError(e instanceof Error ? e.message : t('common.unknownError')),
   })
 
-  const inspect = useMutation({
-    mutationFn: async (file: File) => {
-      const card = JSON.parse(await file.text()) as Card
-      const info = await apiFetch<CardManifest>('/api/horizon/memory-card/inspect', {
-        method: 'POST',
-        body: JSON.stringify(card),
-      })
-      return { card, info, name: file.name }
-    },
-    onSuccess: (r) => { setPending(r); setError(null); setResult(null) },
-    onError: (e) => { setPending(null); setError(e instanceof Error ? e.message : t('common.unknownError')) },
-  })
 
-  const apply = useMutation({
-    mutationFn: (card: Card) => apiFetch<{ applied: Record<string, number>; backup: string | null; warning?: string }>(
-      '/api/horizon/memory-card/import',
-      { method: 'POST', body: JSON.stringify(card) },
-    ),
-    onSuccess: (r) => {
-      setPending(null)
-      setResult(`${t('horememory.imported')}${r.backup ? ` (${t('horememory.backup')}: ${r.backup})` : ''}${r.warning ? ` — ${r.warning}` : ''}`)
-      void queryClient.invalidateQueries()
-    },
-    onError: (e) => setError(e instanceof Error ? e.message : t('common.unknownError')),
-  })
-
-  const total = pending ? Object.values(pending.info.counts).reduce((a, b) => a + b, 0) : 0
 
   return (
     <div>
@@ -108,35 +71,7 @@ export default function HoreMemoryCardPage() {
       <section className="rounded-lg border p-4">
         <h2 className="text-base font-semibold">{t('horememory.importTitle')}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('horememory.importDescription')}</p>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={(e) => {
-            const file = e.target.files?.[0]
-            if (file) inspect.mutate(file)
-            e.target.value = ''
-          }}
-        />
-        <Button className="mt-4" variant="outline" onClick={() => fileRef.current?.click()} disabled={inspect.isPending}>
-          <Upload className="size-4" />
-          {t('horememory.chooseFile')}
-        </Button>
-
-        {pending && (
-          <div className="mt-4 space-y-3 rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
-            <p className="font-medium">{pending.name}</p>
-            <ul className="text-xs text-muted-foreground">
-              <li>{pending.info.withKeys ? t('horememory.cardWithKeys') : t('horememory.cardWithoutKeys')}</li>
-              <li>{t('horememory.cardSummary', { created: pending.info.created, tables: pending.info.counts.api_keys ?? 0, total })}</li>
-              <li>{pending.info.sameEncryptionKey === false ? t('horememory.otherInstall') : t('horememory.sameInstall')}</li>
-            </ul>
-            <Button size="sm" onClick={() => apply.mutate(pending.card)} disabled={apply.isPending}>
-              {apply.isPending ? t('common.applying') : t('horememory.confirmImport')}
-            </Button>
-          </div>
-        )}
+        <MemoryCardImport />
       </section>
     </div>
   )

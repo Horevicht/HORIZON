@@ -22,7 +22,12 @@
     "horeconfig": "HoreConfig",
     "horeota": "HoreOTA",
     "horebridges": "HoreBRIDGES",
-    "horememory": "HoreMemoryCard"
+    "horememory": "HoreMemoryCard",
+    "horebridgesMenu": "HoreBRIDGES sections",
+    "horeconfigMenu": "HoreConfig sections",
+    "horerouteMenu": "HoreRoute sections",
+    "horescaleMenu": "HoreScale sections",
+    "horescale": "HoreScale"
   },
   "auth": {
     "createYourAccount": "Crie seu acesso",
@@ -428,7 +433,8 @@
     "decisionSetupHelp": "O roteamento de decisão pergunta a um modelo gratuito qual estratégia combina com cada requisição. Precisa de uma chave de um desses provedores; os dois têm camada gratuita, sem cartão.",
     "decisionAddKey": "Add {provider} key",
     "decisionNoModels": "Nenhum modelo de decisão está ligado. Ligue um em Modelos → Decisão.",
-    "decisionOpenModels": "Open decision models"
+    "decisionOpenModels": "Open decision models",
+    "movedHint": "A estratégia de roteamento mudou para HoreRoute → Estratégia de roteamento"
   },
   "penaltyInspector": {
     "title": "Pressão do roteador",
@@ -1610,7 +1616,8 @@
     "title": "HoreConfig",
     "description": "Configurações gerais do app: idioma, tema, listagem de modelos, injeção de data e compressão.",
     "tabGeneral": "Geral",
-    "otaHint": "Procura uma nova versão do HORIZON no GitHub e instala (OTA)."
+    "otaHint": "Procura uma nova versão do HORIZON no GitHub e instala (OTA).",
+    "tabRemote": "Acesso remoto"
   },
   "horeroute": {
     "title": "HoreRoute",
@@ -1644,7 +1651,40 @@
     "guide2": "Clique no seletor de configurações (canto superior direito) → Import configuration…",
     "guide3": "Escolha o HoreRoute.json baixado aqui (ou aplique o perfil editado direto).",
     "guide4": "Apply Changes → Relaunch now, abra uma nova conversa e escolha HoreAUTO.",
-    "guideNote": "O HoreBridge agora roda dentro do HORIZON (porta 31416 — a antiga porta 31415 legada não é mais necessária)."
+    "guideNote": "O HoreBridge agora roda dentro do HORIZON (porta 31416 — a antiga porta 31415 legada não é mais necessária).",
+    "wizard": {
+      "title": "Configuração guiada",
+      "subtitle": "Configure uma máquina crua passo a passo, ou insira um memory card para pular tudo.",
+      "stepCard": "Cartão",
+      "stepKey": "Chave e perfil",
+      "stepImport": "Importar no Claude",
+      "stepDone": "Pronto",
+      "insertCard": "Inserir memory card",
+      "cardHint": "O memory card leva chaves, modelos, rotas e perfis: é o atalho que pula a configuração guiada.",
+      "imported": "Memory card importado.",
+      "welcome": "Este assistente leva você de uma instalação limpa do HORIZON ao Claude Desktop falando com o gateway HoreRoute local.",
+      "welcomeCard": "Já tem um memory card? Insira acima para pular a configuração.",
+      "checkKey": "Chave unificada da API presente",
+      "checkProfile": "HoreRoute.json existe em {path}",
+      "checkGateway": "Gateway HoreRoute pronto",
+      "testConnection": "Testar conexão",
+      "copyKey": "Copiar chave",
+      "guide1": "Abra o Claude Desktop → Developer → Configure Third-Party Inference…",
+      "guide2": "Escolha \"Import configuration…\"",
+      "guide3": "Selecione o HoreRoute.json (baixado acima)",
+      "guide4": "Clique em Apply Changes",
+      "guide5": "Clique em Relaunch Now",
+      "downloadProfile": "Baixar HoreRoute.json",
+      "copyPath": "Copiar caminho",
+      "doneNote": "O HoreScale (acesso remoto via Tailscale) é opcional — ele roda só nesta máquina.",
+      "openGateway": "Abrir o gateway",
+      "back": "Voltar",
+      "next": "Avançar",
+      "skip": "Continuar sem cartão"
+    },
+    "tabGateway": "Gateway",
+    "tabStrategy": "Estratégia de roteamento",
+    "tabWizard": "Configuração guiada"
   },
   "horememory": {
     "title": "HoreMemoryCard",
@@ -1667,5 +1707,25 @@
     "confirmImport": "Confirmar importação",
     "imported": "Cartão importado.",
     "backup": "backup"
+  },
+  "horescale": {
+    "description": "Integra as rotas do HORIZON ao Tailscale para acesso remoto. O Tailscale é instalado por você, à parte.",
+    "overview": "Visão geral",
+    "remoteTab": "Acesso remoto",
+    "notInstalled": "O Tailscale não está instalado nesta máquina.",
+    "installHint": "Baixe o Tailscale em tailscale.com, entre e conecte — depois volte aqui.",
+    "download": "Baixar Tailscale",
+    "notRunning": "O Tailscale está instalado, mas não conectado.",
+    "startHint": "Abra o app Tailscale e entre para colocar o nó online.",
+    "running": "Conectado",
+    "dashboardUrl": "Painel",
+    "openaiUrl": "URL base OpenAI",
+    "anthropicUrl": "URL base Anthropic (HoreBridge)",
+    "lanHint": "O HORIZON só escuta em 127.0.0.1 a menos que o \"Acesso LAN\" esteja ligado no menu da bandeja (ou em HoreConfig → Acesso remoto).",
+    "peerOnline": "online",
+    "peerOffline": "offline",
+    "step1": "Instale o Tailscale em tailscale.com/download/mac e entre na sua conta.",
+    "step2": "Conecte — este Mac ganha um endereço 100.x.y.z visível só ao seu tailnet.",
+    "step3": "Ative o Acesso LAN na bandeja para o HORIZON escutar em 0.0.0.0 e use a aba Acesso remoto."
   }
 }

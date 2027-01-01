@@ -7,6 +7,7 @@ import {
 import {
   describeMemoryCard, exportMemoryCard, importMemoryCard, parseMemoryCard,
 } from '../services/horizon-memory-card.js'
+import { getTailscaleStatus } from '../services/horizon-tailscale.js'
 
 // HORIZON integration endpoints (HoreAnthropic / HoreRoute / HoreMemoryCard
 // tabs). Served under /api so they use the dashboard session auth (requireAuth)
@@ -106,5 +107,15 @@ horizonRouter.post('/memory-card/import', (req: Request, res: Response) => {
     res.json({ ok: true, ...result, card: describeMemoryCard(card) })
   } catch (err) {
     fail(res, 400, err, 'Falha ao importar o cartão.')
+  }
+})
+
+// GET /api/horizon/tailscale — HoreScale: Tailscale node status so the
+// dashboard can show the remote-access URLs. Reads the CLI only; never throws.
+horizonRouter.get('/tailscale', async (_req: Request, res: Response) => {
+  try {
+    res.json(await getTailscaleStatus())
+  } catch (err) {
+    fail(res, 500, err, 'Falha ao consultar o Tailscale.')
   }
 })

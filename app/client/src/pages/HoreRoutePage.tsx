@@ -1,10 +1,14 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Save, RefreshCw, CheckCircle2, XCircle, Info } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { SegmentedControl } from '@/components/ui/segmented-control'
+import { RoutingStrategyCard } from '@/components/routing-strategy'
+import { HoreRouteWizard } from '@/components/hore-route-wizard'
 import { apiFetch } from '@/lib/api'
 import { useI18n } from '@/i18n'
 
@@ -141,7 +145,7 @@ function HoreRouteClassic() {
   )
 }
 
-export default function HoreRoutePage() {
+function GatewayTab({ tabs }: { tabs?: React.ReactNode }) {
   const { t } = useI18n()
   const queryClient = useQueryClient()
   const status = useQuery<GatewayStatus>({
@@ -195,10 +199,13 @@ export default function HoreRoutePage() {
         title={t('horeroute.title')}
         description={t('horeroute.description')}
         actions={
-          <Button variant="outline" size="sm" onClick={() => { void status.refetch(); void log.refetch() }}>
-            <RefreshCw className="size-3.5" />
-            {t('horeroute.refresh')}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {tabs}
+            <Button variant="outline" size="sm" onClick={() => { void status.refetch(); void log.refetch() }}>
+              <RefreshCw className="size-3.5" />
+              {t('horeroute.refresh')}
+            </Button>
+          </div>
         }
       />
 
@@ -295,6 +302,55 @@ export default function HoreRoutePage() {
       </div>
 
       <HoreRouteClassic />
+    </div>
+  )
+}
+
+type RouteTab = 'gateway' | 'strategy' | 'wizard'
+
+const TABS: { value: RouteTab; labelKey: string }[] = [
+  { value: 'gateway', labelKey: 'horeroute.tabGateway' },
+  { value: 'strategy', labelKey: 'horeroute.tabStrategy' },
+  { value: 'wizard', labelKey: 'horeroute.tabWizard' },
+]
+
+// HoreRoute — top-level tab (Fatia 8). Sub-tabs via ?tab=: gateway (default,
+// live status + log + profile + HoreRoute Clássico), routing strategy (moved
+// here from HoreLLM) and the guided setup wizard.
+export default function HoreRoutePage() {
+  const { t } = useI18n()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requested = searchParams.get('tab')
+  const tab: RouteTab = TABS.some(tb => tb.value === requested) ? (requested as RouteTab) : 'gateway'
+
+  const setTab = (next: RouteTab) => {
+    const params = new URLSearchParams(searchParams)
+    if (next === 'gateway') params.delete('tab')
+    else params.set('tab', next)
+    setSearchParams(params, { replace: true })
+  }
+
+  const segmented = (
+    <SegmentedControl
+      value={tab}
+      onValueChange={setTab}
+      options={TABS.map(tb => ({ value: tb.value, label: t(tb.labelKey) }))}
+      ariaLabel={t('horeroute.title')}
+      className="w-full sm:w-auto"
+    />
+  )
+
+  return (
+    <div>
+      {tab === 'gateway' ? (
+        <GatewayTab tabs={segmented} />
+      ) : (
+        <>
+          <div className="mb-4 flex justify-end">{segmented}</div>
+          {tab === 'strategy' && <RoutingStrategyCard />}
+          {tab === 'wizard' && <HoreRouteWizard />}
+        </>
+      )}
     </div>
   )
 }

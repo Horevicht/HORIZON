@@ -5,6 +5,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 contextBridge.exposeInMainWorld('freeapi', {
   snapshot: () => ipcRenderer.invoke('freeapi:snapshot'),
   openDashboard: () => ipcRenderer.invoke('freeapi:open-dashboard'),
+  openPath: (path: string) => ipcRenderer.invoke('freeapi:open-path', path),
   copyBaseUrl: (kind: 'openai' | 'anthropic') => ipcRenderer.invoke('freeapi:copy-base-url', kind),
   copyApiKey: () => ipcRenderer.invoke('freeapi:copy-api-key'),
   setLoginItem: (open: boolean) => ipcRenderer.invoke('freeapi:set-login-item', open),

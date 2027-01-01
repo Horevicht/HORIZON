@@ -183,6 +183,12 @@ if (!app.requestSingleInstanceLock()) {
     getPopoverWindow()?.webContents.send('freeapi:refresh');
   });
   ipcMain.handle('freeapi:open-dashboard', () => openDashboard(resolvedPort, sessionToken));
+  // Popover shortcut buttons: open the dashboard straight on a page. Paths are
+  // whitelisted so the renderer cannot hand us an arbitrary URL.
+  ipcMain.handle('freeapi:open-path', (_e, raw: unknown) => {
+    const path = typeof raw === 'string' && raw.startsWith('/') ? raw : '/';
+    openDashboard(resolvedPort, sessionToken, path);
+  });
   ipcMain.handle('freeapi:copy-base-url', (_e, kind: unknown) =>
     clipboard.writeText(gatewayBaseUrl(resolvedPort, parseBaseUrlKind(kind))));
   ipcMain.handle('freeapi:copy-api-key', () => clipboard.writeText(getUnifiedApiKey()));

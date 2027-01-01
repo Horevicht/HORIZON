@@ -6,8 +6,8 @@ import { computePopoverPosition } from './popover-position.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const WIDTH = 316;
-// +40 for the second action row (OpenAI / Claude base URLs, #1956).
-const HEIGHT = 388;
+// +42 for the HoreAnalysis / HoreConfig shortcut row (Fatia 8).
+const HEIGHT = 430;
 
 let popover: BrowserWindow | null = null;
 

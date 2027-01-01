@@ -11,6 +11,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { I18nProvider } from '@/i18n'
 import FallbackPage from './FallbackPage'
+import { RoutingStrategyCard } from '@/components/routing-strategy'
+
 import type { FallbackEntry } from '@/lib/routing'
 
 const apiFetchMock = vi.fn()
@@ -56,7 +58,7 @@ beforeEach(() => {
       return { success: true }
     }
     if (url === '/api/profiles/active') return { activeProfileId: 7 }
-    if (url === '/api/fallback?profile=7') return [entry(101, true), entry(102, true)]
+    if (url === '/api/fallback?profile=7' || url === '/api/fallback') return [entry(101, true), entry(102, true)]
     if (url === '/api/fallback/routing') return new Promise(resolve => { resolveRouting = resolve })
     if (url === '/api/fallback/token-usage') return { totalBudget: 0, totalUsed: 0, models: [] }
     if (url === '/api/fallback/rate-limit-usage') return { rows: [] }
@@ -90,6 +92,20 @@ async function mount() {
   await flush()
 }
 
+async function mountCard() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
+  act(() => {
+    root.render(
+      <QueryClientProvider client={client}>
+        <I18nProvider initialLocale="en">
+          <MemoryRouter initialEntries={['/horeroute?tab=strategy']}><RoutingStrategyCard /></MemoryRouter>
+        </I18nProvider>
+      </QueryClientProvider>,
+    )
+  })
+  await flush()
+}
+
 function keySelect(): HTMLSelectElement {
   const select = [...container.querySelectorAll('select')].find(s => s.querySelector('option[value="round-robin"]'))
   if (!select) throw new Error('key selection select not found')
@@ -98,7 +114,7 @@ function keySelect(): HTMLSelectElement {
 
 describe('FallbackPage writes (#2384)', () => {
   it('keeps option controls off until the real strategy is known, then sends it', async () => {
-    await mount()
+    await mountCard()
     expect(keySelect().disabled).toBe(true)
 
     await act(async () => { resolveRouting!({ strategy: 'smartest', scores: [], keySelectionStrategy: 'auto', exploreEnabled: false }) })
