@@ -1,7 +1,12 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # Auditoria do upstream — HoreLLM (Fase 1)
 
 > Levantamento feito **a partir do código-fonte**, em 30/12/2026, sobre o commit
-> `f1025063` (idêntico ao `tashfeenahmed/freellmapi`). Toda afirmação cita o
+> `f1025063` (idêntico ao `horevicht/freellmapi`). Toda afirmação cita o
 > arquivo que a comprova. Classificação:
 
 - **A** — implementado e com testes

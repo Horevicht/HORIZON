@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 [English](../../en/deployment/OVERVIEW.md) · **简体中文**
 
 # 部署总览
@@ -19,7 +24,7 @@ Docker 之外的安装路径（一行命令脚本、本地开发、桌面应用�
 
 | 方面 | 取值 |
 | --- | --- |
-| 镜像 | `ghcr.io/tashfeenahmed/freellmapi:latest` |
+| 镜像 | `ghcr.io/horevicht/freellmapi:latest` |
 | 端口 | 3001（默认发布在 `127.0.0.1`；`HOST_BIND=0.0.0.0` 对局域网开放） |
 | 数据卷 | 命名卷 `freellmapi-data`，挂载于 `/app/server/data` |
 | 运行用户 | `node`（非 root） |

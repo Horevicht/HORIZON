@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # Security Policy
 
 FreeLLMAPI holds real credentials: your provider API keys (encrypted at rest in
@@ -19,7 +24,7 @@ re-pull `:latest`).
 ## Reporting a vulnerability
 
 **Preferred:** GitHub private vulnerability reporting — go to the
-[Security tab](https://github.com/tashfeenahmed/freellmapi/security) and click
+[Security tab](https://github.com/Horevicht/HORIZON/security) and click
 **Report a vulnerability**. That opens a private thread with the maintainer and
 keeps the details out of public issues.
 

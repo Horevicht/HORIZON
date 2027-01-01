@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { describe, expect, it } from 'vitest';
 import { updateSupport, updaterProxy } from '../update-support.js';
 
@@ -20,14 +23,6 @@ describe('updateSupport', () => {
     const installed = (file: string) => file.endsWith('Uninstall FreeLLMAPI.exe');
     expect(updateSupport({ ...base, platform: 'win32', execPath }, installed)).toBeNull();
     expect(updateSupport({ ...base, platform: 'win32', execPath }, () => false)).toEqual({ phase: 'unsupported', reason: 'package' });
-  });
-
-  it('leaves a Microsoft Store install to the Store, whatever else is true', () => {
-    const execPath = 'C:\\Program Files\\WindowsApps\\TashAhmed.FreeLLMAPI_0.16.30.0_x64__6nczed04ys4da\\app\\FreeLLMAPI.exe';
-    expect(updateSupport({ ...base, platform: 'win32', execPath, windowsStore: true }, () => true))
-      .toEqual({ phase: 'unsupported', reason: 'store' });
-    expect(updateSupport({ ...base, platform: 'win32', execPath, windowsStore: true, feed: 'http://127.0.0.1:8099/' }))
-      .toEqual({ phase: 'unsupported', reason: 'store' });
   });
 
   it('updates the AppImage on Linux and leaves deb/rpm to the package manager', () => {

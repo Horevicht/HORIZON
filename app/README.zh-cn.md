@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 把几十家提供方的免费额度，连同任意自建的 OpenAI 兼容聊天、嵌入、图像和音频端点，一起聚合到单个 `/v1` API 之后。密钥加密存储。路由器为每个请求挑选当前可用的最佳模型，某家提供方触发限流时自动转移到下一家，并按密钥跟踪用量，让你始终待在各家的免费额度之内。
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#参与贡献)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · 浏览完整目录：736 个模型系列，1,313 个免费端点
 
@@ -177,7 +182,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 第一次打开时需要创建仪表盘账号。默认安装只在本机（`127.0.0.1`）发布端口，所以本机的浏览器无需代码即可创建账号。如果端口对局域网开放（`HOST_BIND=0.0.0.0`）、直接用 `docker run` 运行，或前面有反向代理，表单会要求输入一次性启动代码。服务器启动时会把它打印到日志里：用 `docker compose logs freellmapi` 查看。早前的安装仍使用旧的 `docker-compose.yml`，在更新这个文件之前仍需要启动代码。
 
-在 Windows 上，最省事的方式是下面提到的桌面版 **[Releases 里的 `.exe` 安装包](https://github.com/tashfeenahmed/freellmapi/releases/latest)**。Android 上可参考实验性的 [Termux 指南](docs/zh-cn/install/02-android-termux.md)。
+在 Windows 上，最省事的方式是下面提到的桌面版 **[Releases 里的 `.exe` 安装包](https://github.com/Horevicht/HORIZON/releases/latest)**。Android 上可参考实验性的 [Termux 指南](docs/zh-cn/install/02-android-termux.md)。
 
 其余内容，包括 Docker Compose、本地开发、声明式启动配置、生产构建、局域网访问和备份，都在 **[docs/zh-cn/install/01-install.md](docs/zh-cn/install/01-install.md)**。
 
@@ -187,9 +192,9 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 ![FreeLLMAPI 桌面应用](repo-assets/desktop.png)
 
-**[从 Releases 下载](https://github.com/tashfeenahmed/freellmapi/releases/latest)** —— 每个版本都附带 macOS 的 `.dmg` 和 Windows 的 `.exe` 安装包。不需要注册账号或设置密码：你唯一需要的凭据就是托盘悬浮窗里的统一 API 密钥。从源码构建的步骤，以及数据存放位置，见 [docs/zh-cn/install/01-install.md#桌面应用](docs/zh-cn/install/01-install.md#桌面应用)。
+**[从 Releases 下载](https://github.com/Horevicht/HORIZON/releases/latest)** —— 每个版本都附带 macOS 的 `.dmg` 和 Windows 的 `.exe` 安装包。不需要注册账号或设置密码：你唯一需要的凭据就是托盘悬浮窗里的统一 API 密钥。从源码构建的步骤，以及数据存放位置，见 [docs/zh-cn/install/01-install.md#桌面应用](docs/zh-cn/install/01-install.md#桌面应用)。
 
-**Windows 备选方式：** 也可以从 [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F) 安装（已签名，Smart App Control 不会拦截，并由 Store 自动更新）。如果 Store 无法安装（例如提示“出现问题”），请打开[最新版本](https://github.com/tashfeenahmed/freellmapi/releases/latest)，下载 `FreeLLMAPI-Setup-<version>.exe`（安装包，可自动更新）或 `FreeLLMAPI-<version>-win.zip`（便携版：解压后运行 `FreeLLMAPI.exe`）。这两个文件都未签名，如果 SmartScreen 提示“Windows 已保护你的电脑”，点击 **更多信息 → 仍要运行**。Smart App Control 不支持按应用放行：如被拦截，请改用 Store 版本或 [Docker](docs/zh-cn/install/01-install.md)。
+**Windows 备选方式：** 也可以从 [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F) 安装（已签名，Smart App Control 不会拦截，并由 Store 自动更新）。如果 Store 无法安装（例如提示“出现问题”），请打开[最新版本](https://github.com/Horevicht/HORIZON/releases/latest)，下载 `FreeLLMAPI-Setup-<version>.exe`（安装包，可自动更新）或 `FreeLLMAPI-<version>-win.zip`（便携版：解压后运行 `FreeLLMAPI.exe`）。这两个文件都未签名，如果 SmartScreen 提示“Windows 已保护你的电脑”，点击 **更多信息 → 仍要运行**。Smart App Control 不支持按应用放行：如被拦截，请改用 Store 版本或 [Docker](docs/zh-cn/install/01-install.md)。
 
 macOS 要求 12 Monterey 或更高版本；Apple Silicon 请选择 **arm64**，Intel 请选择 **x64**。两种 Mac 构建都提供 ZIP 下载。
 
@@ -336,4 +341,4 @@ print("Routed via:", resp.headers.get("x-routed-via"))
 
 ---
 
-<sub>本页最初的中文翻译由 [@Robs87](https://github.com/Robs87) 在 [#244](https://github.com/tashfeenahmed/freellmapi/pull/244) 中贡献，本版本已针对当前 README 重新翻译。</sub>
+<sub>本页最初的中文翻译由 [@Robs87](https://github.com/Robs87) 在 [#244](https://github.com/Horevicht/HORIZON/pull/244) 中贡献，本版本已针对当前 README 重新翻译。</sub>

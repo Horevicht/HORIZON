@@ -1,7 +1,10 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, NavLink, Link, useLocation, useNavigate } from 'react-router-dom'
 import { MutationCache, QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
-import { ChevronDown, KeyRound, LogOut, Menu, MoreHorizontal, RefreshCw, Search, Settings, Sparkles } from 'lucide-react'
+import { ChevronDown, KeyRound, LogOut, Menu, MoreHorizontal, PanelLeft, PanelTop, RefreshCw, Search, Settings, Sparkles } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -29,10 +32,13 @@ import { I18nProvider, useI18n } from '@/i18n'
 import { apiFetch, logout } from '@/lib/api'
 import { toast } from '@/lib/toast'
 import { ThemeProvider } from '@/theme'
+import { useTheme } from '@/theme-context'
+import { CodeRain } from '@/components/code-rain'
 
 
 // Route pages are code-split: each loads on first navigation instead of
 // shipping in the entry chunk. Shell, navbar and auth gate stay eager.
+const HorizonWelcomePage = lazy(() => import('@/pages/HorizonWelcomePage'))
 const KeysPage = lazy(() => import('@/pages/KeysPage'))
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
@@ -76,6 +82,7 @@ const queryClient = new QueryClient({
 })
 
 const navItems = [
+  { to: '/horizon', labelKey: 'nav.horizon' },
   { to: '/horebridges', labelKey: 'nav.horebridges' },
   { to: '/models', labelKey: 'nav.models' },
   { to: '/horeroute', labelKey: 'nav.horeroute' },
@@ -276,8 +283,68 @@ function AccountMenuItems({
   )
 }
 
+// Left rail shown when the user picks "Side bar" navigation. It mirrors the
+// top nav's two levels (parent + its sub-tabs) as an always-visible vertical
+// list. Active state is computed from the full path+search so the query-bearing
+// sub-tabs (?tab=...) highlight correctly — NavLink alone ignores search.
+function SidebarNav() {
+  const { t } = useI18n()
+  const location = useLocation()
+  const here = location.pathname + location.search
+  return (
+    <aside
+      className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col overflow-y-auto border-r border-border/60 bg-card/40 backdrop-blur md:flex"
+      style={isDesktopApp ? ({ WebkitAppRegion: 'drag' } as React.CSSProperties) : undefined}
+    >
+      <div
+        className="flex items-center px-4 py-3"
+        style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}
+      >
+        <span className="text-sm font-semibold tracking-tight">{t('nav.horizon')}</span>
+      </div>
+      <nav className="flex flex-col gap-0.5 px-2 pb-6" style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}>
+        {navItems.map((item) => {
+          const menu = navMenus[item.to]
+          const parentActive = menu ? menu.isActive(location.pathname) : here === item.to
+          return (
+            <div key={item.to}>
+              <Link
+                to={item.to}
+                className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                  parentActive ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                }`}
+              >
+                {t(item.labelKey)}
+              </Link>
+              {menu && (
+                <div className="mt-0.5 flex flex-col gap-0.5 pl-3">
+                  {menu.items.map((entry) => {
+                    const active = here === entry.to
+                    return (
+                      <Link
+                        key={entry.to}
+                        to={entry.to}
+                        className={`block rounded-md px-3 py-1.5 text-xs transition-colors ${
+                          active ? 'bg-accent font-medium text-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                        }`}
+                      >
+                        {t(entry.labelKey)}
+                      </Link>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </nav>
+    </aside>
+  )
+}
+
 function Navbar() {
   const { t } = useI18n()
+  const { navLayout, setNavLayout } = useTheme()
   const location = useLocation()
   const navigate = useNavigate()
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -314,7 +381,7 @@ function Navbar() {
           style={isMacDesktop ? { minHeight: 52 } : undefined}
         >
           <nav
-            className="ms-10 hidden items-center gap-6 md:flex"
+            className={`ms-10 items-center gap-6 ${navLayout === 'top' ? 'hidden md:flex' : 'hidden'}`}
             style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}
           >
             {navItems.map((item) => {
@@ -351,6 +418,15 @@ function Navbar() {
             className="ms-auto hidden items-center gap-1 md:flex"
             style={isDesktopApp ? ({ WebkitAppRegion: 'no-drag' } as React.CSSProperties) : undefined}
           >
+            <button
+              type="button"
+              onClick={() => setNavLayout(navLayout === 'sidebar' ? 'top' : 'sidebar')}
+              aria-label={navLayout === 'sidebar' ? t('settings.navLayoutTop') : t('settings.navLayoutSidebar')}
+              title={navLayout === 'sidebar' ? t('settings.navLayoutTop') : t('settings.navLayoutSidebar')}
+              className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+            >
+              {navLayout === 'sidebar' ? <PanelTop className="size-4" /> : <PanelLeft className="size-4" />}
+            </button>
             <button
               type="button"
               onClick={openCommandPalette}
@@ -507,12 +583,24 @@ function PageContainer({ children }: { children: ReactNode }) {
 // min-height alone is a floor, not a ceiling: with an indefinite shell height
 // every flex-1 container below grows with its content and the document scrolls
 // rather than the one pane (the Playground transcript) that means to.
+//
+// In sidebar mode the shell becomes a row: the SidebarNav rail sits on the left
+// and the existing navbar + content column fill the rest. The CodeRain canvas
+// is mounted here once — it is fixed/position-inset-0 so it sits behind both
+// layouts identically, and it is unmounted entirely when the user turns the
+// rain off (the provider reads the same matrix+codeRain state).
 function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation()
+  const { navLayout } = useTheme()
   const fullBleed = isPlaygroundPath(location.pathname)
+  const shellClass = `flex ${navLayout === 'sidebar' ? 'flex-row' : 'flex-col'} ${fullBleed ? 'h-dvh overflow-hidden' : 'min-h-screen'} ${isMacDesktop ? 'desktop-backdrop' : 'bg-background'}`
   return (
-    <div className={`flex flex-col ${fullBleed ? 'h-dvh overflow-hidden' : 'min-h-screen'} ${isMacDesktop ? 'desktop-backdrop' : 'bg-background'}`}>
-      {children}
+    <div className={shellClass}>
+      <CodeRain />
+      {navLayout === 'sidebar' && <SidebarNav />}
+      <div className={`flex min-w-0 flex-1 flex-col ${fullBleed ? 'h-dvh overflow-hidden' : 'min-h-screen'}`}>
+        {children}
+      </div>
     </div>
   )
 }
@@ -534,7 +622,8 @@ function App() {
                   <PageBoundary>
                     <Suspense fallback={<RouteFallback />}>
                     <Routes>
-                      <Route path="/" element={<Navigate to="/models/chat" replace />} />
+                      <Route path="/" element={<Navigate to="/horizon" replace />} />
+                      <Route path="/horizon" element={<HorizonWelcomePage />} />
                       <Route path="/models" element={<Navigate to="/models/chat" replace />} />
                       <Route path="/models/chat" element={<FallbackPage />} />
                       <Route path="/models/chat/:id" element={<ModelDetailPage />} />

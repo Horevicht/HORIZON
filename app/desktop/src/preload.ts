@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Built to build/preload.cjs (CommonJS — the reliable preload format).
 // Runs in the renderer before any page script: seeds the dashboard session
 // token into localStorage so AuthGate's very first /api/auth/status call is
@@ -66,7 +69,7 @@ contextBridge.exposeInMainWorld(
 
 // The in-app updater (the Settings update dialog and the update reminder). Like the session bridge above, deliberately
 // narrow: it can only check for, download and install the release published at
-// tashfeenahmed/freellmapi — the feed URL and signature checks live in the main
+// horevicht/freellmapi — the feed URL and signature checks live in the main
 // process and nothing here can point them anywhere else.
 contextBridge.exposeInMainWorld('__FREEAPI_UPDATER__', {
   state: () => ipcRenderer.invoke('freeapi:update-state'),
@@ -101,11 +104,14 @@ try {
 // and the underlying choice (dark/light/system) as `data-theme-choice`,
 // both on documentElement — observe those rather than reaching across
 // worlds into localStorage. The choice lets the main process hand
-// nativeTheme.themeSource back to the OS when the user picks System.
+// nativeTheme.themeSource back to the OS when the user picks System. The
+// matrix code-rain toggle (data-code-rain) is reported alongside so the main
+// process can persist it; absent (no attribute) means ON.
 function reportTheme() {
   ipcRenderer.send('freeapi:theme-changed', {
     resolved: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
     choice: document.documentElement.dataset.themeChoice,
+    codeRain: document.documentElement.dataset.codeRain === 'on',
   });
 }
 
@@ -126,6 +132,6 @@ window.addEventListener('DOMContentLoaded', () => {
     reportLocale();
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['class', 'lang', 'data-theme-choice'],
+    attributeFilter: ['class', 'lang', 'data-theme-choice', 'data-code-rain'],
   });
 });

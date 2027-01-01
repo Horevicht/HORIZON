@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 数十のプロバイダーの無料枠と、カスタムの OpenAI 互換チャット・埋め込み・画像・音声エンドポイントを、単一の `/v1` API の背後にまとめます。キーは暗号化して保存されます。ルーターがリクエストごとに利用可能な最適モデルを選び、レート制限にかかったプロバイダーがあれば次のプロバイダーへフェイルオーバーし、キーごとの使用量を追跡して、すべての無料枠の上限内に収まるようにします。
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#コントリビュート)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · 全カタログを閲覧: 736 のモデルファミリー、1,313 の無料エンドポイント
 
@@ -20,9 +25,9 @@
 この翻訳は英語版より遅れることがあります。最新の内容は英語の README を参照してください。
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="macOS 版をダウンロード"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="macOS 版をダウンロード"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Microsoft Store から入手"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Windows 版をダウンロード"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Windows 版をダウンロード"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Docker でセルフホスト"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Google Play で手に入れよう"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="App Store でダウンロード"></a>
@@ -178,7 +183,7 @@ http://localhost:3001 を開き、**キー**ページでプロバイダーのキ
 
 初回アクセス時に、ダッシュボードのアカウントを作成します。標準のインストールではポートをこのコンピューター (`127.0.0.1`) にだけ公開するため、このコンピューターのブラウザーからはコードなしでアカウントを作成できます。ポートを LAN に公開した場合 (`HOST_BIND=0.0.0.0`)、`docker run` だけで起動した場合、またはリバースプロキシを前に置いた場合は、フォームがワンタイムのセットアップコードを求めます。サーバーは起動時にこのコードをログに出力します。`docker compose logs freellmapi` で確認してください。以前のインストールは古い `docker-compose.yml` を使い続けるため、このファイルを更新するまでコードが必要です。
 
-Windows では、**[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** のデスクトップアプリがもっとも簡単です。署名済みなので Smart App Control でも実行でき、自動で更新されます。[Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) にある `.exe` インストーラーは同じアプリの未署名版です(下記)。Android については、実験的な [Termux ガイド](docs/en/install/02-android-termux.md)をご覧ください。
+Windows では、**[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** のデスクトップアプリがもっとも簡単です。署名済みなので Smart App Control でも実行でき、自動で更新されます。[Releases](https://github.com/Horevicht/HORIZON/releases/latest) にある `.exe` インストーラーは同じアプリの未署名版です(下記)。Android については、実験的な [Termux ガイド](docs/en/install/02-android-termux.md)をご覧ください。
 
 それ以外のすべて(Docker Compose、ローカル開発、宣言的な起動設定、本番ビルド、LAN アクセス、バックアップ)は **[docs/en/install/01-install.md](docs/en/install/01-install.md)** にあります。
 
@@ -188,9 +193,9 @@ Windows では、**[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2
 
 ![FreeLLMAPI デスクトップアプリ](repo-assets/desktop.png)
 
-**[Releases からダウンロード](https://github.com/tashfeenahmed/freellmapi/releases/latest)** — macOS の `.dmg` と Windows の `.exe` インストーラーが、すべてのリリースに添付されています。Windows では **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 版をお勧めします。署名済みなので Smart App Control にブロックされず、Store が自動で更新します。アカウントもパスワードも設定不要で、必要な認証情報はトレイのポップオーバーにある統合 API キーだけです。ソースからのビルド手順とデータの保存場所は [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app) をご覧ください。
+**[Releases からダウンロード](https://github.com/Horevicht/HORIZON/releases/latest)** — macOS の `.dmg` と Windows の `.exe` インストーラーが、すべてのリリースに添付されています。Windows では **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 版をお勧めします。署名済みなので Smart App Control にブロックされず、Store が自動で更新します。アカウントもパスワードも設定不要で、必要な認証情報はトレイのポップオーバーにある統合 API キーだけです。ソースからのビルド手順とデータの保存場所は [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app) をご覧ください。
 
-**Store を使わずに Windows に入れる:** Store でインストールできない場合(「問題が発生しました」など)は、[最新リリース](https://github.com/tashfeenahmed/freellmapi/releases/latest)から `FreeLLMAPI-Setup-<version>.exe`(インストーラー、自動更新あり)または `FreeLLMAPI-<version>-win.zip`(ポータブル版。展開して `FreeLLMAPI.exe` を実行)をダウンロードしてください。どちらも未署名のため、SmartScreen に「Windows によって PC が保護されました」と表示されたら **詳細情報 → 実行** をクリックします。Smart App Control にはアプリ単位の例外がないため、ブロックされる場合は Store 版か [Docker](docs/en/install/01-install.md#docker-compose) を使ってください。
+**Store を使わずに Windows に入れる:** Store でインストールできない場合(「問題が発生しました」など)は、[最新リリース](https://github.com/Horevicht/HORIZON/releases/latest)から `FreeLLMAPI-Setup-<version>.exe`(インストーラー、自動更新あり)または `FreeLLMAPI-<version>-win.zip`(ポータブル版。展開して `FreeLLMAPI.exe` を実行)をダウンロードしてください。どちらも未署名のため、SmartScreen に「Windows によって PC が保護されました」と表示されたら **詳細情報 → 実行** をクリックします。Smart App Control にはアプリ単位の例外がないため、ブロックされる場合は Store 版か [Docker](docs/en/install/01-install.md#docker-compose) を使ってください。
 
 macOS 12 Monterey 以降では、**arm64 (Apple Silicon)** か **x64 (Intel)** を選んでください。どちらの Mac 向けビルドにも ZIP のダウンロードがあります。
 

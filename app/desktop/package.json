@@ -3,9 +3,8 @@
   "version": "0.16.92",
   "description": "FreeLLMAPI desktop app: local OpenAI-compatible LLM router",
   "author": {
-    "name": "Tash Ahmed",
-    "email": "tashfene@gmail.com",
-    "url": "https://github.com/tashfeenahmed"
+    "name": "Horevicht",
+    "url": "https://github.com/Horevicht"
   },
   "homepage": "https://freellmapi.co/",
   "private": true,

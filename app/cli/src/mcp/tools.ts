@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import type { ApplyResult } from '../config-files.js';
 import { tools as agents } from '../tools.js';
 import type { ToolDefinition } from '../types.js';
@@ -45,8 +48,7 @@ export interface Tool {
 const CATALOG_META_URL = 'https://api.freellmapi.co/v1/meta';
 const PRICING_URL = 'https://freellmapi.co/pricing?utm_source=mcp&utm_medium=setup_mcp&utm_campaign=premium';
 const DOCS_URL = 'https://freellmapi.co/mcp';
-const RELEASES_URL = 'https://github.com/tashfeenahmed/freellmapi/releases/latest';
-const MS_STORE_URL = 'https://apps.microsoft.com/detail/9PBN6G8K2B7F';
+const RELEASES_URL = 'https://github.com/Horevicht/HORIZON/releases/latest';
 /** Enough keys that one provider's limit does not stop the user. */
 const GOOD_KEY_COUNT = 3;
 
@@ -212,7 +214,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
     const windows = system.platform === 'win32';
     if (args.method === 'desktop') {
       if (system.platform !== 'win32' && system.platform !== 'darwin' && system.platform !== 'linux') throw new Error('There is no desktop app for this system. Use method "docker".');
-      const url = windows ? MS_STORE_URL : RELEASES_URL;
+      const url = RELEASES_URL;
       if (args.confirm !== true) {
         return { will_do: `Open ${url} in the browser. The user downloads and installs the app.`, next_step: 'Ask the user, then call again with confirm: true.' };
       }
@@ -250,7 +252,7 @@ export function createTools(deps: Deps, clientName: () => string): Record<string
         ] : [
           `Download the installer from ${INSTALLER_URL} and run it.`,
           'It creates the folder freellmapi in the home folder, with a settings file and a new encryption key.',
-          `It downloads the image ghcr.io/tashfeenahmed/freellmapi and starts it on http://127.0.0.1:${port}, reachable only from this computer.`,
+          `It downloads the image ghcr.io/horevicht/freellmapi and starts it on http://127.0.0.1:${port}, reachable only from this computer.`,
         ],
         next_step: 'Tell the user what will happen. If they agree, call again with confirm: true and the same port.',
       };

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { app, BrowserWindow, dialog, ipcMain, clipboard, Menu, nativeTheme, net, screen, shell, type Tray } from 'electron';
@@ -49,15 +52,21 @@ if (!app.requestSingleInstanceLock()) {
   // window vibrancy follow. The persisted choice may be 'system', in which
   // case themeSource is handed back to the OS so the dashboard's
   // prefers-color-scheme tracks live appearance changes; `theme` is always
-  // the resolved dark/light the popover snapshot needs.
-  let themeChoice: 'dark' | 'light' | 'system' =
-    (process.env.FREEAPI_THEME as 'dark' | 'light' | 'system' | undefined) // dev-only screenshot override
+  // the resolved dark/light the popover snapshot needs. 'matrix' is a
+  // dark-based green theme, so it resolves to 'dark' (nativeTheme is handed
+  // 'dark', never 'matrix').
+  let themeChoice: 'dark' | 'light' | 'system' | 'matrix' =
+    (process.env.FREEAPI_THEME as 'dark' | 'light' | 'system' | 'matrix' | undefined) // dev-only screenshot override
     ?? loadConfig().theme
     ?? 'system';
-  nativeTheme.themeSource = themeChoice;
+  // The Matrix code-rain is a separate, independently-persisted user toggle
+  // (so low-spec machines can disable the animation without losing the green
+  // theme). Absent means ON — the dashboard reports it on every theme change.
+  let codeRain = loadConfig().codeRain ?? true;
+  nativeTheme.themeSource = themeChoice === 'matrix' ? 'dark' : themeChoice;
   let theme: 'dark' | 'light' = themeChoice === 'system'
     ? (nativeTheme.shouldUseDarkColors ? 'dark' : 'light')
-    : themeChoice;
+    : (themeChoice === 'matrix' ? 'dark' : themeChoice);
   // With a 'system' choice the OS can flip appearance while the dashboard
   // window (and its reporting preload) is closed — track it here too.
   nativeTheme.on('updated', async () => {
@@ -149,6 +158,9 @@ if (!app.requestSingleInstanceLock()) {
       version: app.getVersion(),
       theme,
       locale,
+      // Popover background rain: matrix theme selected AND the user's code-rain
+      // toggle is on.
+      rain: themeChoice === 'matrix' && codeRain,
       // The popover renderer is a file:// page with no access to the desktop
       // i18n module, so ship it the resolved string bundle for the active locale.
       strings: nativeStrings(locale),
@@ -156,18 +168,25 @@ if (!app.requestSingleInstanceLock()) {
   });
   ipcMain.on('freeapi:theme-changed', async (_e, raw: unknown) => {
     // Older preloads sent the bare resolved string; current ones send
-    // { resolved, choice } so a 'system' choice can reach nativeTheme.
-    const payload = typeof raw === 'string' ? { resolved: raw } : (raw ?? {}) as { resolved?: unknown; choice?: unknown };
+    // { resolved, choice, codeRain } so a 'system' choice can reach
+    // nativeTheme and the matrix code-rain toggle can be persisted.
+    const payload = typeof raw === 'string'
+      ? { resolved: raw }
+      : (raw ?? {}) as { resolved?: unknown; choice?: unknown; codeRain?: unknown };
     const resolved = payload.resolved;
     if (resolved !== 'dark' && resolved !== 'light') return;
-    const choice: 'dark' | 'light' | 'system' = payload.choice === 'system' ? 'system' : resolved;
-    if (resolved === theme && choice === themeChoice) return;
+    const choice: 'dark' | 'light' | 'system' | 'matrix' =
+      payload.choice === 'system' || payload.choice === 'matrix' ? payload.choice : resolved;
+    const rain = payload.codeRain === false ? false : true; // absent → ON
+    if (resolved === theme && choice === themeChoice && rain === codeRain) return;
     theme = resolved;
     themeChoice = choice;
-    saveConfig({ ...loadConfig(), theme: themeChoice });
+    codeRain = rain;
+    saveConfig({ ...loadConfig(), theme: themeChoice, codeRain });
     // Flips the vibrancy materials (popover glass + dashboard backdrop);
-    // 'system' delegates to the OS appearance.
-    nativeTheme.themeSource = themeChoice;
+    // 'system' delegates to the OS appearance. 'matrix' is dark-based —
+    // nativeTheme rejects 'matrix' outright, so it must land on 'dark'.
+    nativeTheme.themeSource = choice === 'matrix' ? 'dark' : choice;
     const { getPopoverWindow } = await import('./popover.js');
     getPopoverWindow()?.webContents.send('freeapi:refresh');
   });

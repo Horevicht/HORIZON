@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -31,7 +34,7 @@ describe('Windows electron-builder metadata and config', () => {
   it('sets PE metadata fields without hardcoding publisherName for unsigned builds', () => {
     expect(ebConfig.productName).toBe('HORIZON');
     expect(ebConfig.copyright).toMatch(/Copyright/);
-    expect(pkg.author?.name).toBe('Tash Ahmed');
+    expect(pkg.author?.name).toBe('Horevicht');
     expect(pkg.description).toMatch(/^[\x20-\x7E]+$/);
     expect(ebConfig.win.requestedExecutionLevel).toBe('asInvoker');
     expect(ebConfig.win.signAndEditExecutable).toBe(true);
@@ -173,10 +176,6 @@ describe('desktop-release.yml Windows signing workflow', () => {
     expect(verifyScript).toContain('Get-AuthenticodeSignature');
     expect(verifyScript).toContain('Uninstall FreeLLMAPI.exe');
     expect(verifyScript).toContain('publisherName:');
-
-    // Microsoft Store MSIX build stays clean (never --prepackaged with a non-Store signature).
-    const msixStep = buildSteps.find((s) => s.name === 'Package Microsoft Store MSIX')!;
-    expect(msixStep.run).not.toContain('--prepackaged');
 
     // Publish job attaches SHA256SUMS.txt and updates release notes while keeping existing job dependencies.
     expect(workflow.jobs.publish.needs).toEqual(['build', 'macos-release']);

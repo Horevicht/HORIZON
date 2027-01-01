@@ -1,3 +1,6 @@
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 name: CLI release
 
 # Publishes the `freellmapi` CLI to npm. Closes #671 — the README and
@@ -22,7 +25,7 @@ name: CLI release
 # attaches provenance automatically.
 #
 # One-time setup on npmjs.com (Package settings → Trusted Publisher):
-#   Organization or user: tashfeenahmed
+#   Organization or user: horevicht
 #   Repository:           freellmapi
 #   Workflow filename:    cli-release.yml
 # Trusted publishing cannot bootstrap a package that does not exist yet — npm
@@ -117,7 +120,7 @@ jobs:
           PUBLISHER_SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821
         run: |
           set -euo pipefail
-          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tashfeenahmed%2Ffreellmapi/versions/$VERSION")
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.horevicht%2Ffreellmapi/versions/$VERSION")
           if [ "$STATUS" = 200 ]; then echo "$VERSION is already listed."; exit 0; fi
           cd "$RUNNER_TEMP"
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz" -o publisher.tar.gz

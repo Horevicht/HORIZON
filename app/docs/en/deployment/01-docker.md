@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 **English** · [简体中文](../../zh-cn/deployment/01-docker.md)
 
 # Docker
@@ -18,7 +23,7 @@ The production image, the Compose quickstart, and everything about running FreeL
 FreeLLMAPI publishes a single production image containing the Express server and the built React dashboard:
 
 ```bash
-docker pull ghcr.io/tashfeenahmed/freellmapi:latest   # or pin a release, e.g. :v1.2.3
+docker pull ghcr.io/horevicht/freellmapi:latest   # or pin a release, e.g. :v1.2.3
 ```
 
 Published tags: `latest` (the newest stable release; prerelease tags such as `v1.2.3-rc1` do not move it), `main` (the default branch), `v*.*.*` (git release tags), and `sha-<commit>`. The image is multi-arch (`linux/amd64` + `linux/arm64`, so it runs on a Raspberry Pi).
@@ -36,7 +41,7 @@ Build shape ([Dockerfile](../../../Dockerfile)):
 Prerequisites: Docker, Docker Compose, OpenSSL. macOS/Linux:
 
 ```bash
-git clone https://github.com/tashfeenahmed/freellmapi.git
+git clone https://github.com/Horevicht/HORIZON.git
 cd freellmapi
 
 # Generate an encryption key for at-rest key storage

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
@@ -84,7 +87,7 @@ async function startInstaller(port: number, hostBind: string): Promise<InstallJo
   const response = await fetch(INSTALLER_URL, { signal: AbortSignal.timeout(20_000) });
   const script = await response.text();
   // A captive portal or an error page must not reach the shell.
-  if (!response.ok || !script.includes('ghcr.io/tashfeenahmed/freellmapi')) {
+  if (!response.ok || !script.includes('ghcr.io/horevicht/freellmapi')) {
     throw new Error(`Could not download the installer from ${INSTALLER_URL}. Check the connection and try again.`);
   }
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'freellmapi-install-'));

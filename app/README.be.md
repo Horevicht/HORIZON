@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 Аб’ядноўвайце бясплатныя тарыфы дзясяткаў правайдэраў, а таксама ўласныя OpenAI-сумяшчальныя эндпоінты для чату, эмбедынгаў, відарысаў і аўдыя ў адным API па адрасе `/v1`. Ключы захоўваюцца ў зашыфраваным выглядзе. Маршрутызатар выбірае найлепшую даступную мадэль для кожнага запыту, пераключаецца на наступнага правайдэра, калі ў бягучага скончыўся ліміт, і ўлічвае выкарыстанне кожнага ключа, каб вы заставаліся ў межах усіх бясплатных лімітаў.
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#уклад-у-праект)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · поўны каталог: 736 сямействаў мадэлей і 1313 бясплатных эндпоінтаў
 
@@ -20,9 +25,9 @@
 Беларускі пераклад можа абнаўляцца з затрымкай. Самую актуальную інфармацыю глядзіце ў англійскім [README](README.md).
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Get it from Microsoft Store"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Self-host with Docker"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Get it on Google Play"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="Download on the App Store"></a>
@@ -100,7 +105,7 @@
 
 Таксама ёсць **ўласны** правайдэр: на старонцы Keys можна падключыць мадэлі для чату, эмбедынгаў, відарысаў або аўдыя з любога OpenAI-сумяшчальнага эндпоінта (llama.cpp, LM Studio, vLLM, лакальны Ollama або выдалены шлюз).
 
-Поўны, заўсёды актуальны спіс — на **[freellmapi.co/models](https://freellmapi.co/models.html)** з лімітамі запытаў для кожнай мадэлі, кантэкстнымі вокнамі і бюджэтамі бясплатных токенаў. [@ignamiranda](https://github.com/ignamiranda) правёў аўдыт падтрымкі vision і выкліку інструментаў, а [@Zcross091](https://github.com/Zcross091) прапанаваў [трохстанавы экспарт каталога](https://github.com/tashfeenahmed/freellmapi/pull/2329).
+Поўны, заўсёды актуальны спіс — на **[freellmapi.co/models](https://freellmapi.co/models.html)** з лімітамі запытаў для кожнай мадэлі, кантэкстнымі вокнамі і бюджэтамі бясплатных токенаў. [@ignamiranda](https://github.com/ignamiranda) правёў аўдыт падтрымкі vision і выкліку інструментаў, а [@Zcross091](https://github.com/Zcross091) прапанаваў [трохстанавы экспарт каталога](https://github.com/Horevicht/HORIZON/pull/2329).
 
 ## Сумяшчальныя CLI і кодзінг-агенты
 
@@ -143,7 +148,7 @@ npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>
 ![Агляд магчымасцяў](repo-assets/features.png)
 
 - **Усе OpenAI-падобныя інтэрфейсы** — `/v1/chat/completions`, `/v1/responses` (патрэбны Codex CLI), `/v1/completions` (аўтадапаўненне ў рэдактары), `/v1/images/generations`, `/v1/videos/generations`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/embeddings` і `/v1/models` — са streaming і без яго, з афіцыйных SDK або любога OpenAI-сумяшчальнага кліента. [Даведнік па API →](docs/en/api/01-rest-api.md)
-- **Anthropic Messages API** — `/v1/messages` размаўляе на фармаце Anthropic праз той жа маршрутызатар, таму **Claude Code** і афіцыйныя SDK Anthropic працуюць з вашым бясплатным пулам. [Падрабязнасці →](docs/en/api/01-rest-api.md#anthropic--claude-clients) Назвы мадэлей Claude — гэта псеўданімы для маршрутызацыі, а не доказ таго, што адказ згенераваў Claude ад Anthropic. Па змаўчанні адказ піша бясплатная мадэль з вашага пула, пакуль вы не замацуеце сямейства за правайдэрам, які падае сапраўдную мадэль Claude. Поле `model` у адказе Anthropic паказвае мадэль, выбраную для паспяховага маршруту. Загаловак `X-Routed-Via` дадае пару правайдэр/мадэль. [@Claven07](https://github.com/Claven07) унёс [справаздачнасць аб абслугоўвальнай мадэлі](https://github.com/tashfeenahmed/freellmapi/pull/2320) пасля [паведамлення @hamzamas002022-wq](https://github.com/tashfeenahmed/freellmapi/issues/2257).
+- **Anthropic Messages API** — `/v1/messages` размаўляе на фармаце Anthropic праз той жа маршрутызатар, таму **Claude Code** і афіцыйныя SDK Anthropic працуюць з вашым бясплатным пулам. [Падрабязнасці →](docs/en/api/01-rest-api.md#anthropic--claude-clients) Назвы мадэлей Claude — гэта псеўданімы для маршрутызацыі, а не доказ таго, што адказ згенераваў Claude ад Anthropic. Па змаўчанні адказ піша бясплатная мадэль з вашага пула, пакуль вы не замацуеце сямейства за правайдэрам, які падае сапраўдную мадэль Claude. Поле `model` у адказе Anthropic паказвае мадэль, выбраную для паспяховага маршруту. Загаловак `X-Routed-Via` дадае пару правайдэр/мадэль. [@Claven07](https://github.com/Claven07) унёс [справаздачнасць аб абслугоўвальнай мадэлі](https://github.com/Horevicht/HORIZON/pull/2320) пасля [паведамлення @hamzamas002022-wq](https://github.com/Horevicht/HORIZON/issues/2257).
 - **Натыўныя інтэрфейсы Gemini і Ollama** — Gemini CLI можа выкарыстоўваць `/v1beta` (`generateContent`, streaming, падлік токенаў, мадэлі), а эмуляцыя Ollama (уключаецца па жаданні) аддае NDJSON для chat/generate, tags, метаданых і эмбедынгаў для Zed, JetBrains і іншых кліентаў лакальных мадэлей.
 - **Fusion (сінтэз некалькіх мадэлей)** — запытайце віртуальную мадэль `fusion`, і маршрутызатар паралельна адпраўляе ваш промпт панэлі розных бясплатных мадэлей, а мадэль-суддзя сінтэзуе адзіны адказ з чарнавікоў. [Падрабязнасці →](docs/en/api/01-rest-api.md#fusion-multi-model-synthesis)
 - **Генерацыя відарысаў, відэа і маўлення** — `/v1/images/generations`, `/v1/videos/generations` і `/v1/audio/speech` маршрутызуюцца праз правайдэраў, якія падаюць медыямадэлі; відарысы і маўленне таксама прымаюць уласныя OpenAI-сумяшчальныя медыя-эндпоінты. Відэазадачы нармалізуюцца для сінхронных правайдэраў і правайдэраў з чаргой і вяртаюць гатовы MP4.
@@ -176,7 +181,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 Першае наведванне стварае акаўнт дашборда. Стандартная ўсталёўка публікуе порт толькі на гэтай машыне (`127.0.0.1`), таму браўзер на гэтай машыне стварае акаўнт без кода. Калі порт адкрыты для вашай лакальнай сеткі (`HOST_BIND=0.0.0.0`), вы запускаеце звычайны `docker run` або перад серверам стаіць reverse proxy, форма просіць аднаразовы код наладкі. Сервер выводзіць яго ў свой лог пры запуску: прачытайце яго праз `docker compose logs freellmapi`. Ранейшая ўсталёўка захоўвае свой стары `docker-compose.yml` і просіць код, пакуль гэты файл не будзе абноўлены.
 
-У Windows прасцей за ўсё ўсталяваць дэсктопную праграму з **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: яна падпісана (таму Smart App Control дазваляе яе запуск) і абнаўляецца сама. Інсталятар `.exe` на [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) — тая ж праграма, але без подпісу (гл. ніжэй). На Android глядзіце эксперыментальнае [кіраўніцтва па Termux](docs/en/install/02-android-termux.md).
+У Windows прасцей за ўсё ўсталяваць дэсктопную праграму з **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: яна падпісана (таму Smart App Control дазваляе яе запуск) і абнаўляецца сама. Інсталятар `.exe` на [Releases](https://github.com/Horevicht/HORIZON/releases/latest) — тая ж праграма, але без подпісу (гл. ніжэй). На Android глядзіце эксперыментальнае [кіраўніцтва па Termux](docs/en/install/02-android-termux.md).
 
 Усё астатняе — Docker Compose, лакальная распрацоўка, дэкларатыўная канфігурацыя пры запуску, прадакшн-зборкі, доступ з лакальнай сеткі і рэзервовыя копіі — у **[docs/en/install/01-install.md](docs/en/install/01-install.md)**.
 
@@ -186,9 +191,9 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 ![Дэсктопная праграма FreeLLMAPI](repo-assets/desktop.png)
 
-**[Спампаваць з Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest)** — `.dmg` для macOS і інсталятар `.exe` для Windows прыкладаюцца да кожнага рэлізу. У Windows лепш выкарыстоўваць версію з **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: яна падпісана, таму Smart App Control яе не блакуе, а Store сам трымае яе актуальнай. Ствараць акаўнт або пароль не трэба: адзінае, што патрэбна, — уніфікаваны API-ключ з усплывальнага акна ў трэі. Інструкцыя па зборцы з зыходнікаў і месцазнаходжанне вашых даных: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
+**[Спампаваць з Releases](https://github.com/Horevicht/HORIZON/releases/latest)** — `.dmg` для macOS і інсталятар `.exe` для Windows прыкладаюцца да кожнага рэлізу. У Windows лепш выкарыстоўваць версію з **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: яна падпісана, таму Smart App Control яе не блакуе, а Store сам трымае яе актуальнай. Ствараць акаўнт або пароль не трэба: адзінае, што патрэбна, — уніфікаваны API-ключ з усплывальнага акна ў трэі. Інструкцыя па зборцы з зыходнікаў і месцазнаходжанне вашых даных: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
 
-**Windows без Store:** калі Store не ўсталёўвае праграму (напрыклад, «Something went wrong»), адкрыйце [апошні рэліз](https://github.com/tashfeenahmed/freellmapi/releases/latest) і спампуйце `FreeLLMAPI-Setup-<version>.exe` (інсталятар, абнаўляецца сам) або `FreeLLMAPI-<version>-win.zip` (партатыўная версія: распакуйце і запусціце `FreeLLMAPI.exe`). Абодва файлы без подпісу, таму Windows SmartScreen або Defender могуць папярэдзіць вас. Праверце SHA-256 хэш файла перад запускам або аднаўленнем: гл. [Папярэджанні бяспекі Windows і праверка спампоўкі](docs/en/install/04-windows-warnings.md). У Smart App Control няма выключэнняў для асобных праграм: калі ён іх блакуе, скарыстайцеся зборкай са Store або [Docker](docs/en/install/01-install.md#docker-compose).
+**Windows без Store:** калі Store не ўсталёўвае праграму (напрыклад, «Something went wrong»), адкрыйце [апошні рэліз](https://github.com/Horevicht/HORIZON/releases/latest) і спампуйце `FreeLLMAPI-Setup-<version>.exe` (інсталятар, абнаўляецца сам) або `FreeLLMAPI-<version>-win.zip` (партатыўная версія: распакуйце і запусціце `FreeLLMAPI.exe`). Абодва файлы без подпісу, таму Windows SmartScreen або Defender могуць папярэдзіць вас. Праверце SHA-256 хэш файла перад запускам або аднаўленнем: гл. [Папярэджанні бяспекі Windows і праверка спампоўкі](docs/en/install/04-windows-warnings.md). У Smart App Control няма выключэнняў для асобных праграм: калі ён іх блакуе, скарыстайцеся зборкай са Store або [Docker](docs/en/install/01-install.md#docker-compose).
 
 Для macOS 12 Monterey і навейшых выберыце **arm64 (Apple Silicon)** або **x64 (Intel)**. Абедзве зборкі для Mac таксама даступныя ў выглядзе ZIP.
 
@@ -285,7 +290,7 @@ print(completion.choices[0].message.content)
 print("Routed via:", response.headers.get("x-routed-via"))
 ```
 
-Streaming, стратэгіі маршрутызацыі `auto:*`, выклік інструментаў, увод відарысаў, Google Search grounding ад Gemini, эмбедынгі і інтэрфейс Anthropic Messages — з прыкладамі на curl і Python для кожнага — усё гэта ў **[docs/en/api/01-rest-api.md](docs/en/api/01-rest-api.md)**. Кожны адказ змяшчае загаловак `X-Routed-Via: <platform>/<model>`, каб вы бачылі, які правайдэр сапраўды яго абслужыў. [@Zcross091](https://github.com/Zcross091) унёс [выпраўленне follow-up для 1min.ai](https://github.com/tashfeenahmed/freellmapi/pull/2330), пра якое паведаміў [@missh4undler](https://github.com/tashfeenahmed/freellmapi/issues/2315).
+Streaming, стратэгіі маршрутызацыі `auto:*`, выклік інструментаў, увод відарысаў, Google Search grounding ад Gemini, эмбедынгі і інтэрфейс Anthropic Messages — з прыкладамі на curl і Python для кожнага — усё гэта ў **[docs/en/api/01-rest-api.md](docs/en/api/01-rest-api.md)**. Кожны адказ змяшчае загаловак `X-Routed-Via: <platform>/<model>`, каб вы бачылі, які правайдэр сапраўды яго абслужыў. [@Zcross091](https://github.com/Zcross091) унёс [выпраўленне follow-up для 1min.ai](https://github.com/Horevicht/HORIZON/pull/2330), пра якое паведаміў [@missh4undler](https://github.com/Horevicht/HORIZON/issues/2315).
 
 ## Скрыншоты
 
@@ -317,7 +322,7 @@ Streaming, стратэгіі маршрутызацыі `auto:*`, выклік 
 
 ![Адзін запыт на ўваходзе — найлепшая бясплатная мадэль на выхадзе: ланцужок fallback з жывымі ацэнкамі, перыядамі астуджэння і ўлікам квот](repo-assets/router-flow.png)
 
-Адзін запыт на ўваходзе — найлепшая бясплатная мадэль на выхадзе: маршрутызатар выбірае мадэль з найвышэйшым прыярытэтам, у якой ёсць спраўны ключ і не перавышаны ніводзін ліміт, расшыфроўвае ключ у памяці і выклікае правайдэра — а пры 429/5xx астуджае гэты ключ і паўтарае запыт на наступнай мадэлі ў вашым ланцужку. Агляд кампанентаў, унутраная будова маршрутызацыі і эксплуатацыйныя падрабязнасці — у **[docs/en/architecture/00-high-level-index.md](docs/en/architecture/00-high-level-index.md)**. [@rome-xi](https://github.com/rome-xi) выправіў [астуджэнне паміж мадэлямі](https://github.com/tashfeenahmed/freellmapi/pull/2310) пасля [паведамлення @gladorya](https://github.com/tashfeenahmed/freellmapi/issues/2309).
+Адзін запыт на ўваходзе — найлепшая бясплатная мадэль на выхадзе: маршрутызатар выбірае мадэль з найвышэйшым прыярытэтам, у якой ёсць спраўны ключ і не перавышаны ніводзін ліміт, расшыфроўвае ключ у памяці і выклікае правайдэра — а пры 429/5xx астуджае гэты ключ і паўтарае запыт на наступнай мадэлі ў вашым ланцужку. Агляд кампанентаў, унутраная будова маршрутызацыі і эксплуатацыйныя падрабязнасці — у **[docs/en/architecture/00-high-level-index.md](docs/en/architecture/00-high-level-index.md)**. [@rome-xi](https://github.com/rome-xi) выправіў [астуджэнне паміж мадэлямі](https://github.com/Horevicht/HORIZON/pull/2310) пасля [паведамлення @gladorya](https://github.com/Horevicht/HORIZON/issues/2309).
 
 ## FAQ
 
@@ -349,7 +354,7 @@ Streaming, стратэгіі маршрутызацыі `auto:*`, выклік 
 
 ### Кантрыбутары
 
-[@jcole666](https://github.com/jcole666) унёс [праверку ключоў Brave Search](https://github.com/tashfeenahmed/freellmapi/pull/2331) пасля таго, як [@gladorya праверыў чатыры тарыфныя планы Brave](https://github.com/tashfeenahmed/freellmapi/issues/2324).
+[@jcole666](https://github.com/jcole666) унёс [праверку ключоў Brave Search](https://github.com/Horevicht/HORIZON/pull/2331) пасля таго, як [@gladorya праверыў чатыры тарыфныя планы Brave](https://github.com/Horevicht/HORIZON/issues/2324).
 
 <a href="https://github.com/moaaz12-web"><img src="https://images.weserv.nl/?url=github.com/moaaz12-web.png&w=40&h=40&fit=cover&mask=circle" width="40" alt="@moaaz12-web" /></a>
 <a href="https://github.com/AdityaxDeore"><img src="https://images.weserv.nl/?url=github.com/AdityaxDeore.png&w=40&h=40&fit=cover&mask=circle" width="40" alt="@AdityaxDeore" /></a>

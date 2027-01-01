@@ -1,11 +1,16 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # FreeLLMAPI Desktop
 
-Lean Electron menu-bar app for [freellmapi](https://github.com/tashfeenahmed/freellmapi):
+Lean Electron menu-bar app for [freellmapi](https://github.com/Horevicht/HORIZON):
 runs the whole router locally on `127.0.0.1:31415`, with a dark-glass tray
 popover (live 24h request chart, quick stats, copy URL/key) and the full
 dashboard in a native-feeling window.
 
-Download an installer from [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest),
+Download an installer from [Releases](https://github.com/Horevicht/HORIZON/releases/latest),
 or build against the server and client sources in this checkout.
 
 On macOS, choose **arm64** for Apple Silicon (M-series) or **x64** for Intel.

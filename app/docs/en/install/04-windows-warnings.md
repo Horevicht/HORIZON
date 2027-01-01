@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 **English** · [简体中文](../../zh-cn/install/04-windows-warnings.md)
 
 # Windows security warnings and download verification
@@ -36,13 +41,13 @@ Get-FileHash .\FreeLLMAPI-Setup-<version>.exe -Algorithm SHA256
 ```
 
 3. Compare the output with the official hash for that release (case does not matter). You can check any of these sources:
-   - The **SHA-256 checksums** section on the [GitHub Release page](https://github.com/tashfeenahmed/freellmapi/releases).
+   - The **SHA-256 checksums** section on the [GitHub Release page](https://github.com/Horevicht/HORIZON/releases).
    - The `SHA256SUMS.txt` file attached to the release.
-   - The `digest` field from the GitHub API: `https://api.github.com/repos/tashfeenahmed/freellmapi/releases/tags/v<version>`.
+   - The `digest` field from the GitHub API: `https://api.github.com/repos/Horevicht/HORIZON/releases/tags/v<version>`.
 
 Every official release file is built directly from the tagged source by the public [`desktop-release.yml`](../../../.github/workflows/desktop-release.yml) GitHub Actions workflow.
 
-**If the hash does not match, do not run the file.** Delete it and download it again only from the official [GitHub Releases](https://github.com/tashfeenahmed/freellmapi/releases) page or the [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F).
+**If the hash does not match, do not run the file.** Delete it and download it again only from the official [GitHub Releases](https://github.com/Horevicht/HORIZON/releases) page or the [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F).
 
 ## Step 2: Run or restore the app (only after the hash matches)
 

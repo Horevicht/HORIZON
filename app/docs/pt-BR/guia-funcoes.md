@@ -1,8 +1,13 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # HoreLLM — Guia de funções em linguagem humana
 
 > Documento de referência do HoreLLM (`github.com/Horevicht/HoreLLM`).
 > Gerado em 30/12/2026 a partir do código-fonte em `f102506` (idêntico ao
-> upstream `tashfeenahmed/freellmapi`). Toda afirmação cita o arquivo que a
+> upstream `horevicht/freellmapi`). Toda afirmação cita o arquivo que a
 > comprova. Quando algo não foi verificado no código, está marcado como
 > **não confirmado**.
 

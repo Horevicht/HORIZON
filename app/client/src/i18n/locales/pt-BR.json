@@ -1,5 +1,6 @@
 {
   "nav": {
+    "horizon": "HORIZON",
     "models": "HoreLLM",
     "horeroute": "HoreRoute",
     "playground": "HorePlayground",
@@ -128,6 +129,13 @@
     "themeSystem": "Sistema",
     "themeLight": "Claro",
     "themeDark": "Escuro",
+    "themeMatrix": "Matrix",
+    "codeRain": "Chuva de código no fundo",
+    "codeRainHelp": "Chuva de código animada atrás do app e da tray. Desligue em máquinas mais fracas.",
+    "navLayout": "Layout de navegação",
+    "navLayoutHelp": "Mostrar as abas no topo ou em uma barra lateral.",
+    "navLayoutTop": "Barra superior",
+    "navLayoutSidebar": "Barra lateral",
     "searchLanguage": "Pesquisar idiomas…",
     "noLanguages": "Nenhum idioma encontrado",
     "sections": "Seções das configurações",
@@ -1727,5 +1735,48 @@
     "step1": "Instale o Tailscale em tailscale.com/download/mac e entre na sua conta.",
     "step2": "Conecte — este Mac ganha um endereço 100.x.y.z visível só ao seu tailnet.",
     "step3": "Ative o Acesso LAN na bandeja para o HORIZON escutar em 0.0.0.0 e use a aba Acesso remoto."
+  },
+  "horizon": {
+    "title": "HORIZON",
+    "tagline": "Ambiente de execução unificado para roteamento local de LLMs, pontes de API e inferência distribuída.",
+    "headline": "Um único ambiente. Controle total da sua IA.",
+    "description": "O HORIZON centraliza múltiplos provedores de IA atrás de um único gateway local. Elimina redundâncias, integra com o Claude Desktop, atravessa falhas de provedores com fallback automático e estende o alcance da inferência via Tailscale — tudo em um só aplicativo.",
+    "openLlm": "Abrir HoreLLM",
+    "openWizard": "Configuração Guiada",
+    "branchesTitle": "Ramos de Estratégia e Módulos",
+    "explore": "Explorar módulo",
+    "manualTitle": "Manual de Instruções e Arquitetura",
+    "manual": {
+      "local": {
+        "title": "1. Execução Local e Isolamento",
+        "desc": "O HoreBridge roda localmente na porta 31416 com persistência criptografada. Nenhuma chave de API ou prompt sai da máquina, exceto para o provedor que você roteia."
+      },
+      "fallback": {
+        "title": "2. Resiliência por Fallback",
+        "desc": "Quando um provedor retorna 429 (rate limit) ou 5xx (erro de servidor), o roteador muda instantaneamente para o próximo modelo da cadeia sem interromper seu agente ou chat."
+      }
+    },
+    "branch": {
+      "bridge": {
+        "title": "HoreBRIDGES",
+        "desc": "Gateway local transparente na porta 31416 mapeando rotas para Anthropic, Ollama e provedores de IA. Inclui HoreAnthropic, HoreAgents e HoreAnalysis."
+      },
+      "llm": {
+        "title": "HoreLLM",
+        "desc": "Roteamento inteligente de fallback com balanceamento por latência, inteligência, velocidade e custo. Teste modelos em tempo real no HorePlayground."
+      },
+      "route": {
+        "title": "HoreRoute",
+        "desc": "Configuração guiada passo a passo com bypass por memory card, além do perfil HoreJSON injetado no Claude Desktop."
+      },
+      "scale": {
+        "title": "HoreScale",
+        "desc": "Integração nativa com Tailscale para acesso remoto seguro e malha de inferência distribuída entre seus dispositivos."
+      },
+      "api": {
+        "title": "HoreAPI",
+        "desc": "Gerenciamento unificado de chaves com rotação automática e um único pool de chaves para todas as rotas."
+      }
+    }
   }
 }

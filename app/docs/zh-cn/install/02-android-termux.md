@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 [English](../../en/install/02-android-termux.md) · **简体中文**
 
 # Android（Termux）安装
@@ -34,7 +39,7 @@ node --version
 然后克隆并启动 FreeLLMAPI：
 
 ```bash
-git clone https://github.com/tashfeenahmed/freellmapi.git
+git clone https://github.com/Horevicht/HORIZON.git
 cd freellmapi
 npm install --no-audit --no-fund
 npm run dev

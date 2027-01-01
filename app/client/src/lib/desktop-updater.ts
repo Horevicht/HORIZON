@@ -1,8 +1,11 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { useEffect, useState } from 'react'
 
 /** Mirrors desktop/src/update-support.ts — the main process's updater state. */
 export type DesktopUpdateState =
-  | { phase: 'unsupported'; reason: 'dev' | 'package' | 'store' }
+  | { phase: 'unsupported'; reason: 'dev' | 'package' }
   | { phase: 'idle' }
   | { phase: 'checking' }
   | { phase: 'current'; checkedAt: string }
@@ -27,22 +30,6 @@ function bridge(): DesktopUpdaterBridge | null {
 /** Starts a desktop update check; the new state arrives through the hook. */
 export function checkDesktopUpdates(): Promise<DesktopUpdateState> | null {
   return bridge()?.check() ?? null
-}
-
-/**
- * True in the Microsoft Store (MSIX) build. The Store ships its updates, and
- * the setup .exe from the releases page installs a second, separate app that
- * reads a different data folder (#2235), so this build must never point there.
- */
-export async function isStoreBuild(): Promise<boolean> {
-  const updater = bridge()
-  if (!updater) return false
-  try {
-    const state = await updater.state()
-    return state.phase === 'unsupported' && state.reason === 'store'
-  } catch {
-    return false
-  }
 }
 
 /**

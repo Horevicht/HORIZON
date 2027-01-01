@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,21 +11,21 @@
 
 FreeLLMAPI는 여러 제공자의 무료 플랜을 하나의 `/v1` API로 묶습니다. OpenAI 호환 채팅, 임베딩, 이미지, 오디오 엔드포인트를 직접 등록할 수도 있습니다. 라우터가 요청에 맞는 모델을 고릅니다. 제공자 한도에 걸리면 다음 후보를 시도합니다. API 키는 암호화해 저장하고, 무료 한도를 넘지 않도록 키별 사용량을 추적합니다.
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub 스타](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub 스타](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![MIT 라이선스](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PR 환영](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#기여하기)
-[![Docker 이미지](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![DeepWiki에 질문하기](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker 이미지](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![DeepWiki에 질문하기](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 모델 계열 736개와 무료 엔드포인트 1,313개가 담긴 전체 카탈로그를 둘러보세요. **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)**
 
 [English](README.md) · [简体中文](README.zh-cn.md) · [العربية](README.ar.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [廣東話](README.zh-HK.md) · **한국어** · [O'zbekcha](README.uz.md) · [Беларуская](README.be.md)
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="macOS용 다운로드"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="macOS용 다운로드"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Microsoft Store에서 받기"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Windows용 다운로드"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Windows용 다운로드"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Docker로 직접 호스팅"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Google Play에서 받기"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="App Store에서 다운로드"></a>
@@ -188,7 +193,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 처음 접속하면 대시보드 계정을 만듭니다. 기본 설치는 포트를 이 컴퓨터(`127.0.0.1`)에만 공개하므로, 이 컴퓨터의 브라우저에서는 코드 없이 계정을 만들 수 있습니다. 포트를 LAN에 열었거나(`HOST_BIND=0.0.0.0`), `docker run`만 사용하거나, 앞에 리버스 프록시가 있으면 화면에서 일회용 설정 코드를 입력하라고 합니다. 서버는 시작할 때 이 코드를 로그에 남깁니다. `docker compose logs freellmapi`로 확인하세요. 이전에 설치했다면 예전 `docker-compose.yml`을 업데이트하기 전까지 코드를 요구합니다.
 
-Windows에서는 Microsoft Store 앱으로 시작하는 게 가장 쉽습니다. 서명된 앱이라 Smart App Control에 막히지 않고 자동으로 업데이트됩니다. GitHub Releases에 있는 `.exe`는 같은 앱의 서명 없는 설치 파일입니다. Android에서는 실험 단계인 Termux 설치를 써 볼 수 있습니다. **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** · [GitHub Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) · [Termux 설치 안내](docs/en/install/02-android-termux.md)
+Windows에서는 Microsoft Store 앱으로 시작하는 게 가장 쉽습니다. 서명된 앱이라 Smart App Control에 막히지 않고 자동으로 업데이트됩니다. GitHub Releases에 있는 `.exe`는 같은 앱의 서명 없는 설치 파일입니다. Android에서는 실험 단계인 Termux 설치를 써 볼 수 있습니다. **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** · [GitHub Releases](https://github.com/Horevicht/HORIZON/releases/latest) · [Termux 설치 안내](docs/en/install/02-android-termux.md)
 
 Docker Compose, 로컬 개발, 선언형 시작 설정, 프로덕션 빌드, LAN 접속, 백업은 설치 문서에 정리되어 있습니다. **[설치 및 배포](docs/en/install/01-install.md)**
 
@@ -200,9 +205,9 @@ Docker Compose, 로컬 개발, 선언형 시작 설정, 프로덕션 빌드, LAN
 
 ![FreeLLMAPI 데스크톱 앱](repo-assets/desktop.png)
 
-GitHub 릴리스마다 macOS용 `.dmg`와 Windows용 `.exe`가 올라옵니다. Windows에서는 Smart App Control을 통과하고 자동 업데이트도 되는 Microsoft Store 버전을 권장합니다. 트레이 팝업에서 통합 API 키를 복사하면 바로 쓸 수 있습니다. 계정이나 비밀번호 설정은 필요 없습니다. **[릴리스에서 다운로드](https://github.com/tashfeenahmed/freellmapi/releases/latest)** · **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** · [소스에서 빌드하는 방법과 데이터 저장 위치](docs/en/install/01-install.md#desktop-app)
+GitHub 릴리스마다 macOS용 `.dmg`와 Windows용 `.exe`가 올라옵니다. Windows에서는 Smart App Control을 통과하고 자동 업데이트도 되는 Microsoft Store 버전을 권장합니다. 트레이 팝업에서 통합 API 키를 복사하면 바로 쓸 수 있습니다. 계정이나 비밀번호 설정은 필요 없습니다. **[릴리스에서 다운로드](https://github.com/Horevicht/HORIZON/releases/latest)** · **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** · [소스에서 빌드하는 방법과 데이터 저장 위치](docs/en/install/01-install.md#desktop-app)
 
-**Store 없이 Windows에 설치하기:** Store에서 설치가 안 되면("문제가 발생했습니다" 등) [최신 릴리스](https://github.com/tashfeenahmed/freellmapi/releases/latest)에서 `FreeLLMAPI-Setup-<version>.exe`(설치 파일, 자동 업데이트) 또는 `FreeLLMAPI-<version>-win.zip`(포터블: 압축을 풀고 `FreeLLMAPI.exe` 실행)을 받으세요. 둘 다 서명되지 않았으므로 SmartScreen에 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요. Smart App Control은 앱별 예외가 없으니, 막히면 Store 버전이나 [Docker](docs/en/install/01-install.md#docker-compose)를 쓰세요.
+**Store 없이 Windows에 설치하기:** Store에서 설치가 안 되면("문제가 발생했습니다" 등) [최신 릴리스](https://github.com/Horevicht/HORIZON/releases/latest)에서 `FreeLLMAPI-Setup-<version>.exe`(설치 파일, 자동 업데이트) 또는 `FreeLLMAPI-<version>-win.zip`(포터블: 압축을 풀고 `FreeLLMAPI.exe` 실행)을 받으세요. 둘 다 서명되지 않았으므로 SmartScreen에 "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요. Smart App Control은 앱별 예외가 없으니, 막히면 Store 버전이나 [Docker](docs/en/install/01-install.md#docker-compose)를 쓰세요.
 
 macOS 12 Monterey 이상에서는 **arm64(Apple Silicon)**와 **x64(Intel)** 중 Mac에 맞는 버전을 고르세요. 두 버전 모두 ZIP 파일로도 받을 수 있습니다.
 

@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tashfeenahmed/freellmapi",
+  "name": "io.github.horevicht/freellmapi",
   "title": "FreeLLMAPI",
   "description": "Set up FreeLLMAPI and use free LLM models from many providers through one self-hosted router.",
   "version": "0.10.0",
   "repository": {
-    "url": "https://github.com/tashfeenahmed/freellmapi",
+    "url": "https://github.com/Horevicht/HORIZON",
     "source": "github",
     "subfolder": "cli"
   },

@@ -1,5 +1,8 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { AlertCircle, ArrowUpRight, CheckCircle2, CircleArrowUp, Info, Loader2, Store, X } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, CheckCircle2, CircleArrowUp, Info, Loader2, X } from 'lucide-react'
 import { Dialog, DialogClose, DialogPopup, DialogTitle } from '@/components/ui/dialog'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -8,7 +11,7 @@ import { UPDATE_CHECK_CHANGED_EVENT } from '@/components/update-reminder'
 import { apiFetch } from '@/lib/api'
 import { checkDesktopUpdates, useDesktopUpdater } from '@/lib/desktop-updater'
 import { useDockerUpdate } from '@/lib/docker-update'
-import { RELEASES_URL, STORE_URL } from '@/lib/updates'
+import { RELEASES_URL } from '@/lib/updates'
 import { useI18n } from '@/i18n'
 
 type Installation = 'source' | 'docker' | 'desktop' | 'unknown'
@@ -62,8 +65,6 @@ function UpdatesContent() {
   const [result, setResult] = useState<CheckResult | null>(null)
   const [checking, setChecking] = useState(true)
   const [failed, setFailed] = useState(false)
-  // Microsoft Store build: the Store updates it, so no GitHub check (#2235).
-  const [store, setStore] = useState(false)
   const [autoCheck, setAutoCheck] = useState<boolean | null>(null)
   // Asked separately from the check, so the version still shows when it fails.
   const [serverVersion, setServerVersion] = useState<string | null>(null)
@@ -86,11 +87,7 @@ function UpdatesContent() {
       try {
         const native = await checkDesktopUpdates()
         if (cancelled || (native && native.phase !== 'unsupported')) return
-        if (native?.reason === 'store') {
-          setStore(true)
-          return
-        }
-        // Portable and store packages expose the bridge but cannot update in-app.
+        // Portable packages expose the bridge but cannot update in-app.
         const url = attempt > 0 ? '/api/update/check?force=1' : '/api/update/check'
         const response = await apiFetch<CheckResult>(url)
         if (!cancelled) setResult(response)
@@ -160,24 +157,6 @@ function UpdatesContent() {
   )
 
   function body(): ReactNode {
-    // The setup .exe would install a second app beside the Store one, with its
-    // own empty data folder, so the Store build points only at the Store.
-    if (store) {
-      return (
-        <Status
-          icon="store"
-          stacked
-          title={t('updates.storeTitle')}
-          detail={t('updates.storeDetail')}
-          action={(
-            <a href={STORE_URL} target="_blank" rel="noreferrer noopener" className={buttonVariants({ size: 'sm' })}>
-              {t('updates.openStore')}
-              <ArrowUpRight aria-hidden />
-            </a>
-          )}
-        />
-      )
-    }
     if (failed && (!desktop || desktop.state.phase === 'idle' || desktop.state.phase === 'checking')) {
       return (
         <Status icon="error" title={t('settings.checkFailed')} detail={t('updates.offline')} action={retryButton}>
@@ -325,7 +304,7 @@ function UpdatesContent() {
           </DialogClose>
         </div>
         <div ref={bodyRef} aria-live="polite" className="px-5 pt-4 pb-5">{body()}</div>
-        {autoCheck !== null && !store && (
+        {autoCheck !== null && (
           <label className={`flex items-center justify-between gap-4 border-t px-5 py-3.5 text-sm ${checksOff ? 'cursor-not-allowed' : 'cursor-pointer'}`}>
             <span className="min-w-0">
               <span className="block text-muted-foreground">{t('settings.autoUpdateCheck')}</span>
@@ -348,7 +327,6 @@ const ICONS = {
   busy: <Loader2 className="size-4 animate-spin text-muted-foreground" aria-hidden />,
   ok: <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden />,
   new: <CircleArrowUp className="size-4 text-foreground" aria-hidden />,
-  store: <Store className="size-4 text-foreground" aria-hidden />,
   info: <Info className="size-4 text-muted-foreground" aria-hidden />,
   error: <AlertCircle className="size-4 text-destructive" aria-hidden />,
 }

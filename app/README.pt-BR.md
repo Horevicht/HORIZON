@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # FreeLLMAPI
 
 **Uma API compatível com OpenAI para reunir modelos e cotas gratuitas de vários provedores.**
@@ -26,7 +31,7 @@ A disponibilidade dos modelos e seus limites dependem de cada provedor e das cha
 
 ### Aplicativo para Windows e macOS
 
-No Windows, instale pela [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F). Também há instaladores para Windows e macOS na página de [lançamentos](https://github.com/tashfeenahmed/freellmapi/releases/latest). Os downloads para Windows fora da loja não são assinados; consulte as [instruções de verificação](docs/en/install/04-windows-warnings.md).
+No Windows, instale pela [Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F). Também há instaladores para Windows e macOS na página de [lançamentos](https://github.com/Horevicht/HORIZON/releases/latest). Os downloads para Windows fora da loja não são assinados; consulte as [instruções de verificação](docs/en/install/04-windows-warnings.md).
 
 ### Docker
 
@@ -43,7 +48,7 @@ O script cria o diretório `~/freellmapi`, gera uma chave de criptografia e inic
 Requisitos: Node.js >= 20.18 e npm >= 10.
 
 ```powershell
-git clone https://github.com/tashfeenahmed/freellmapi.git
+git clone https://github.com/Horevicht/HORIZON.git
 cd freellmapi
 npm install
 $ENCRYPTION_KEY = node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"

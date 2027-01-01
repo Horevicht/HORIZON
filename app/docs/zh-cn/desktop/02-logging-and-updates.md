@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 [English](../../en/desktop/02-logging-and-updates.md) · **简体中文**
 
 # 日志与更新 —— 桌面端
@@ -27,7 +32,7 @@ installFileLogger(); // 在 createApp / 服务端启动之前
 
 ### Electron-builder 发布
 
-`desktop/electron-builder.yml` `publish: { provider: github, owner: tashfeenahmed, repo: freellmapi }` —— 产物（`dmg`、`nsis`、`zip`、`AppImage`、`deb`、`tar.xz`、`rpm`）在 `desktop-release.yml` 上上传（`*.rpm` 通配自 d8fae97）。按渠道生成 `latest.yml` / `latest-mac.yml`。
+`desktop/electron-builder.yml` `publish: { provider: github, owner: horevicht, repo: freellmapi }` —— 产物（`dmg`、`nsis`、`zip`、`AppImage`、`deb`、`tar.xz`、`rpm`）在 `desktop-release.yml` 上上传（`*.rpm` 通配自 d8fae97）。按渠道生成 `latest.yml` / `latest-mac.yml`。
 
 ### 构建标识
 

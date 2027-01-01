@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 يجمع الحصص المجانية من عشرات المزوّدين، بالإضافة إلى نقاط وصول OpenAI-متوافقة مخصصة للدردشة والتضمين وتوليد الصور والصوت، خلف واجهة `/v1` واحدة. المفاتيح مخزّنة مشفّرة. الموجّه يختار أفضل نموذج متاح لكل طلب، ويتحول تلقائيًا للمزوّد التالي عند بلوغ حد المعدل، ويتتبع الاستهلاك لكل مفتاح حتى تبقى دائمًا تحت سقف كل حصة مجانية.
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#المساهمة)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · تصفح الكتالوج الكامل: 736 عائلة نماذج و1,313 نقطة وصول مجانية
 
@@ -20,9 +25,9 @@
 قد تتأخر الترجمة العربية عن آخر التحديثات. النسخة الأحدث دائمًا في ملف [README](README.md) الإنجليزي.
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Get it from Microsoft Store"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Self-host with Docker"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Get it on Google Play"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="Download on the App Store"></a>
@@ -203,7 +208,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 افتح http://localhost:3001، وأضف مفاتيح مزوّديك في صفحة **Keys**، ورتّب **Fallback Chain** كما يعجبك، وخذ مفتاح API الموحّد من ترويسة صفحة **Keys**. هذا المفتاح الموحّد هو ما توجّه إليه حزمة OpenAI.
 
-على Windows، أسهل طريق هو تطبيق سطح المكتب من **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: موقّع (لذا يسمح Smart App Control بتشغيله) ويحدّث نفسه. مثبّت `.exe` في [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) هو نفس التطبيق غير موقّع (بالأسفل). على Android، راجع [دليل Termux التجريبي](docs/en/install/02-android-termux.md).
+على Windows، أسهل طريق هو تطبيق سطح المكتب من **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: موقّع (لذا يسمح Smart App Control بتشغيله) ويحدّث نفسه. مثبّت `.exe` في [Releases](https://github.com/Horevicht/HORIZON/releases/latest) هو نفس التطبيق غير موقّع (بالأسفل). على Android، راجع [دليل Termux التجريبي](docs/en/install/02-android-termux.md).
 
 كل ما عدا ذلك — Docker Compose والتطوير المحلي وإعداد التشغيل التصريحي وبناء الإنتاج والوصول عبر الشبكة المحلية والنسخ الاحتياطية — في **[docs/en/install/01-install.md](docs/en/install/01-install.md)**.
 
@@ -217,7 +222,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 <div dir="rtl">
 
-**[حمّل من Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest)** — ملف `.dmg` لنظام macOS ومثبّت `.exe` لنظام Windows مرفقان بكل إصدار. على Windows، فضّل نسخة **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: موقّعة، فلا يحجبها Smart App Control، والمتجر يبقيها محدّثة. لا حساب ولا كلمة مرور للإعداد: البيانات الاعتمادية الوحيدة التي تحتاجها هي مفتاح API الموحّد من النافذة المنبثقة في شريط المهام. خطوات البناء من المصدر وأين تسكن بياناتك: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
+**[حمّل من Releases](https://github.com/Horevicht/HORIZON/releases/latest)** — ملف `.dmg` لنظام macOS ومثبّت `.exe` لنظام Windows مرفقان بكل إصدار. على Windows، فضّل نسخة **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: موقّعة، فلا يحجبها Smart App Control، والمتجر يبقيها محدّثة. لا حساب ولا كلمة مرور للإعداد: البيانات الاعتمادية الوحيدة التي تحتاجها هي مفتاح API الموحّد من النافذة المنبثقة في شريط المهام. خطوات البناء من المصدر وأين تسكن بياناتك: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
 
 لنظام macOS 12 Monterey أو أحدث، اختر **arm64 (Apple Silicon)** أو **x64 (Intel)**. كلا بناءَي Mac يتضمنان تنزيل ZIP أيضًا.
 

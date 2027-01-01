@@ -1,6 +1,11 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # freellmapi
 
-Point your coding agent at a [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)
+Point your coding agent at a [FreeLLMAPI](https://github.com/Horevicht/HORIZON)
 gateway in one command. The generators read the models your server is actually
 serving and write the config file each tool expects.
 
@@ -23,7 +28,7 @@ codex mcp add freellmapi -- npx -y freellmapi mcp
 ```
 
 Then say "Set up FreeLLMAPI for me". Your keys never go into the chat.
-[Other agents, all tools and security →](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/03-setup-mcp.md)
+[Other agents, all tools and security →](https://github.com/Horevicht/HORIZON/blob/main/docs/en/clients/03-setup-mcp.md)
 
 ## Commands
 
@@ -142,11 +147,11 @@ them into the child process environment for that run only.
 ## Requirements
 
 Node.js >= 20.18. A running FreeLLMAPI gateway
-([install guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md)).
+([install guide](https://github.com/Horevicht/HORIZON/blob/main/docs/en/install/01-install.md)).
 
 ## Links
 
-- [Clients & coding agents guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/01-agent-clients.md)
-- [Issue tracker](https://github.com/tashfeenahmed/freellmapi/issues)
+- [Clients & coding agents guide](https://github.com/Horevicht/HORIZON/blob/main/docs/en/clients/01-agent-clients.md)
+- [Issue tracker](https://github.com/Horevicht/HORIZON/issues)
 
 MIT © Tashfeen Ahmed

@@ -1,10 +1,13 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Pure helpers for updater.ts, kept free of Electron imports so they can be
 // unit-tested in plain Node.
 import fs from 'node:fs';
 import path from 'node:path';
 
 export type UpdateState =
-  | { phase: 'unsupported'; reason: 'dev' | 'package' | 'store' }
+  | { phase: 'unsupported'; reason: 'dev' | 'package' }
   | { phase: 'idle' }
   | { phase: 'checking' }
   | { phase: 'current'; checkedAt: string }
@@ -20,14 +23,12 @@ export type UpdateState =
  * portable .zip does not), a mac .app that is not running from the mounted dmg,
  * and the Linux AppImage. deb/rpm/tar.xz belong to the package manager.
  * FREEAPI_UPDATE_FEED lets an unpackaged build exercise the real flow against
- * a local feed during development. A Microsoft Store (MSIX) install never
- * updates itself: the Store signs, ships and installs every update (#1933).
+ * a local feed during development.
  */
 export function updateSupport(
-  env: { isPackaged: boolean; platform: NodeJS.Platform; execPath: string; appImage?: string; feed?: string; productName: string; windowsStore?: boolean },
+  env: { isPackaged: boolean; platform: NodeJS.Platform; execPath: string; appImage?: string; feed?: string; productName: string },
   exists: (file: string) => boolean = fs.existsSync,
 ): UpdateState | null {
-  if (env.windowsStore) return { phase: 'unsupported', reason: 'store' };
   if (!env.isPackaged && !env.feed) return { phase: 'unsupported', reason: 'dev' };
   if (env.feed) return null;
   if (env.platform === 'darwin') {

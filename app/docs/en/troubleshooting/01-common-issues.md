@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 **English** · [简体中文](../../zh-cn/troubleshooting/01-common-issues.md)
 
 # Common issues
@@ -91,7 +96,7 @@ foreach ($t in 'Internet','InternetCustom','Datacenter','DatacenterCustom','Comp
 
 **Fix:** Install FreeLLMAPI from the **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: the Store signs its package, so it runs with Smart App Control on, and the Store keeps it updated. Docker Desktop also works (see `install/01-install.md`). Turning Smart App Control off also works, but on some Windows builds it cannot be turned back on without reinstalling Windows.
 
-If the Store itself fails to download or install the app (for example "Something went wrong" after resetting the Store cache), install it directly from the [latest release](https://github.com/tashfeenahmed/freellmapi/releases/latest) instead: `FreeLLMAPI-Setup-<version>.exe` (installer) or `FreeLLMAPI-<version>-win.zip` (portable; unzip and run `FreeLLMAPI.exe`). With Smart App Control off, a SmartScreen "Windows protected your PC" prompt can be passed with **More info → Run anyway** (#2141).
+If the Store itself fails to download or install the app (for example "Something went wrong" after resetting the Store cache), install it directly from the [latest release](https://github.com/Horevicht/HORIZON/releases/latest) instead: `FreeLLMAPI-Setup-<version>.exe` (installer) or `FreeLLMAPI-<version>-win.zip` (portable; unzip and run `FreeLLMAPI.exe`). With Smart App Control off, a SmartScreen "Windows protected your PC" prompt can be passed with **More info → Run anyway** (#2141).
 
 The Store package is built by `npm --prefix desktop run dist:store` on Windows and by the release workflow's "Package Microsoft Store MSIX" step; the `store` job submits it when the `MSSTORE_SUBMIT` repository variable is `draft` or `auto`. Microsoft certifies each Store version, which takes one to three days, so the Store copy can be a release or two behind GitHub. The `store` job does not replace a submission that is still in certification, and the `Microsoft Store catch-up` workflow sends the newest release once the Store is clear (#2103).
 
@@ -103,7 +108,7 @@ The Store package is built by `npm --prefix desktop run dist:store` on Windows a
 
 For v0.16.55 we compared the release files with their sources:
 
-- The installer and the zip on the release page are byte-for-byte the files that the public [GitHub Actions run](https://github.com/tashfeenahmed/freellmapi/actions/runs/46302833938) built from the `v0.16.55` tag.
+- The installer and the zip on the release page are byte-for-byte the files that the public [GitHub Actions run](https://github.com/Horevicht/HORIZON/actions/runs/46302833938) built from the `v0.16.55` tag.
 - `FreeLLMAPI.exe` has the same code as Electron 38.8.6's `electron.exe` from Electron's own release. Only the resource section (icon, version text, asar checksum) is different. The bundled JavaScript matches a build of the tagged source, and the native modules that the app loads match their upstream releases.
 - `FreeLLMAPI.exe` in the Store package is the same file as in the GitHub zip (SHA-256 `1cc2975f47ae8fd6086bd3ad46e75c67f0a4d4f70a860d8eea37de4a9fa85536` for v0.16.55).
 
@@ -115,7 +120,7 @@ We report the detection to Microsoft as a false positive. Until Microsoft update
 Get-FileHash .\FreeLLMAPI-Setup-0.16.55.exe -Algorithm SHA256
 ```
 
-The `digest` field of each file in `https://api.github.com/repos/tashfeenahmed/freellmapi/releases/tags/v0.16.55` must show the same value (for example `sha256:5ac27d3f98c87aa1fbe4a2b87e52ac9e189664ea9b5d0894c4bbd95618f98867` for `FreeLLMAPI-Setup-0.16.55.exe`). Change the version in the command and the URL for other releases. If the values are different, do not run the file. Download it again from the [releases page](https://github.com/tashfeenahmed/freellmapi/releases) only.
+The `digest` field of each file in `https://api.github.com/repos/Horevicht/HORIZON/releases/tags/v0.16.55` must show the same value (for example `sha256:5ac27d3f98c87aa1fbe4a2b87e52ac9e189664ea9b5d0894c4bbd95618f98867` for `FreeLLMAPI-Setup-0.16.55.exe`). Change the version in the command and the URL for other releases. If the values are different, do not run the file. Download it again from the [releases page](https://github.com/Horevicht/HORIZON/releases) only.
 
 **Restore the app (only after the check above):** You need admin rights on the PC.
 

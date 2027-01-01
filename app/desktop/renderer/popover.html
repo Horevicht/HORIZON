@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -40,6 +45,28 @@
     --ok: #1ea83f;
     --panel-tint: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(244,244,247,0.46));
     --panel-solid: linear-gradient(180deg, #f4f4f6, #e9e9ee);
+  }
+  /* Matrix code-rain: a full-window canvas behind the panel, shown only while
+     body.rain (matrix theme AND the user's code-rain toggle on). It paints
+     near-black + green, so the translucent panel reads as the dark matrix
+     glass without touching the shared dark/light palettes. */
+  #rain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    pointer-events: none;
+  }
+  body.rain #rain { display: block; }
+  /* Subtle green tint on the panel accents while the rain runs. */
+  body.rain {
+    --accent: #10b981;   /* emerald */
+    --accent-2: #34d399;
+  }
+  body.rain .primary {
+    background: linear-gradient(180deg, var(--accent), #059669);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 8px rgba(16,185,129,0.4);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
   /* The window itself is the panel: native rounded corners + vibrancy show
@@ -185,6 +212,7 @@
 </style>
 </head>
 <body>
+  <canvas id="rain" width="0" height="0"></canvas>
   <div class="panel">
     <div class="head">
       <div class="mark">
@@ -243,6 +271,81 @@
   let S = {};
   const setText = (id, v) => { const el = $(id); if (el && v) el.textContent = v; };
 
+  // ── Matrix code-rain ────────────────────────────────────────────────────
+  // Classic column rain behind the panel. Runs only while body has the 'rain'
+  // class (matrix theme AND the user's code-rain toggle). It pauses when the
+  // window is hidden or the class is removed, and stays blank under the
+  // prefers-reduced-motion setting. Self-contained, no dependencies.
+  const rainC = $('rain');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const KATA = 'アオカサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲ0123456789';
+  const rain = { cols: [], y: [], speed: [], dpr: 1, fs: 13, on: false, last: 0, raf: 0 };
+
+  function sizeRain() {
+    rain.dpr = Math.min(window.devicePixelRatio || 1, 2); // cap DPR for low-spec machines
+    const w = window.innerWidth, h = window.innerHeight;
+    rainC.width = Math.max(1, Math.round(w * rain.dpr));
+    rainC.height = Math.max(1, Math.round(h * rain.dpr));
+    rainC.getContext('2d').setTransform(rain.dpr, 0, 0, rain.dpr, 0, 0);
+    rain.fs = Math.max(11, Math.min(15, Math.round(w / 26)));
+    const count = Math.max(1, Math.ceil(w / rain.fs)); // one column per glyph cell
+    if (count !== rain.cols.length) {
+      rain.cols = []; rain.y = []; rain.speed = [];
+      for (let i = 0; i < count; i++) {
+        rain.cols.push(i);
+        rain.y.push(Math.random() * -h);           // start scattered above the top
+        rain.speed.push(60 + Math.random() * 150); // px per second
+      }
+    }
+  }
+
+  function stepRain(now) {
+    rain.raf = 0;
+    if (!rain.on || document.hidden || reduceMotion.matches) return; // paused
+    const dt = Math.min(0.05, (now - rain.last) / 1000) || 0;
+    rain.last = now;
+    const ctx = rainC.getContext('2d');
+    const w = window.innerWidth, h = window.innerHeight;
+    ctx.fillStyle = 'rgba(0, 8, 4, 0.14)';          // fade previous frame → short trail
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = rain.fs + 'px "SFMono-Regular", Menlo, Consolas, monospace';
+    for (let i = 0; i < rain.cols.length; i++) {
+      rain.y[i] += rain.speed[i] * dt;
+      const y = rain.y[i];
+      const ch = KATA[(Math.random() * KATA.length) | 0];
+      ctx.fillStyle = '#10b981';                    // body of the stream
+      ctx.fillText(ch, i * rain.fs, y - rain.fs);
+      ctx.fillStyle = '#34d399';                    // bright head glyph
+      ctx.fillText(KATA[(Math.random() * KATA.length) | 0], i * rain.fs, y);
+      if (y > h + rain.fs && Math.random() < 0.08) rain.y[i] = Math.random() * -h;
+    }
+    rain.raf = requestAnimationFrame(stepRain);
+  }
+
+  function setRain(on) {
+    rain.on = on;
+    if (on && !reduceMotion.matches) {              // reduced motion → never animate
+      sizeRain();
+      rain.last = performance.now();
+      if (!rain.raf) rain.raf = requestAnimationFrame(stepRain);
+    } else {
+      if (rain.raf) { cancelAnimationFrame(rain.raf); rain.raf = 0; }
+      if (!on) {                                    // leave the canvas blank when off
+        const ctx = rainC.getContext('2d');
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, rainC.width, rainC.height);
+      }
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!rain.on || reduceMotion.matches) return;
+    if (document.hidden) { if (rain.raf) { cancelAnimationFrame(rain.raf); rain.raf = 0; } }
+    else { rain.last = performance.now(); if (!rain.raf) rain.raf = requestAnimationFrame(stepRain); }
+  });
+  window.addEventListener('resize', () => { if (rain.on) sizeRain(); });
+  reduceMotion.addEventListener?.('change', () => setRain(document.body.classList.contains('rain')));
+
   function drawChart(hourly) {
     const c = $('chart');
     const cssW = c.clientWidth, cssH = 64, dpr = window.devicePixelRatio || 2;
@@ -273,6 +376,8 @@
     const s = await window.freeapi.snapshot();
     S = s.strings || {};
     document.body.classList.toggle('light', s.theme === 'light');
+    // Start/stop the matrix code-rain from the snapshot flag.
+    setRain(!!s.rain);
     // Localize the static labels.
     setText('status-label', S.running);
     setText('l-reqs', S.requestsToday);

@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # HORELLM — Registro de Progresso
 
 > Acompanhamento oficial da missão de engenharia. Atualizado a cada ciclo
@@ -154,8 +159,8 @@ devolve o acesso.
 |---|---|
 | Repositório | `github.com/Horevicht/HoreLLM` — fork público, permissão ADMIN do usuário |
 | Branch | `main`, limpo, sem alterações locais não commitadas |
-| HEAD inicial | `f1025063` — "Add opt-in Stackbilt images…" (idêntico ao upstream `tashfeenahmed/freellmapi` em 30/12) |
-| Upstream | Adicionado remote `upstream` (tashfeenahmed/freellmapi) para rastreabilidade; HEAD upstream era `70b6eb3d` |
+| HEAD inicial | `f1025063` — "Add opt-in Stackbilt images…" (idêntico ao upstream `horevicht/freellmapi` em 30/12) |
+| Upstream | Adicionado remote `upstream` (horevicht/freellmapi) para rastreabilidade; HEAD upstream era `70b6eb3d` |
 | Node local | v26.15.1 (`.nvmrc` pede 22 — divergência registrada; `npm ci` funcionou mesmo assim) |
 | npm | 11.21.3 |
 | Dependências | `npm ci` OK — 800 pacotes; **30 vulnerabilidades** (16 moderate, 11 high, 3 critical) — a tratar na Fase 5 |

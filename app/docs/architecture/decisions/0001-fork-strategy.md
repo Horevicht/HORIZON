@@ -1,10 +1,15 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # ADR 0001 — Estratégia de fork: preserving upstream
 
 **Status:** aceito · **Data:** 2026-12-30
 
 ## Contexto
 
-O HoreLLM nasce de um fork do FreeLLMAPI (`tashfeenahmed/freellmapi`) com o
+O HoreLLM nasce de um fork do FreeLLMAPI (`horevicht/freellmapi`) com o
 objetivo de ser "igual, porém melhor": mesma infraestrutura, identidade
 própria, documentação em pt-BR e explicações em linguagem humana.
 

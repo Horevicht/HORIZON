@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 將幾十家供應商嘅免費額度，連同自行架設嘅 OpenAI 兼容聊天、嵌入、圖像同音訊端點，一併整合到單一 `/v1` API 後面。密鑰會加密儲存。路由器會為每個請求揀出當下最啱用嘅模型，某一家供應商被限流時就自動轉去下一家，並且逐個密鑰追蹤用量，等你一直唔會超出各家嘅免費額度。
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#參與貢獻)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · 瀏覽完整目錄：736 個模型系列，1,313 個免費端點
 
@@ -20,9 +25,9 @@
 呢個翻譯可能會落後，最新內容以英文 README 為準。
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Get it from Microsoft Store"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Self-host with Docker"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Get it on Google Play"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="Download on the App Store"></a>
@@ -104,7 +109,7 @@
 
 另外仲有一個 **自訂** 供應商 —— 喺密鑰頁，將聊天、嵌入、圖像或音訊模型指向任何 OpenAI 兼容端點（llama.cpp、LM Studio、vLLM、本地 Ollama，或者遠端閘道）。
 
-完整而且持續更新嘅清單喺 **[freellmapi.co/models](https://freellmapi.co/models.html)**，包括每個模型嘅限流規則、上下文視窗同免費 token 額度。[@ignamiranda](https://github.com/ignamiranda) 審核過視覺同工具支援，[@Zcross091](https://github.com/Zcross091) 貢獻咗[三態目錄匯出建議](https://github.com/tashfeenahmed/freellmapi/pull/2329)。
+完整而且持續更新嘅清單喺 **[freellmapi.co/models](https://freellmapi.co/models.html)**，包括每個模型嘅限流規則、上下文視窗同免費 token 額度。[@ignamiranda](https://github.com/ignamiranda) 審核過視覺同工具支援，[@Zcross091](https://github.com/Zcross091) 貢獻咗[三態目錄匯出建議](https://github.com/Horevicht/HORIZON/pull/2329)。
 
 ## 兼容嘅 CLI 同編程智能體
 
@@ -147,7 +152,7 @@ npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>
 ![功能概覽](repo-assets/features.png)
 
 - **OpenAI 全部介面** —— `/v1/chat/completions`、`/v1/responses`（Codex CLI 要用）、`/v1/completions`（編輯器嘅幽靈文字自動完成）、`/v1/images/generations`、`/v1/videos/generations`、`/v1/audio/speech`、`/v1/audio/transcriptions`、`/v1/embeddings` 同 `/v1/models`，串流同非串流都得，無論係官方 SDK 定任何 OpenAI 兼容客戶端都可以用。[API 參考 →](docs/en/api/01-rest-api.md)
-- **Anthropic Messages API** —— `/v1/messages` 喺同一套路由之上用 Anthropic 嘅協定，所以 **Claude Code** 同官方 Anthropic SDK 可以直接跑喺你嘅免費池。[詳情 →](docs/en/api/01-rest-api.md#anthropic--claude-clients) Claude 模型名只係路由別名，並唔代表回覆係由 Anthropic 託管嘅 Claude 生成。預設情況下，係由你免費池入面嘅免費模型寫答案，除非你將某個系列固定去一個提供真正 Claude 模型嘅供應商。Anthropic 回應入面嘅 `model` 欄位會顯示成功路由所揀嘅模型。`X-Routed-Via` 會再加上供應商／模型配對。[@Claven07](https://github.com/Claven07) 貢獻咗[實際服務模型回報](https://github.com/tashfeenahmed/freellmapi/pull/2320)，起因係 [@hamzamas002022-wq 嘅回報](https://github.com/tashfeenahmed/freellmapi/issues/2257)。
+- **Anthropic Messages API** —— `/v1/messages` 喺同一套路由之上用 Anthropic 嘅協定，所以 **Claude Code** 同官方 Anthropic SDK 可以直接跑喺你嘅免費池。[詳情 →](docs/en/api/01-rest-api.md#anthropic--claude-clients) Claude 模型名只係路由別名，並唔代表回覆係由 Anthropic 託管嘅 Claude 生成。預設情況下，係由你免費池入面嘅免費模型寫答案，除非你將某個系列固定去一個提供真正 Claude 模型嘅供應商。Anthropic 回應入面嘅 `model` 欄位會顯示成功路由所揀嘅模型。`X-Routed-Via` 會再加上供應商／模型配對。[@Claven07](https://github.com/Claven07) 貢獻咗[實際服務模型回報](https://github.com/Horevicht/HORIZON/pull/2320)，起因係 [@hamzamas002022-wq 嘅回報](https://github.com/Horevicht/HORIZON/issues/2257)。
 - **原生 Gemini 同 Ollama 介面** —— Gemini CLI 可以用 `/v1beta`（`generateContent`、串流、token 計數、模型清單）；可選嘅 Ollama 模擬則為 Zed、JetBrains 同其他本地模型客戶端提供 NDJSON 嘅 chat/generate、標籤、元資料同嵌入。
 - **Fusion（多模型合成）** —— 請求虛擬模型 `fusion`，路由器會將你嘅提示詞並行派俾一組風格各異嘅免費模型，再由一個評審模型由啲草稿入面合成一個答案。[詳情 →](docs/en/api/01-rest-api.md#fusion-multi-model-synthesis)
 - **圖像、影片同語音生成** —— `/v1/images/generations`、`/v1/videos/generations` 同 `/v1/audio/speech` 會喺提供媒體模型嘅供應商之間路由；圖像同語音亦接受自訂嘅 OpenAI 兼容媒體端點。影片任務會統一同步同排隊式供應商，並交付一個完成嘅 MP4。
@@ -180,7 +185,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 首次打開要建立儀表板帳戶。預設安裝只喺本機（`127.0.0.1`）公開埠口，所以本機嘅瀏覽器唔使輸入代碼就可以建立帳戶。如果埠口對區域網絡開放（`HOST_BIND=0.0.0.0`）、直接用 `docker run`，或者前面有反向代理，表單就會要求輸入一次性設定代碼。伺服器啟動時會將佢印喺日誌入面：用 `docker compose logs freellmapi` 睇。較早安裝嘅版本會沿用舊嘅 `docker-compose.yml`，喺更新呢個檔案之前，仍然會要求輸入代碼。
 
-喺 Windows 上，最簡單嘅方法係用 **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 嘅桌面應用程式：佢有簽名（所以 Smart App Control 會放行）而且會自動更新。[Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) 入面嘅 `.exe` 安裝程式係同一個應用程式，只係冇簽名（見下文）。Android 方面，請參考實驗性嘅 [Termux 指南](docs/en/install/02-android-termux.md)。
+喺 Windows 上，最簡單嘅方法係用 **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 嘅桌面應用程式：佢有簽名（所以 Smart App Control 會放行）而且會自動更新。[Releases](https://github.com/Horevicht/HORIZON/releases/latest) 入面嘅 `.exe` 安裝程式係同一個應用程式，只係冇簽名（見下文）。Android 方面，請參考實驗性嘅 [Termux 指南](docs/en/install/02-android-termux.md)。
 
 其餘內容 —— Docker Compose、本地開發、宣告式啟動設定、生產環境建置、區域網絡存取同備份 —— 全部喺 **[docs/en/install/01-install.md](docs/en/install/01-install.md)**。
 
@@ -190,9 +195,9 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 ![FreeLLMAPI 桌面應用程式](repo-assets/desktop.png)
 
-**[由 Releases 下載](https://github.com/tashfeenahmed/freellmapi/releases/latest)** —— 每個版本都附有 macOS 嘅 `.dmg` 同 Windows 嘅 `.exe` 安裝程式。喺 Windows 上，建議用 **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 版本：佢有簽名，所以 Smart App Control 唔會擋，而且 Store 會幫你更新。唔使註冊帳戶，亦唔使設定密碼：你唯一需要嘅憑證，就係系統匣彈出視窗入面嘅統一 API 密鑰。由原始碼建置嘅步驟同資料存放位置：[docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app)。
+**[由 Releases 下載](https://github.com/Horevicht/HORIZON/releases/latest)** —— 每個版本都附有 macOS 嘅 `.dmg` 同 Windows 嘅 `.exe` 安裝程式。喺 Windows 上，建議用 **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** 版本：佢有簽名，所以 Smart App Control 唔會擋，而且 Store 會幫你更新。唔使註冊帳戶，亦唔使設定密碼：你唯一需要嘅憑證，就係系統匣彈出視窗入面嘅統一 API 密鑰。由原始碼建置嘅步驟同資料存放位置：[docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app)。
 
-**唔經 Store 嘅 Windows：** 如果 Store 裝唔到（例如顯示「Something went wrong」），請打開[最新版本](https://github.com/tashfeenahmed/freellmapi/releases/latest)，下載 `FreeLLMAPI-Setup-<version>.exe`（安裝程式，會自動更新）或者 `FreeLLMAPI-<version>-win.zip`（免安裝版：解壓後執行 `FreeLLMAPI.exe`）。兩者都冇簽名，所以 Windows SmartScreen 或 Defender 可能會警告你。執行或還原之前，請先核對檔案嘅 SHA-256 雜湊值：見 [Windows 安全警告同下載驗證](docs/en/install/04-windows-warnings.md)。Smart App Control 冇逐個應用程式例外嘅設定：如果佢擋住，請改用 Store 版本或者 [Docker](docs/en/install/01-install.md#docker-compose)。
+**唔經 Store 嘅 Windows：** 如果 Store 裝唔到（例如顯示「Something went wrong」），請打開[最新版本](https://github.com/Horevicht/HORIZON/releases/latest)，下載 `FreeLLMAPI-Setup-<version>.exe`（安裝程式，會自動更新）或者 `FreeLLMAPI-<version>-win.zip`（免安裝版：解壓後執行 `FreeLLMAPI.exe`）。兩者都冇簽名，所以 Windows SmartScreen 或 Defender 可能會警告你。執行或還原之前，請先核對檔案嘅 SHA-256 雜湊值：見 [Windows 安全警告同下載驗證](docs/en/install/04-windows-warnings.md)。Smart App Control 冇逐個應用程式例外嘅設定：如果佢擋住，請改用 Store 版本或者 [Docker](docs/en/install/01-install.md#docker-compose)。
 
 macOS 12 Monterey 或以上：揀 **arm64（Apple Silicon）** 或者 **x64（Intel）**。兩種 Mac 版本都有提供 ZIP 下載。
 
@@ -256,7 +261,7 @@ print(completion.choices[0].message.content)
 print("Routed via:", response.headers.get("x-routed-via"))
 ```
 
-串流、`auto:*` 路由策略、工具呼叫、視覺輸入、Gemini 嘅 Google Search grounding、嵌入，以及 Anthropic Messages 介面 —— 連同各自嘅 curl 同 Python 例子 —— 全部都喺 **[docs/en/api/01-rest-api.md](docs/en/api/01-rest-api.md)**。每個回應都會帶一個 `X-Routed-Via: <platform>/<model>` 標頭，等你睇到實際係邊家供應商處理。[@Zcross091](https://github.com/Zcross091) 貢獻咗 [1min.ai 後續修正](https://github.com/tashfeenahmed/freellmapi/pull/2330)，由 [@missh4undler](https://github.com/tashfeenahmed/freellmapi/issues/2315) 回報。
+串流、`auto:*` 路由策略、工具呼叫、視覺輸入、Gemini 嘅 Google Search grounding、嵌入，以及 Anthropic Messages 介面 —— 連同各自嘅 curl 同 Python 例子 —— 全部都喺 **[docs/en/api/01-rest-api.md](docs/en/api/01-rest-api.md)**。每個回應都會帶一個 `X-Routed-Via: <platform>/<model>` 標頭，等你睇到實際係邊家供應商處理。[@Zcross091](https://github.com/Zcross091) 貢獻咗 [1min.ai 後續修正](https://github.com/Horevicht/HORIZON/pull/2330)，由 [@missh4undler](https://github.com/Horevicht/HORIZON/issues/2315) 回報。
 
 ## 截圖
 
@@ -288,7 +293,7 @@ print("Routed via:", response.headers.get("x-routed-via"))
 
 ![一個請求入，最啱嘅免費模型出 —— 附即時評分、冷卻同額度追蹤嘅回退鏈](repo-assets/router-flow.png)
 
-一個請求入，最啱嘅免費模型出：路由器會揀出優先級最高、密鑰健康而且未超出任何限流嘅模型，喺記憶體入面解密密鑰，再呼叫供應商 —— 遇到 429/5xx 就會令嗰個密鑰進入冷卻，然後重試你條鏈上嘅下一個模型。組件導覽、路由內部實現同營運細節都喺 **[docs/en/architecture/00-high-level-index.md](docs/en/architecture/00-high-level-index.md)**。[@rome-xi](https://github.com/rome-xi) 修正咗[跨模型冷卻](https://github.com/tashfeenahmed/freellmapi/pull/2310)，起因係 [@gladorya 嘅回報](https://github.com/tashfeenahmed/freellmapi/issues/2309)。
+一個請求入，最啱嘅免費模型出：路由器會揀出優先級最高、密鑰健康而且未超出任何限流嘅模型，喺記憶體入面解密密鑰，再呼叫供應商 —— 遇到 429/5xx 就會令嗰個密鑰進入冷卻，然後重試你條鏈上嘅下一個模型。組件導覽、路由內部實現同營運細節都喺 **[docs/en/architecture/00-high-level-index.md](docs/en/architecture/00-high-level-index.md)**。[@rome-xi](https://github.com/rome-xi) 修正咗[跨模型冷卻](https://github.com/Horevicht/HORIZON/pull/2310)，起因係 [@gladorya 嘅回報](https://github.com/Horevicht/HORIZON/issues/2309)。
 
 ## 常見問題
 
@@ -320,7 +325,7 @@ print("Routed via:", response.headers.get("x-routed-via"))
 
 ### 貢獻者
 
-[@jcole666](https://github.com/jcole666) 喺 [@gladorya 測試過四個 Brave 方案](https://github.com/tashfeenahmed/freellmapi/issues/2324)之後，貢獻咗 [Brave Search 密鑰驗證](https://github.com/tashfeenahmed/freellmapi/pull/2331)。
+[@jcole666](https://github.com/jcole666) 喺 [@gladorya 測試過四個 Brave 方案](https://github.com/Horevicht/HORIZON/issues/2324)之後，貢獻咗 [Brave Search 密鑰驗證](https://github.com/Horevicht/HORIZON/pull/2331)。
 
 貢獻者頭像牆維護喺[英文 README](README.md#contributors) 入面。佢差唔多每次合併都會變，所以淨係保留一份，唔喺各語言版本重複。
 

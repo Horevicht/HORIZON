@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Computes SHA-256 checksums for all release installers/archives and merges an
 // idempotent "SHA-256 checksums" section into the GitHub Release notes.
 //
@@ -97,7 +100,7 @@ export function formatReleaseNotesSection(entries) {
     sums,
     '```',
     '',
-    'Verify a Windows download in PowerShell with `Get-FileHash .\\<file> -Algorithm SHA256`, or on macOS/Linux with `shasum -a 256 <file>`. See the [Windows warning and hash verification guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/04-windows-warnings.md).',
+    'Verify a Windows download in PowerShell with `Get-FileHash .\\<file> -Algorithm SHA256`, or on macOS/Linux with `shasum -a 256 <file>`. See the [Windows warning and hash verification guide](https://github.com/Horevicht/HORIZON/blob/main/docs/en/install/04-windows-warnings.md).',
     END_MARKER,
   ].join('\n');
 }

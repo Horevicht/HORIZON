@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 Объединяйте бесплатные тарифы десятков провайдеров, а также собственные OpenAI-совместимые эндпоинты для чата, эмбеддингов, генерации изображений и работы с аудио через единый API `/v1`. Ключи хранятся в зашифрованном виде. Маршрутизатор выбирает наиболее подходящую доступную модель, при ограничении запросов переключается на другого провайдера и учитывает расход по каждому ключу, помогая соблюдать бесплатные квоты.
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#как-помочь-проекту)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · полный каталог: 736 семейств моделей и 1313 бесплатных эндпоинтов
 
@@ -20,9 +25,9 @@
 Русский перевод может обновляться с задержкой. Самую актуальную информацию смотрите в английском [README](README.md).
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Get it from Microsoft Store"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Self-host with Docker"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Get it on Google Play"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="Download on the App Store"></a>
@@ -178,7 +183,7 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 При первом открытии создаётся учётная запись панели управления. Установка по умолчанию публикует порт только на этом компьютере (`127.0.0.1`), поэтому браузер на этом компьютере создаёт учётную запись без кода. Если порт открыт для локальной сети (`HOST_BIND=0.0.0.0`), вы запускаете обычный `docker run` или перед сервером стоит обратный прокси, форма запрашивает одноразовый код настройки. Сервер печатает его в журнал при запуске: прочитайте его командой `docker compose logs freellmapi`. Более ранняя установка сохраняет старый `docker-compose.yml` и запрашивает код, пока этот файл не обновлён.
 
-Для Windows проще всего установить приложение из **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: оно подписано (Smart App Control его не блокирует) и обновляется автоматически. Неподписанный установщик `.exe` доступен в [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest). Для Android существует экспериментальное [руководство по Termux](docs/en/install/02-android-termux.md).
+Для Windows проще всего установить приложение из **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: оно подписано (Smart App Control его не блокирует) и обновляется автоматически. Неподписанный установщик `.exe` доступен в [Releases](https://github.com/Horevicht/HORIZON/releases/latest). Для Android существует экспериментальное [руководство по Termux](docs/en/install/02-android-termux.md).
 
 Другие варианты, включая Docker Compose, локальную разработку, конфигурацию запуска, production-сборки, сетевой доступ и резервное копирование, описаны в **[руководстве по установке](docs/en/install/01-install.md)**.
 
@@ -188,9 +193,9 @@ curl -fsSL https://freellmapi.co/install.sh | bash
 
 ![Настольное приложение FreeLLMAPI](repo-assets/desktop.png)
 
-**[Скачать из Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest)**. К каждому выпуску прикладываются `.dmg` для macOS и `.exe` для Windows. В Windows лучше установить версию из **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: она подписана, поэтому Smart App Control её не блокирует, а Store сам её обновляет. Регистрация и отдельный пароль не требуются: необходим только единый API-ключ, доступный во всплывающем окне трея. Сборка из исходников и пути хранения данных: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
+**[Скачать из Releases](https://github.com/Horevicht/HORIZON/releases/latest)**. К каждому выпуску прикладываются `.dmg` для macOS и `.exe` для Windows. В Windows лучше установить версию из **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: она подписана, поэтому Smart App Control её не блокирует, а Store сам её обновляет. Регистрация и отдельный пароль не требуются: необходим только единый API-ключ, доступный во всплывающем окне трея. Сборка из исходников и пути хранения данных: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
 
-**Windows без Store:** если Store не устанавливает приложение (например, «Что-то пошло не так»), откройте [последний выпуск](https://github.com/tashfeenahmed/freellmapi/releases/latest) и скачайте `FreeLLMAPI-Setup-<version>.exe` (установщик, обновляется сам) или `FreeLLMAPI-<version>-win.zip` (портативная версия: распакуйте и запустите `FreeLLMAPI.exe`). Оба файла не подписаны, поэтому если SmartScreen показывает «Система Windows защитила ваш компьютер», нажмите **Подробнее → Выполнить в любом случае**. В Smart App Control нет исключений для отдельных приложений: если он их блокирует, используйте версию из Store или [Docker](docs/en/install/01-install.md#docker-compose).
+**Windows без Store:** если Store не устанавливает приложение (например, «Что-то пошло не так»), откройте [последний выпуск](https://github.com/Horevicht/HORIZON/releases/latest) и скачайте `FreeLLMAPI-Setup-<version>.exe` (установщик, обновляется сам) или `FreeLLMAPI-<version>-win.zip` (портативная версия: распакуйте и запустите `FreeLLMAPI.exe`). Оба файла не подписаны, поэтому если SmartScreen показывает «Система Windows защитила ваш компьютер», нажмите **Подробнее → Выполнить в любом случае**. В Smart App Control нет исключений для отдельных приложений: если он их блокирует, используйте версию из Store или [Docker](docs/en/install/01-install.md#docker-compose).
 
 Для macOS 12 Monterey и новее выберите **arm64 (Apple Silicon)** или **x64 (Intel)**. Обе версии для Mac также доступны в ZIP.
 

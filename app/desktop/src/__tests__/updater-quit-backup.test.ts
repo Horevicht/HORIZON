@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #2387: a downloaded update also installs on an ordinary quit
 // (autoInstallOnAppQuit). The 'before-quit' handler takes the pre-update
 // backup for that path, but a backup that threw only logged a warning and the
@@ -58,6 +61,10 @@ function downloadAndQuit(): void {
 
 describe('the quit-time install needs the same backup as the Restart button (#2387)', () => {
   beforeEach(() => {
+    // The quit-time auto install is the Windows/Linux (and Developer-ID macOS)
+    // path; on macOS the ad-hoc build installs manually through ditto instead
+    // (src/__tests__/updater-manual-install.test.ts).
+    Object.defineProperty(process, 'platform', { value: 'linux', configurable: true });
     // A dev build only gets an updater when a test feed is configured.
     process.env.FREEAPI_UPDATE_FEED = 'http://127.0.0.1:8099/';
     vi.spyOn(console, 'warn').mockImplementation(() => {});

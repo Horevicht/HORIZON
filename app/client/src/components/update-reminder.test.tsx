@@ -67,12 +67,6 @@ describe('UpdateReminder', () => {
     expect(document.body.textContent).toContain('v0.16.60')
   })
 
-  it('never shows the pill in a Microsoft Store build (#2235)', async () => {
-    await render({ phase: 'unsupported', reason: 'store' })
-    expect(fetchMock).not.toHaveBeenCalled()
-    expect(document.body.textContent).not.toContain('v0.16.60')
-  })
-
   it('still shows the pill when the shell bridge fails', async () => {
     shell.__FREEAPI_UPDATER__ = {
       state: async () => { throw new Error('bridge gone') },

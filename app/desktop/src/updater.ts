@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // In-app updates for the packaged desktop app, on top of electron-updater.
 //
 // The release workflow already publishes what the updater reads: latest.yml,
@@ -16,14 +19,13 @@ import { app, BrowserWindow, dialog, Notification, shell } from 'electron';
 import electronUpdater from 'electron-updater';
 import { dt, type NativeLocale } from './i18n.js';
 import { updateSupport, updaterProxy, type UpdateState } from './update-support.js';
+import { buildManualInstallPlan, scheduleManualInstall, updaterCacheDir } from './manual-update-mac.js';
 
 export type { UpdateState };
 
 const { autoUpdater } = electronUpdater;
 
 const RELEASES_URL = 'https://github.com/Horevicht/HORIZON/releases/latest';
-// The Store's own page for this app: Store installs get their updates there.
-const STORE_URL = 'ms-windows-store://pdp/?productid=9PBN6G8K2B7F';
 const BACKGROUND_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const FIRST_BACKGROUND_CHECK_MS = 60 * 1000;
 
@@ -127,8 +129,6 @@ export function initUpdater(options: UpdaterHooks): void {
     appImage: process.env.APPIMAGE,
     feed: process.env.FREEAPI_UPDATE_FEED,
     productName: app.getName(),
-    // Electron sets this when the app runs from an MSIX/AppX package.
-    windowsStore: process.windowsStore === true,
   });
   if (unsupported) {
     state = unsupported;
@@ -151,8 +151,10 @@ export function initUpdater(options: UpdaterHooks): void {
   autoUpdater.logger = console;
   autoUpdater.autoDownload = false;
   // A downloaded update installs on the next ordinary quit as well, so an
-  // update the user never got round to restarting for still lands.
-  autoUpdater.autoInstallOnAppQuit = true;
+  // update the user never got round to restarting for still lands. On macOS
+  // that quit-time install is Squirrel.Mac's, which rejects an ad-hoc signed
+  // update (cdhash requirement) — there we install manually instead.
+  autoUpdater.autoInstallOnAppQuit = process.platform !== 'darwin';
 
   autoUpdater.on('checking-for-update', () => setState({ phase: 'checking' }));
   autoUpdater.on('update-not-available', () => setState({ phase: 'current', checkedAt: new Date().toISOString() }));
@@ -271,15 +273,35 @@ export async function installUpdate(): Promise<UpdateState> {
     return state;
   }
   // Let the IPC reply reach the renderer before the process starts to quit.
+  if (process.platform === 'darwin') {
+    // Ad-hoc macOS build: Squirrel would reject the update (cdhash requirement),
+    // so swap the bundle ourselves after quitting (manual-update-mac.ts).
+    if (!installManually()) setState({ phase: 'error', during: 'install', message: 'Update zip not found in the updater cache' });
+    return state;
+  }
   setImmediate(() => autoUpdater.quitAndInstall(false, true));
   return state;
+}
+
+/**
+ * macOS ad-hoc install: the zip electron-updater already downloaded is unpacked
+ * and copied over the running bundle by a detached script once this process
+ * exits, then the app is reopened. Returns false when no pending zip is found.
+ */
+function installManually(): boolean {
+  const plan = buildManualInstallPlan(process.execPath, updaterCacheDir(), '');
+  if (!plan) return false;
+  console.log(`[updater] installing ${plan.zipPath} over ${plan.appPath} with ditto after quit`);
+  scheduleManualInstall(plan, process.pid);
+  setImmediate(() => app.quit());
+  return true;
 }
 
 /** Tray → "Check for Updates…": the same lifecycle with native dialogs. */
 export async function checkFromTray(): Promise<void> {
   const locale = hooks?.getLocale() ?? 'en';
   if (state.phase === 'unsupported') {
-    await shell.openExternal(state.reason === 'store' ? STORE_URL : RELEASES_URL);
+    await shell.openExternal(RELEASES_URL);
     return;
   }
   if (state.phase === 'ready') {

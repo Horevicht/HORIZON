@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 **English** · [简体中文](../../zh-cn/desktop/02-logging-and-updates.md)
 
 # Logging and updates — desktop
@@ -27,7 +32,7 @@ The tray menu exposes both folders; `openBackupsFolder` resolves to `<userData>/
 
 ### Electron-builder publish
 
-`desktop/electron-builder.yml` `publish: { provider: github, owner: tashfeenahmed, repo: freellmapi }` — artifacts (`dmg`, `nsis`, `zip`, `AppImage`, `deb`, `tar.xz`, `rpm`) upload on `desktop-release.yml` (`*.rpm` glob since d8fae97). `latest.yml` / `latest-mac.yml` generated per channel.
+`desktop/electron-builder.yml` `publish: { provider: github, owner: horevicht, repo: freellmapi }` — artifacts (`dmg`, `nsis`, `zip`, `AppImage`, `deb`, `tar.xz`, `rpm`) upload on `desktop-release.yml` (`*.rpm` glob since d8fae97). `latest.yml` / `latest-mac.yml` generated per channel.
 
 ### Build identity
 

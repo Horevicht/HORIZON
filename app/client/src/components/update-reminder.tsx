@@ -1,7 +1,9 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { useEffect, useState } from 'react'
 import { ArrowRight, CircleArrowUp, X } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
-import { isStoreBuild } from '@/lib/desktop-updater'
 import { openUpdates } from '@/lib/updates'
 import { useI18n } from '@/i18n'
 
@@ -122,9 +124,6 @@ export function UpdateReminder() {
 
     async function check() {
       try {
-        // The Store ships its own updates, often days after GitHub; a pill
-        // here led Store users to the setup .exe and a second app (#2235).
-        if (await isStoreBuild()) return
         const stored = readStored()
         const freshEnough = !forced
           && stored != null

@@ -1,5 +1,9 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
+  Binary,
   Check,
   ChevronsUpDown,
   FlaskConical,
@@ -8,6 +12,8 @@ import {
   Loader2,
   Monitor,
   Moon,
+  PanelLeft,
+  PanelTop,
   Search,
   SlidersHorizontal,
   Sun,
@@ -24,7 +30,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Switch } from '@/components/ui/switch'
 import { Tooltip } from '@/components/tooltip'
 import { SUPPORTED_LOCALES, type Locale, useI18n } from '@/i18n'
-import { type Theme, useTheme } from '@/theme-context'
+import { type NavLayout, type Theme, useTheme } from '@/theme-context'
 import { apiFetch } from '@/lib/api'
 import { useDesktopLoginItem } from '@/lib/desktop-login-item'
 
@@ -241,7 +247,13 @@ const themeIcons = {
   system: Monitor,
   light: Sun,
   dark: Moon,
+  matrix: Binary,
 } satisfies Record<Theme, typeof Monitor>
+
+const navLayoutIcons = {
+  top: PanelTop,
+  sidebar: PanelLeft,
+} satisfies Record<NavLayout, typeof Monitor>
 
 type CompressionMode = 'off' | 'lossless' | 'standard' | 'aggressive'
 
@@ -661,7 +673,7 @@ function GeneralSection({
   showHeader = true,
 }: ReturnType<typeof useGeneralSettings> & { showHeader?: boolean }) {
   const { t } = useI18n()
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, codeRain, setCodeRain, navLayout, setNavLayout } = useTheme()
 
   return (
     <>
@@ -679,12 +691,43 @@ function GeneralSection({
               { value: 'system', label: t('settings.themeSystem') },
               { value: 'light', label: t('settings.themeLight') },
               { value: 'dark', label: t('settings.themeDark') },
+              { value: 'matrix', label: t('settings.themeMatrix') },
             ] satisfies Array<{ value: Theme; label: string }>).map(option => ({
               ...option,
               icon: themeIcons[option.value],
             }))}
             ariaLabel={t('settings.theme')}
-            className="w-full grid-cols-3 sm:w-64"
+            className="w-full grid-cols-2 sm:grid-cols-4 sm:w-72"
+          />
+        )}
+      />
+      <Row
+        label={t('settings.codeRain')}
+        hint={t('settings.codeRainHelp')}
+        control={(
+          <Switch
+            aria-label={t('settings.codeRain')}
+            checked={codeRain}
+            onCheckedChange={checked => setCodeRain(checked)}
+          />
+        )}
+      />
+      <Row
+        label={t('settings.navLayout')}
+        hint={t('settings.navLayoutHelp')}
+        control={(
+          <OptionBar
+            value={navLayout}
+            onValueChange={setNavLayout}
+            options={([
+              { value: 'top', label: t('settings.navLayoutTop') },
+              { value: 'sidebar', label: t('settings.navLayoutSidebar') },
+            ] satisfies Array<{ value: NavLayout; label: string }>).map(option => ({
+              ...option,
+              icon: navLayoutIcons[option.value],
+            }))}
+            ariaLabel={t('settings.navLayout')}
+            className="w-full grid-cols-2 sm:w-56"
           />
         )}
       />

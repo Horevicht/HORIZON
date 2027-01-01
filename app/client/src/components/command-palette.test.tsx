@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // @vitest-environment jsdom
 // #2388: the palette is modal. Tab must not walk out onto the page behind it,
 // and closing it gives focus back to whatever had it before it opened.
@@ -33,7 +36,7 @@ beforeEach(() => {
   act(() => root.render(
     <QueryClientProvider client={client}>
       <I18nProvider initialLocale="en">
-        <ThemeContext.Provider value={{ theme: 'light', setTheme: () => {}, resolvedDark: false }}>
+        <ThemeContext.Provider value={{ theme: 'light', setTheme: () => {}, resolvedDark: false, isMatrix: false, codeRain: false, setCodeRain: () => {}, navLayout: 'top', setNavLayout: () => {} }}>
           <MemoryRouter><CommandPalette /></MemoryRouter>
         </ThemeContext.Provider>
       </I18nProvider>

@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 <div align="center">
 
 # FreeLLMAPI
@@ -6,12 +11,12 @@
 
 O'nlab provayderlarning bepul tariflarini, shuningdek, OpenAI bilan mos keladigan istalgan chat, embedding, rasm va audio endpointlaringizni bitta `/v1` API orqasida birlashtiring. Kalitlar shifrlangan holda saqlanadi. Router har bir so'rov uchun eng yaxshi mavjud modelni tanlaydi, provayder limitga yetganda keyingisiga o'tadi va har bir kalitning sarfini kuzatib boradi, shunda siz hech bir bepul tarif limitidan oshib ketmaysiz.
 
-[![CI](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml/badge.svg)](https://github.com/tashfeenahmed/freellmapi/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/tashfeenahmed/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/tashfeenahmed/freellmapi/stargazers)
+[![CI](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml/badge.svg)](https://github.com/Horevicht/HORIZON/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/horevicht/freellmapi?style=flat&logo=github&color=yellow)](https://github.com/Horevicht/HORIZON/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#hissa-qoshish)
-[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/tashfeenahmed/freellmapi/pkgs/container/freellmapi)
-[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/tashfeenahmed/freellmapi)
+[![Docker image](https://img.shields.io/badge/ghcr.io-freellmapi-2496ED?logo=docker&logoColor=white)](https://github.com/Horevicht/HORIZON/pkgs/container/freellmapi)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask-blue)](https://deepwiki.com/Horevicht/HORIZON)
 
 **[freellmapi.co](https://freellmapi.co/?utm_source=github&utm_medium=readme&utm_campaign=repository&utm_content=readme_top)** · to'liq katalogni ko'ring: 736 ta model oilasi, 1313 ta bepul endpoint
 
@@ -20,9 +25,9 @@ O'nlab provayderlarning bepul tariflarini, shuningdek, OpenAI bilan mos keladiga
 Bu tarjima ortda qolishi mumkin. Eng so'nggi ma'lumot uchun inglizcha README'ga qarang.
 
 <p align="center">
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/macos.svg" height="48" alt="Download for macOS"></a>
   <a href="https://apps.microsoft.com/detail/9PBN6G8K2B7F"><img src="repo-assets/badges/microsoft-store.svg" height="48" alt="Get it from Microsoft Store"></a>
-  <a href="https://github.com/tashfeenahmed/freellmapi/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
+  <a href="https://github.com/Horevicht/HORIZON/releases/latest"><img src="repo-assets/badges/windows.svg" height="48" alt="Download for Windows"></a>
   <a href="docs/en/install/01-install.md#docker-compose"><img src="repo-assets/badges/docker.svg" height="48" alt="Self-host with Docker"></a>
   <a href="https://play.google.com/store/apps/details?id=co.freellmapi.app"><img src="repo-assets/badges/play-store.svg" height="48" alt="Get it on Google Play"></a>
   <a href="https://apps.apple.com/app/id6804648934"><img src="repo-assets/badges/app-store.svg" height="48" alt="Download on the App Store"></a>
@@ -177,7 +182,7 @@ http://localhost:3001 ni oching, **Kalitlar** (Keys) sahifasida provayder kalitl
 
 Birinchi kirishda dashboard akkaunti yaratiladi. Standart o'rnatish portni faqat shu kompyuterda (`127.0.0.1`) e'lon qiladi, shuning uchun shu kompyuterdagi brauzer akkauntni kodsiz yaratadi. Agar port lokal tarmoqqa ochiq bo'lsa (`HOST_BIND=0.0.0.0`), oddiy `docker run` ishlatsangiz yoki oldida reverse proxy bo'lsa, forma bir martalik sozlash kodini so'raydi. Server uni ishga tushganda logiga chiqaradi: uni `docker compose logs freellmapi` bilan o'qing. Avvalgi o'rnatish eski `docker-compose.yml` faylini saqlaydi va bu fayl yangilanmaguncha kodni so'raydi.
 
-Windows'da eng oson yo'l: desktop ilovani **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**'dan o'rnatish: u imzolangan (Smart App Control uni bloklamaydi) va o'zi yangilanadi. Imzolanmagan `.exe` o'rnatuvchisi [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest)'da (quyida). Android uchun tajriba bosqichidagi [Termux qo'llanmasiga](docs/en/install/02-android-termux.md) qarang.
+Windows'da eng oson yo'l: desktop ilovani **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**'dan o'rnatish: u imzolangan (Smart App Control uni bloklamaydi) va o'zi yangilanadi. Imzolanmagan `.exe` o'rnatuvchisi [Releases](https://github.com/Horevicht/HORIZON/releases/latest)'da (quyida). Android uchun tajriba bosqichidagi [Termux qo'llanmasiga](docs/en/install/02-android-termux.md) qarang.
 
 Qolgan hamma narsa (Docker Compose, lokal ishlab chiqish, deklarativ ishga tushirish konfiguratsiyasi, production build'lar, LAN orqali kirish va zaxira nusxalar) **[docs/en/install/01-install.md](docs/en/install/01-install.md)** da.
 
@@ -187,9 +192,9 @@ Qolgan hamma narsa (Docker Compose, lokal ishlab chiqish, deklarativ ishga tushi
 
 ![FreeLLMAPI desktop ilovasi](repo-assets/desktop.png)
 
-**[Releases'dan yuklab oling](https://github.com/tashfeenahmed/freellmapi/releases/latest)**: har bir relizga macOS `.dmg` va Windows `.exe` o'rnatuvchisi biriktirilgan. Windows'da **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** versiyasini tanlang: u imzolangan, shuning uchun Smart App Control uni bloklamaydi va Store uni o'zi yangilaydi. Akkaunt yoki parol sozlash shart emas: sizga kerak bo'ladigan yagona maxfiy ma'lumot trey popoveridagi birlashtirilgan API kaliti. Manba koddan build qilish bosqichlari va ma'lumotlaringiz qayerda saqlanishi: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
+**[Releases'dan yuklab oling](https://github.com/Horevicht/HORIZON/releases/latest)**: har bir relizga macOS `.dmg` va Windows `.exe` o'rnatuvchisi biriktirilgan. Windows'da **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)** versiyasini tanlang: u imzolangan, shuning uchun Smart App Control uni bloklamaydi va Store uni o'zi yangilaydi. Akkaunt yoki parol sozlash shart emas: sizga kerak bo'ladigan yagona maxfiy ma'lumot trey popoveridagi birlashtirilgan API kaliti. Manba koddan build qilish bosqichlari va ma'lumotlaringiz qayerda saqlanishi: [docs/en/install/01-install.md#desktop-app](docs/en/install/01-install.md#desktop-app).
 
-**Store’siz Windows:** agar Store ilovani o'rnata olmasa (masalan, "Something went wrong"), [so'nggi reliz](https://github.com/tashfeenahmed/freellmapi/releases/latest)ni oching va `FreeLLMAPI-Setup-<version>.exe` (o'rnatuvchi, o'zi yangilanadi) yoki `FreeLLMAPI-<version>-win.zip` (portativ: arxivni ochib `FreeLLMAPI.exe`ni ishga tushiring) faylini yuklab oling. Ikkalasi ham imzolanmagan, shuning uchun SmartScreen "Windows protected your PC" deb ko'rsatsa, **More info → Run anyway** tugmasini bosing. Smart App Control’da alohida ilova uchun istisno yo'q: agar u bloklasa, Store versiyasidan yoki [Docker](docs/en/install/01-install.md#docker-compose)dan foydalaning.
+**Store’siz Windows:** agar Store ilovani o'rnata olmasa (masalan, "Something went wrong"), [so'nggi reliz](https://github.com/Horevicht/HORIZON/releases/latest)ni oching va `FreeLLMAPI-Setup-<version>.exe` (o'rnatuvchi, o'zi yangilanadi) yoki `FreeLLMAPI-<version>-win.zip` (portativ: arxivni ochib `FreeLLMAPI.exe`ni ishga tushiring) faylini yuklab oling. Ikkalasi ham imzolanmagan, shuning uchun SmartScreen "Windows protected your PC" deb ko'rsatsa, **More info → Run anyway** tugmasini bosing. Smart App Control’da alohida ilova uchun istisno yo'q: agar u bloklasa, Store versiyasidan yoki [Docker](docs/en/install/01-install.md#docker-compose)dan foydalaning.
 
 macOS 12 Monterey yoki undan yangi versiyalar uchun **arm64 (Apple Silicon)** yoki **x64 (Intel)** ni tanlang. Ikkala Mac build'i ZIP ko'rinishida ham yuklab olinadi.
 

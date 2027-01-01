@@ -27,7 +27,8 @@
     "horeconfigMenu": "HoreConfig sections",
     "horerouteMenu": "HoreRoute sections",
     "horescaleMenu": "HoreScale sections",
-    "horescale": "HoreScale"
+    "horescale": "HoreScale",
+    "horizon": "HORIZON"
   },
   "auth": {
     "createYourAccount": "መለያዎን ይፍጠሩ",
@@ -128,6 +129,13 @@
     "themeSystem": "ስርዓት",
     "themeLight": "ብሩህ",
     "themeDark": "ጨለማ",
+    "themeMatrix": "Matrix",
+    "codeRain": "Code rain background",
+    "codeRainHelp": "Animated code rain behind the app and tray. Turn off on slower machines.",
+    "navLayout": "Navigation layout",
+    "navLayoutHelp": "Show the tabs along the top or as a side bar.",
+    "navLayoutTop": "Top bar",
+    "navLayoutSidebar": "Side bar",
     "searchLanguage": "ቋንቋዎችን ይፈልጉ...",
     "noLanguages": "ምንም ቋንቋዎች አልተገኙም",
     "sections": "የማሰናጃ ክፍሎች",
@@ -1727,5 +1735,48 @@
     "step1": "Install Tailscale from tailscale.com/download/mac and sign in to your account.",
     "step2": "Connect — this Mac gets a 100.x.y.z address visible only to your tailnet.",
     "step3": "Enable LAN access in the tray menu so HORIZON listens on 0.0.0.0, then use the Remote access tab."
+  },
+  "horizon": {
+    "title": "HORIZON",
+    "tagline": "Unified execution environment for local LLM routing, API bridges and distributed inference.",
+    "headline": "One environment. Total control of your AI.",
+    "description": "HORIZON centralizes multiple AI providers behind a single local gateway. It removes redundancy, integrates with Claude Desktop, rides out provider failures with automatic fallback, and extends inference reach over Tailscale — all from one app.",
+    "openLlm": "Open HoreLLM",
+    "openWizard": "Guided Setup",
+    "branchesTitle": "Strategy Branches & Modules",
+    "explore": "Explore module",
+    "manualTitle": "Instructions & Architecture",
+    "manual": {
+      "local": {
+        "title": "1. Local Execution & Isolation",
+        "desc": "HoreBridge runs locally on port 31416 with encrypted persistence. No API key or prompt leaves the machine except to the provider you route to."
+      },
+      "fallback": {
+        "title": "2. Resilience by Fallback",
+        "desc": "When a provider returns 429 (rate limit) or 5xx (server error), the router moves instantly to the next model in the chain without interrupting your agent or chat."
+      }
+    },
+    "branch": {
+      "bridge": {
+        "title": "HoreBRIDGES",
+        "desc": "Transparent local gateway on port 31416 mapping routes to Anthropic, Ollama and AI providers. Includes HoreAnthropic, HoreAgents and HoreAnalysis."
+      },
+      "llm": {
+        "title": "HoreLLM",
+        "desc": "Smart fallback routing with balancing by latency, intelligence, speed and cost. Test models in real time in HorePlayground."
+      },
+      "route": {
+        "title": "HoreRoute",
+        "desc": "Guided step-by-step setup with memory-card bypass, plus the HoreJSON profile injected into Claude Desktop."
+      },
+      "scale": {
+        "title": "HoreScale",
+        "desc": "Native Tailscale integration for secure remote access and a distributed inference mesh across your devices."
+      },
+      "api": {
+        "title": "HoreAPI",
+        "desc": "Unified key management with automatic rotation and a single key pool for all routes."
+      }
+    }
   }
 }
