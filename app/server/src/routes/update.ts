@@ -7,7 +7,9 @@ import { getAppVersion } from '../lib/app-version.js';
 
 const execFileAsync = promisify(nodeExecFile);
 
-const REPOSITORY = 'tashfeenahmed/freellmapi';
+const REPOSITORY = 'Horevicht/HORIZON';
+// HORIZON's default branch is `monorepo` (the app subtree lives in app/).
+const DEFAULT_BRANCH = 'monorepo';
 const RELEASES_URL = `https://github.com/${REPOSITORY}/releases`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 /**
@@ -376,7 +378,7 @@ export function createUpdateRouter(options: UpdateRouterOptions = {}): Router {
   function githubHeaders(accept: string): Record<string, string> {
     return {
       Accept: accept,
-      'User-Agent': 'freellmapi-update-checker',
+      'User-Agent': 'horizon-update-checker',
       'X-GitHub-Api-Version': '2022-11-28',
       ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
     };
@@ -431,7 +433,7 @@ export function createUpdateRouter(options: UpdateRouterOptions = {}): Router {
     // untagged commits on main have nothing to install, and offering them
     // produced an "Update available" that did nothing when acted on.
     const releaseOnly = currentIdentity.installation === 'desktop' || currentIdentity.installation === 'docker';
-    let compareTarget = 'main';
+    let compareTarget = DEFAULT_BRANCH;
     if (releaseOnly) {
       try {
         compareTarget = (await latestRelease(force)).tagName;
@@ -455,10 +457,10 @@ export function createUpdateRouter(options: UpdateRouterOptions = {}): Router {
       if (releaseOnly) {
         throw new Error(`GitHub compare request returned HTTP ${response.status}`);
       }
-      const atomResponse = await fetchImpl(`https://github.com/${REPOSITORY}/commits/main.atom`, {
+      const atomResponse = await fetchImpl(`https://github.com/${REPOSITORY}/commits/${DEFAULT_BRANCH}.atom`, {
         headers: {
           Accept: 'application/atom+xml',
-          'User-Agent': 'freellmapi-update-checker',
+          'User-Agent': 'horizon-update-checker',
         },
         signal: AbortSignal.timeout(10_000),
       });

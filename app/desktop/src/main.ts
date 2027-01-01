@@ -27,7 +27,9 @@ const DEFAULT_PORT = 31415;
 // Lean posture: one instance, menu-bar only. GPU stays ON — vibrancy
 // (the popover/dashboard glass) needs GPU compositing; with hardware
 // acceleration disabled, transparent windows render an opaque white.
-app.setName('HoreBRIDGES');
+app.setName('HORIZON');
+// userData stays on the historical HoreBRIDGES folder: freeapi.db,
+// .encryption-key, HoreRoute.json and config.json all live there.
 app.setPath('userData', path.join(app.getPath('appData'), 'HoreBRIDGES'));
 
 if (!app.requestSingleInstanceLock()) {

@@ -86,7 +86,16 @@ export function startBridge(): void {
   const proc = spawn(pythonBin(), [script, profile], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   child = proc;
   state = 'starting';
-  proc.stdout?.on('data', (d) => process.stdout.write(`[bridge] ${d}`));
+  // Tee the bridge's own stdout (HoreBridge lines) to <userData>/logs/bridge.log
+  // so the HoreRoute tab can show the entry log without parsing the app log.
+  const bridgeLog = path.join(app.getPath('userData'), 'logs', 'bridge.log');
+  proc.stdout?.on('data', (d) => {
+    process.stdout.write(`[bridge] ${d}`);
+    try {
+      fs.mkdirSync(path.dirname(bridgeLog), { recursive: true });
+      fs.appendFileSync(bridgeLog, Buffer.isBuffer(d) ? d : Buffer.from(String(d)));
+    } catch { /* logging must never take the bridge down */ }
+  });
   proc.stderr?.on('data', (d) => process.stderr.write(`[bridge] ${d}`));
   proc.on('exit', (code) => {
     if (child === proc) child = null;

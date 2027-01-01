@@ -27,7 +27,7 @@ function isNetworkError(message: string): boolean {
 }
 
 const DOCKER_COMMAND = 'docker compose pull && docker compose up -d'
-const SOURCE_COMMAND = 'git fetch https://github.com/tashfeenahmed/freellmapi.git main && git merge --ff-only FETCH_HEAD && npm ci && npm run build'
+const SOURCE_COMMAND = 'git fetch https://github.com/Horevicht/HORIZON.git monorepo && git merge --ff-only FETCH_HEAD && npm ci && npm run build -w app'
 
 /**
  * The one place updates live: opened from the ⋯ menu or the update pill.
@@ -140,7 +140,7 @@ function UpdatesContent() {
   // The server setting wins over the switch, so the switch cannot change anything.
   const checksOff = result?.status === 'disabled'
   const version = shellVersion ?? result?.version ?? serverVersion
-  const subtitle = version ? `HoreLLM v${version}` : result?.localSha ? `HoreLLM ${result.localSha}` : 'HoreLLM'
+  const subtitle = version ? `HORIZON v${version}` : result?.localSha ? `HORIZON ${result.localSha}` : 'HORIZON'
   const releaseNotes = (
     <a href={RELEASES_URL} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-0.5 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
       {t('updates.releaseNotes')}
