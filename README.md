@@ -64,4 +64,6 @@ npm run dev
 ---
 
 ## 🛡️ Licença
-Distribuído sob a licença MIT. Veja `LICENSE` para mais detalhes.
+Copyright © 2026 Horevicht. Todos os direitos reservados.
+
+Distribuído sob a **PolyForm Noncommercial License 1.0.0** — uso pessoal, educacional e de pesquisa é permitido; uso comercial não. Veja [`LICENSE`](LICENSE) para os termos completos. O código em `app/` deriva de fork do HoreLLM sob licença MIT (veja `app/LICENSE` do upstream).
