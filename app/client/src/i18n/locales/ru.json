@@ -1592,7 +1592,8 @@
     "colLabel": "Slot",
     "colRoute": "Rota",
     "colTier": "Nível",
-    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416."
+    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416.",
+    "tabBridge": "HoreBridge"
   },
   "horeanthropic": {
     "title": "HoreAnthropic",
@@ -1607,7 +1608,9 @@
   },
   "horeconfig": {
     "title": "HoreConfig",
-    "description": "General app settings: language, theme, model listing, date injection and compression."
+    "description": "General app settings: language, theme, model listing, date injection and compression.",
+    "tabGeneral": "General",
+    "otaHint": "Checks for a new HORIZON release on GitHub and installs it (OTA)."
   },
   "horeroute": {
     "title": "HoreRoute",
@@ -1625,7 +1628,23 @@
     "logEmpty": "Sem eventos ainda — o bridge escreve o log quando o app sobe.",
     "profileTitle": "Perfil do Claude Desktop (HoreRoute.json)",
     "saveProfile": "Salvar perfil",
-    "profileSaved": "Perfil salvo."
+    "profileSaved": "Perfil salvo.",
+    "openPlayground": "Open the Playground →",
+    "classicTitle": "HoreRoute Classic",
+    "classicSubtitle": "The old HoreClaude repository (github.com/Horevicht/HoreClaude) is now this tab: same routes, same context budgets, same import guide.",
+    "classicWhen": "When to use",
+    "compactionTitle": "Context budgets (ported from HoreClaude)",
+    "compactionBody": "Before forwarding, the bridge clips the system prompt, the history and the tool list (up to 8 tools chosen by word match). This cuts what every provider is billed for.",
+    "compactionRoute": "Route",
+    "compactionSystem": "System (chars)",
+    "compactionMessages": "History (chars)",
+    "compactionTotal": "Total body (chars)",
+    "guideTitle": "Import the profile in Claude Desktop",
+    "guide1": "Open Claude Desktop → Developer → Configure Third-Party Inference (enable Developer mode under Help → Troubleshooting if the menu is hidden).",
+    "guide2": "Click the configuration selector (top-right) → Import configuration…",
+    "guide3": "Choose the HoreRoute.json downloaded here (or apply the edited profile directly).",
+    "guide4": "Apply Changes → Relaunch now, open a new conversation and pick HoreAUTO.",
+    "guideNote": "HoreBridge now runs inside HORIZON (port 31416 — the old 31415 legacy port is not needed anymore)."
   },
   "horememory": {
     "title": "HoreMemoryCard",

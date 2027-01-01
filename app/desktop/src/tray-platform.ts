@@ -26,6 +26,8 @@ export interface TrayPlatform {
 
 export function trayPlatform(platform: NodeJS.Platform): TrayPlatform {
   if (platform === 'darwin') {
+    // HORIZON bridge silhouette in the menu-bar template (tinted for light and
+    // dark), replacing the upstream FreeLLMAPI ring.
     return { iconFile: 'trayTemplate.png', templateImage: true, leftClick: 'popover', menu: 'popup' };
   }
   if (platform === 'win32') {

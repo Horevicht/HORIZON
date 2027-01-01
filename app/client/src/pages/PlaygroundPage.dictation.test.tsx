@@ -8,6 +8,7 @@ import en from '@/i18n/locales/en.json'
 import { toast } from '@/lib/toast'
 import type { TranscriptionModelRow } from '@/lib/transcription'
 import PlaygroundPage from './PlaygroundPage'
+import { MemoryRouter } from 'react-router-dom'
 
 const provider: TranscriptionModelRow = {
   id: 1, platform: 'groq', modelId: 'whisper', displayName: 'Whisper',
@@ -52,7 +53,7 @@ async function openPlayground(platform: string | undefined, models?: Transcripti
   if (models) client.setQueryData(['media'], { models })
   await act(async () => root.render(
     <QueryClientProvider client={client}>
-      <I18nProvider initialLocale="en"><PlaygroundPage /></I18nProvider>
+      <I18nProvider initialLocale="en"><MemoryRouter><PlaygroundPage /></MemoryRouter></I18nProvider>
     </QueryClientProvider>,
   ))
   const mic = container.querySelector<HTMLButtonElement>('button[aria-label="Dictate"]')!

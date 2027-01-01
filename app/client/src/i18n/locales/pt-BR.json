@@ -1592,7 +1592,8 @@
     "colLabel": "Slot",
     "colRoute": "Rota",
     "colTier": "Nível",
-    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416."
+    "note": "O bridge (HoreBridge) roda como subprocesso supervisionado pelo HORIZON; o estado vivo fica em /health e /ready na porta 31416.",
+    "tabBridge": "HoreBridge"
   },
   "horeanthropic": {
     "title": "HoreAnthropic",
@@ -1607,7 +1608,9 @@
   },
   "horeconfig": {
     "title": "HoreConfig",
-    "description": "Configurações gerais do app: idioma, tema, listagem de modelos, injeção de data e compressão."
+    "description": "Configurações gerais do app: idioma, tema, listagem de modelos, injeção de data e compressão.",
+    "tabGeneral": "Geral",
+    "otaHint": "Procura uma nova versão do HORIZON no GitHub e instala (OTA)."
   },
   "horeroute": {
     "title": "HoreRoute",
@@ -1625,7 +1628,23 @@
     "logEmpty": "Sem eventos ainda — o bridge escreve o log quando o app sobe.",
     "profileTitle": "Perfil do Claude Desktop (HoreRoute.json)",
     "saveProfile": "Salvar perfil",
-    "profileSaved": "Perfil salvo."
+    "profileSaved": "Perfil salvo.",
+    "openPlayground": "Abrir o Playground →",
+    "classicTitle": "HoreRoute Clássico",
+    "classicSubtitle": "O repositório antigo do HoreClaude (github.com/Horevicht/HoreClaude) agora é esta aba: mesmas rotas, mesmos orçamentos de contexto, mesmo guia de importação.",
+    "classicWhen": "Quando usar",
+    "compactionTitle": "Orçamentos de contexto (portados do HoreClaude)",
+    "compactionBody": "Antes de encaminhar, o bridge enxuga o sistema, o histórico e a lista de ferramentas (até 8, escolhidas por coincidência de palavras). Isso corta o que cada provedor cobra.",
+    "compactionRoute": "Rota",
+    "compactionSystem": "Sistema (caracteres)",
+    "compactionMessages": "Histórico (caracteres)",
+    "compactionTotal": "Corpo total (caracteres)",
+    "guideTitle": "Importar o perfil no Claude Desktop",
+    "guide1": "Abra o Claude Desktop → Developer → Configure Third-Party Inference (ativar Developer mode em Help → Troubleshooting se o menu estiver oculto).",
+    "guide2": "Clique no seletor de configurações (canto superior direito) → Import configuration…",
+    "guide3": "Escolha o HoreRoute.json baixado aqui (ou aplique o perfil editado direto).",
+    "guide4": "Apply Changes → Relaunch now, abra uma nova conversa e escolha HoreAUTO.",
+    "guideNote": "O HoreBridge agora roda dentro do HORIZON (porta 31416 — a antiga porta 31415 legada não é mais necessária)."
   },
   "horememory": {
     "title": "HoreMemoryCard",

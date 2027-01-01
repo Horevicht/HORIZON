@@ -7,6 +7,7 @@ import { I18nProvider } from '@/i18n'
 import en from '@/i18n/locales/en.json'
 import { REASONING_KEY } from '@/lib/playground-reasoning'
 import PlaygroundPage from './PlaygroundPage'
+import { MemoryRouter } from 'react-router-dom'
 
 // The outgoing /v1/chat/completions body is the contract (#2028): reasoning
 // fields only for a model the server says honors them, and nothing at all
@@ -70,7 +71,7 @@ async function renderPlayground(model: string, prefs?: unknown) {
   if (prefs !== undefined) localStorage.setItem(REASONING_KEY, JSON.stringify(prefs))
   await act(async () => root.render(
     <QueryClientProvider client={client}>
-      <I18nProvider initialLocale="en"><PlaygroundPage /></I18nProvider>
+      <I18nProvider initialLocale="en"><MemoryRouter><PlaygroundPage /></MemoryRouter></I18nProvider>
     </QueryClientProvider>,
   ))
 }

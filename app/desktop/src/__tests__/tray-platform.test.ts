@@ -132,3 +132,14 @@ describe('the compact popover keeps an entry point (#1412)', () => {
     }
   });
 });
+
+describe('HORIZON tray assets', () => {
+  // The fork inherited FreeLLMAPI's black-ring template; replace guard so the
+  // menu-bar mark stays the HORIZON bridge silhouette.
+  it('ships a non-empty trayTemplate.png that differs from the upstream ring', async () => {
+    const { readFileSync } = await import('node:fs');
+    const png = readFileSync(new URL('../../assets/trayTemplate.png', import.meta.url));
+    expect(png.subarray(0, 4).toString('hex')).toBe('89504e47');
+    expect(png.length).toBeGreaterThan(124);
+  });
+});

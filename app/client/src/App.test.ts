@@ -28,11 +28,23 @@ describe('app shell heights', () => {
     // Dropping min-h-0/flex-1 anywhere between the shell and the page lets
     // the content size its ancestors again, which is the original bug by
     // another route.
-    expect(app).toContain("'flex min-h-0 flex-1 flex-col'")
+    // The padded <main> still has an explicit width (mx-auto w-full max-w-6xl)
+    // and the full-bleed <main> is the definite-height column (with its own
+    // scroll now that the Playground lives under /models/*).
+    expect(app).toContain("'flex min-h-0 flex-1 flex-col overflow-y-auto'")
+    expect(app).toContain("'mx-auto w-full max-w-6xl px-6 py-8'")
+    // Playground now wraps its three columns in a column root (tabs strip +
+    // full-height row), so the definite-height row class is the nested one.
     expect(playground).toContain('flex min-h-0 flex-1 overflow-hidden')
+    expect(playground).toContain('flex min-h-0 flex-1 flex-col overflow-hidden')
   })
 
-  it('keeps /playground in the full-bleed set', () => {
-    expect(app).toMatch(/FULL_BLEED_ROUTES = new Set\(\[[^\]]*'\/playground'[^\]]*\]\)/)
+  it('keeps the Playground in the full-bleed set (now a HoreLLM sub-tab)', () => {
+    // The Playground moved from /playground to /models/chat/playground when the
+    // tabs were reorganised; isPlaygroundPath must still detect it (and the
+    // legacy /playground alias), and the shell must still use it.
+    expect(app).toContain("pathname === '/models/chat/playground'")
+    expect(app).toContain("pathname === '/playground'")
+    expect(app).toMatch(/fullBleed \? 'h-dvh overflow-hidden' : 'min-h-screen'/)
   })
 })

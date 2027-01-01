@@ -9,6 +9,7 @@ import en from '@/i18n/locales/en.json'
 import { resetAttachmentCaches } from '@/lib/playground-attachments'
 import { writeActiveConversationId } from '@/lib/playground-conversations'
 import PlaygroundPage from './PlaygroundPage'
+import { MemoryRouter } from 'react-router-dom'
 
 const REF = `attachment:${'a'.repeat(64)}`
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } })
@@ -66,7 +67,7 @@ afterEach(() => { act(() => root.unmount()); container.remove(); client.clear();
 const settle = (ms = 40) => act(async () => { await wait(ms) })
 async function mount(id: number | null) {
   writeActiveConversationId(id)
-  await act(async () => root.render(<QueryClientProvider client={client}><I18nProvider initialLocale="en"><PlaygroundPage /></I18nProvider></QueryClientProvider>))
+  await act(async () => root.render(<QueryClientProvider client={client}><I18nProvider initialLocale="en"><MemoryRouter><PlaygroundPage /></MemoryRouter></I18nProvider></QueryClientProvider>))
 }
 async function send(text: string, ms = 60) {
   const input = container.querySelector<HTMLTextAreaElement>('[data-testid="liquid-composer"] textarea')!

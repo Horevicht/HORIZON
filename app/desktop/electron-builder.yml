@@ -22,7 +22,7 @@ publish:
 asar: true
 # Linux chrome-sandbox must be mode 4755 (setuid) in the .deb; otherwise
 # Electron aborts at launch (#1229). Path is relative to desktop/.
-afterPack: ./scripts/after-pack-linux-sandbox.mjs
+afterPack: ./scripts/after-pack.js
 afterSign: ./scripts/after-sign-notarize.mjs
 asarUnpack:
   - "**/node_modules/@img/**"

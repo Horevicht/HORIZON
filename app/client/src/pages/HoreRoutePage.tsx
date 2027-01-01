@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Save, RefreshCw, CheckCircle2, XCircle } from 'lucide-react'
+import { Save, RefreshCw, CheckCircle2, XCircle, Info } from 'lucide-react'
 import { PageHeader } from '@/components/page-header'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -46,6 +46,99 @@ function KindBadge({ kind, status }: { kind: LogLine['kind']; status?: number })
   }
   if (kind === 'request') return <Badge variant="outline">→</Badge>
   return <Badge variant="outline">info</Badge>
+}
+
+// HoreRoute Clássico — o que o repositório antigo (Horevicht/HoreClaude)
+// ensinava como configuração: as rotas e orçamentos de contexto que o gateway
+// aplica, e o guia de importação do perfil no Claude Desktop. O instalador
+// .pkg e o configurador de terminal daquele repo não existem mais aqui: o
+// HoreBridge já sobe com o app e grava o perfil sozinho.
+const CLASSIC_ROUTES = [
+  { slot: 'HoreAUTO', claude: 'claude-haiku-5-5', route: 'auto', tier: 'haiku', note: 'primeiro teste e seleção automática' },
+  { slot: 'HoreAMD', claude: 'claude-opus-5-6', route: 'auto:amd', tier: 'opus', note: 'quando a rota AMD estiver disponível' },
+  { slot: 'HoreNVIDIA', claude: 'claude-sonnet-4-6', route: 'auto:nvidia', tier: 'sonnet', note: 'quando a rota NVIDIA estiver disponível' },
+  { slot: 'HoreOLLAMA', claude: 'claude-3-5-haiku-20241022', route: 'gemma4:12b', tier: 'ollama', note: 'Ollama local ou no HoreBox' },
+] as const
+
+const CONTEXT_BUDGETS = [
+  { route: 'Ollama (HoreOLLAMA)', system: '14.000', messages: '24.000', total: '52.000' },
+  { route: 'FreeLLM / HORIZON (amda, nvidia, auto)', system: '36.000', messages: '24.000', total: '90.000' },
+] as const
+
+function HoreRouteClassic() {
+  const { t } = useI18n()
+  return (
+    <section className="mt-10 space-y-4">
+      <div>
+        <h2 className="text-base font-semibold">{t('horeroute.classicTitle')}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t('horeroute.classicSubtitle')}</p>
+      </div>
+
+      <div className="overflow-x-auto rounded-lg border">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b text-left text-muted-foreground">
+              <th className="p-2">{t('horebridges.colLabel')}</th>
+              <th className="p-2">{t('horebridges.colModel')}</th>
+              <th className="p-2">{t('horebridges.colRoute')}</th>
+              <th className="p-2">{t('horebridges.colTier')}</th>
+              <th className="p-2">{t('horeroute.classicWhen')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CLASSIC_ROUTES.map(r => (
+              <tr key={r.slot} className="border-b last:border-0">
+                <td className="p-2 font-medium">{r.slot}</td>
+                <td className="p-2 font-mono text-xs">{r.claude}</td>
+                <td className="p-2 font-mono text-xs">{r.route}</td>
+                <td className="p-2">{r.tier}</td>
+                <td className="p-2 text-xs text-muted-foreground">{r.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="rounded-lg border p-4">
+        <h3 className="text-sm font-medium">{t('horeroute.compactionTitle')}</h3>
+        <p className="mt-1 text-xs text-muted-foreground">{t('horeroute.compactionBody')}</p>
+        <table className="mt-3 w-full text-xs">
+          <thead>
+            <tr className="border-b text-left text-muted-foreground">
+              <th className="p-1.5">{t('horeroute.compactionRoute')}</th>
+              <th className="p-1.5">{t('horeroute.compactionSystem')}</th>
+              <th className="p-1.5">{t('horeroute.compactionMessages')}</th>
+              <th className="p-1.5">{t('horeroute.compactionTotal')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CONTEXT_BUDGETS.map(b => (
+              <tr key={b.route} className="border-b last:border-0">
+                <td className="p-1.5">{b.route}</td>
+                <td className="p-1.5 font-mono">{b.system}</td>
+                <td className="p-1.5 font-mono">{b.messages}</td>
+                <td className="p-1.5 font-mono">{b.total}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="rounded-lg border p-4">
+        <h3 className="flex items-center gap-1.5 text-sm font-medium">
+          <Info className="size-3.5" />
+          {t('horeroute.guideTitle')}
+        </h3>
+        <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-xs text-muted-foreground">
+          <li>{t('horeroute.guide1')}</li>
+          <li>{t('horeroute.guide2')}</li>
+          <li>{t('horeroute.guide3')}</li>
+          <li>{t('horeroute.guide4')}</li>
+        </ol>
+        <p className="mt-3 text-xs text-muted-foreground">{t('horeroute.guideNote')}</p>
+      </div>
+    </section>
+  )
 }
 
 export default function HoreRoutePage() {
@@ -200,6 +293,8 @@ export default function HoreRoutePage() {
           </>
         )}
       </div>
+
+      <HoreRouteClassic />
     </div>
   )
 }

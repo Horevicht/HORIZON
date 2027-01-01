@@ -126,10 +126,14 @@ export function CommandPalette() {
       { id: 'p-decision', group: 'pages', label: t('decision.tab'), keywords: 'models decision classify choice yes no score clef mercury', icon: Scale, run: go('/models/decision') },
       { id: 'p-search', group: 'pages', label: t('search.tab'), keywords: 'models search web tavily exa firecrawl linkup parallel keenable', icon: Globe, run: go('/models/search') },
       { id: 'p-fusion', group: 'pages', label: t('models.fusionTab'), keywords: 'models fusion synthesis panel judge', icon: Zap, run: go('/models/fusion') },
-      { id: 'p-playground', group: 'pages', label: t('nav.playground'), keywords: 'playground test chat try', icon: SquareTerminal, run: go('/playground') },
+      { id: 'p-playground', group: 'pages', label: t('nav.playground'), keywords: 'playground test chat try', icon: SquareTerminal, run: go('/models/chat/playground') },
       { id: 'p-keys', group: 'pages', label: t('nav.keys'), keywords: 'keys providers api tokens', icon: KeyRound, run: go('/keys') },
-      { id: 'p-agents', group: 'pages', label: t('nav.agents'), keywords: 'agents claude codex cline ollama gemini', icon: Bot, run: go('/agents') },
-      { id: 'p-analytics', group: 'pages', label: t('nav.analytics'), keywords: 'analytics usage stats savings latency', icon: ChartColumn, run: go('/analytics') },
+      { id: 'p-bridges', group: 'pages', label: t('nav.horebridges'), keywords: 'bridge claude desktop horeroute gateway', icon: Bot, run: go('/horebridges') },
+      { id: 'p-agents', group: 'pages', label: t('nav.agents'), keywords: 'agents claude codex cline ollama gemini', icon: Bot, run: go('/horebridges?tab=agents') },
+      { id: 'p-analytics', group: 'pages', label: t('nav.analytics'), keywords: 'analytics usage stats savings latency', icon: ChartColumn, run: go('/horebridges?tab=analytics') },
+      { id: 'p-config', group: 'pages', label: t('nav.horeconfig'), keywords: 'config settings ota memory card route', icon: KeyRound, run: go('/horeconfig') },
+      { id: 'p-route', group: 'pages', label: t('nav.horeroute'), keywords: 'route bridge gateway profile', icon: Bot, run: go('/horeconfig?tab=route') },
+      { id: 'p-memory', group: 'pages', label: t('nav.horememory'), keywords: 'memory card backup restore export import', icon: KeyRound, run: go('/horeconfig?tab=memory') },
       { id: 'p-premium', group: 'pages', label: t('nav.premium'), keywords: 'premium catalog license subscription', icon: Sparkles, run: go('/premium') },
     ]
     const actions: Command[] = [

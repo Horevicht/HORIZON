@@ -469,6 +469,15 @@ export default function FallbackPage() {
         divider={false}
         actions={<ModelsTabs />}
       />
+      {/* The Playground is a sub-tab of HoreLLM, not a top-level tab anymore. */}
+      <div className="-mt-2 mb-6">
+        <Link
+          to="/models/chat/playground"
+          className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+        >
+          {t('horeroute.openPlayground')}
+        </Link>
+      </div>
 
       <div className="space-y-6">
         {/* First-run checklist: hides itself once the install has keys + a request */}

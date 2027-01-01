@@ -8,6 +8,7 @@ import en from '@/i18n/locales/en.json'
 import { resetAttachmentCaches } from '@/lib/playground-attachments'
 import { writeActiveConversationId } from '@/lib/playground-conversations'
 import PlaygroundPage from './PlaygroundPage'
+import { MemoryRouter } from 'react-router-dom'
 
 // The server deletes an image with the last chat that uses it. A page that
 // still shows the image must send it again, to the model and in the save.
@@ -79,7 +80,7 @@ async function openChat() {
   writeActiveConversationId(7)
   await act(async () => root.render(
     <QueryClientProvider client={client}>
-      <I18nProvider initialLocale="en"><PlaygroundPage /></I18nProvider>
+      <I18nProvider initialLocale="en"><MemoryRouter><PlaygroundPage /></MemoryRouter></I18nProvider>
     </QueryClientProvider>,
   ))
   await vi.waitFor(() => expect(container.textContent).toContain('Look'))

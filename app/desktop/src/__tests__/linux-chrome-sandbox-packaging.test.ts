@@ -14,7 +14,8 @@ const yaml = createRequire(import.meta.url)('js-yaml');
 const here = dirname(fileURLToPath(import.meta.url));
 const desktopRoot = resolve(here, '../..');
 const builderConfigPath = join(desktopRoot, 'electron-builder.yml');
-const afterPackRel = './scripts/after-pack-linux-sandbox.mjs';
+// afterPack now chains both platform hooks: linux sandbox + macOS helpers.
+const afterPackRel = './scripts/after-pack.js';
 const afterPackPath = resolve(desktopRoot, afterPackRel);
 
 describe('linux chrome-sandbox packaging (#1229)', () => {

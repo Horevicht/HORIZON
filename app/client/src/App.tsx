@@ -20,7 +20,7 @@ import { openCommandPalette } from '@/components/command-palette-state'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { SettingsDialog } from '@/components/settings-dialog'
 import { UpdatesDialog } from '@/components/updates-dialog'
-import { OPEN_UPDATES_EVENT, openUpdates } from '@/lib/updates'
+import { OPEN_UPDATES_EVENT } from '@/lib/updates'
 import { Toaster } from '@/components/toaster'
 import { UpdateReminder } from '@/components/update-reminder'
 import { NewBuildPrompt } from '@/components/new-build-prompt'
@@ -37,10 +37,7 @@ const KeysPage = lazy(() => import('@/pages/KeysPage'))
 const PlaygroundPage = lazy(() => import('@/pages/PlaygroundPage'))
 const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
 const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
-const HoreAnthropicPage = lazy(() => import('@/pages/HoreAnthropicPage'))
 const HoreConfigPage = lazy(() => import('@/pages/HoreConfigPage'))
-const HoreRoutePage = lazy(() => import('@/pages/HoreRoutePage'))
-const HoreMemoryCardPage = lazy(() => import('@/pages/HoreMemoryCardPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
 const EmbeddingsPage = lazy(() => import('@/pages/EmbeddingsPage'))
@@ -51,10 +48,8 @@ const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const DecisionPage = lazy(() => import('@/pages/DecisionPage'))
 const MediaDetailPage = lazy(() => import('@/pages/MediaDetailPage'))
 const EmbeddingDetailPage = lazy(() => import('@/pages/EmbeddingDetailPage'))
-const AnalyticsPage = lazy(() => import('@/pages/AnalyticsPage'))
 const LogsPage = lazy(() => import('@/pages/LogsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
-const AgentsPage = lazy(() => import('@/pages/AgentsPage'))
 const ConnectAgentPage = lazy(() => import('@/pages/ConnectAgentPage'))
 
 // Every failed mutation surfaces as an error toast, so no action fails
@@ -79,17 +74,10 @@ const queryClient = new QueryClient({
 })
 
 const navItems = [
-  { to: '/models', labelKey: 'nav.models' },
-  { to: '/horeroute', labelKey: 'nav.horeroute' },
-  { to: '/playground', labelKey: 'nav.playground' },
-  { to: '/keys', labelKey: 'nav.keys' },
-  { to: '/agents', labelKey: 'nav.agents' },
-  { to: '/horeanthropic', labelKey: 'nav.horeanthropic' },
-  { to: '/analytics', labelKey: 'nav.analytics' },
-  { to: '/horeconfig', labelKey: 'nav.horeconfig' },
-  { to: '/horeota', labelKey: 'nav.horeota' },
   { to: '/horebridges', labelKey: 'nav.horebridges' },
-  { to: '/horememory', labelKey: 'nav.horememory' },
+  { to: '/models', labelKey: 'nav.models' },
+  { to: '/keys', labelKey: 'nav.keys' },
+  { to: '/horeconfig', labelKey: 'nav.horeconfig' },
 ]
 
 // The modality pages behind "Models"; surfaced in the nav dropdown and
@@ -106,13 +94,6 @@ const modelItems = [
   { to: '/models/fusion', labelKey: 'models.fusionTab' },
 ]
 
-// The pages that hang off "Analytics". Logs is reachable only from here — it is
-// deliberately kept out of navItems so the top bar does not grow a seventh entry.
-const analyticsItems = [
-  { to: '/analytics', labelKey: 'nav.analytics' },
-  { to: '/logs', labelKey: 'nav.logs' },
-]
-
 // Nav entries rendered as a split control: the label still navigates, and a
 // chevron (desktop) / submenu (mobile) reveals the pages behind it. Keyed by the
 // nav entry's `to` so both branches below stay one lookup, not two hardcoded
@@ -125,11 +106,6 @@ const navMenus: Record<
     ariaKey: 'nav.modelsMenu',
     items: modelItems,
     isActive: (pathname) => pathname.startsWith('/models'),
-  },
-  '/analytics': {
-    ariaKey: 'nav.analyticsMenu',
-    items: analyticsItems,
-    isActive: (pathname) => pathname.startsWith('/analytics') || pathname.startsWith('/logs'),
   },
 }
 
@@ -453,7 +429,12 @@ function PageBoundary({ children }: { children: ReactNode }) {
 // padded column. Only the Playground so far: its three columns run edge to edge
 // and the transcript scrolls inside its own pane, so the page must be exactly
 // as tall as what is left under the navbar — not a centred card with margins.
-const FULL_BLEED_ROUTES = new Set(['/playground'])
+// It now lives inside HoreLLM as a sub-tab (/models/chat/playground), and the
+// segment matches every modality page too: with a definite viewport height the
+// document never scrolls, so the padded container itself scrolls instead.
+function isPlaygroundPath(pathname: string): boolean {
+  return pathname === '/playground' || pathname === '/models/chat/playground' || pathname.startsWith('/models/')
+}
 
 // The shell's content container. A full-bleed route drops the max-width and the
 // padding and becomes a flex child that fills the rest of the screen; every
@@ -472,9 +453,9 @@ const FULL_BLEED_ROUTES = new Set(['/playground'])
 // first paint, and `mx-auto` goes back to only centring it.
 function PageContainer({ children }: { children: ReactNode }) {
   const location = useLocation()
-  const fullBleed = FULL_BLEED_ROUTES.has(location.pathname)
+  const fullBleed = isPlaygroundPath(location.pathname)
   return (
-    <main className={fullBleed ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto w-full max-w-6xl px-6 py-8'}>
+    <main className={fullBleed ? 'flex min-h-0 flex-1 flex-col overflow-y-auto' : 'mx-auto w-full max-w-6xl px-6 py-8'}>
       {children}
     </main>
   )
@@ -487,23 +468,12 @@ function PageContainer({ children }: { children: ReactNode }) {
 // rather than the one pane (the Playground transcript) that means to.
 function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation()
-  const fullBleed = FULL_BLEED_ROUTES.has(location.pathname)
+  const fullBleed = isPlaygroundPath(location.pathname)
   return (
     <div className={`flex flex-col ${fullBleed ? 'h-dvh overflow-hidden' : 'min-h-screen'} ${isMacDesktop ? 'desktop-backdrop' : 'bg-background'}`}>
       {children}
     </div>
   )
-}
-
-// HoreOTA tab: opens the Updates dialog (same event the pill uses) and returns.
-function HoreOtaRoute() {
-  const navigate = useNavigate()
-  useEffect(() => {
-    openUpdates()
-    navigate('/models', { replace: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-  return null
 }
 
 function App() {
@@ -539,20 +509,21 @@ function App() {
                       <Route path="/models/transcription/:id" element={<MediaDetailPage modality="transcription" />} />
                       <Route path="/models/search" element={<SearchPage />} />
                       <Route path="/models/decision" element={<DecisionPage />} />
-                      <Route path="/playground" element={<PlaygroundPage />} />
+                      <Route path="/models/chat/playground" element={<PlaygroundPage />} />
+                      <Route path="/playground" element={<Navigate to="/models/chat/playground" replace />} />
                       <Route path="/keys" element={<KeysPage />} />
-                      <Route path="/agents" element={<AgentsPage />} />
+                      <Route path="/agents" element={<Navigate to="/horebridges?tab=agents" replace />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
-                      <Route path="/horeroute" element={<HoreRoutePage />} />
-                      <Route path="/horememory" element={<HoreMemoryCardPage />} />
+                      <Route path="/horeroute" element={<Navigate to="/horeconfig?tab=route" replace />} />
+                      <Route path="/horememory" element={<Navigate to="/horeconfig?tab=memory" replace />} />
                       <Route path="/horeconfig" element={<HoreConfigPage />} />
-                      <Route path="/horeota" element={<HoreOtaRoute />} />
+                      <Route path="/horeota" element={<Navigate to="/horeconfig?tab=ota" replace />} />
                       <Route path="/horebridges" element={<HoreBridgesPage />} />
-                      <Route path="/horeanthropic" element={<HoreAnthropicPage />} />
-                      <Route path="/fallback" element={<Navigate to="/horeroute" replace />} />
-                      <Route path="/analytics" element={<AnalyticsPage />} />
+                      <Route path="/horeanthropic" element={<Navigate to="/horebridges?tab=anthropic" replace />} />
+                      <Route path="/fallback" element={<Navigate to="/horeconfig?tab=route" replace />} />
+                      <Route path="/analytics" element={<Navigate to="/horebridges?tab=analytics" replace />} />
                       <Route path="/logs" element={<LogsPage />} />
-                      <Route path="/test" element={<Navigate to="/playground" replace />} />
+                      <Route path="/test" element={<Navigate to="/models/chat/playground" replace />} />
                       <Route path="/health" element={<Navigate to="/keys" replace />} />
                       <Route path="*" element={<NotFoundPage />} />
                     </Routes>

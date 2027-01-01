@@ -7,6 +7,7 @@ import { buildModelOptions } from '@/lib/model-groups'
 import type { Chain } from '@/components/chain-manager'
 import { Markdown } from '@/components/markdown'
 import { ArtifactHostContext } from '@/lib/artifact-host'
+import { ModelsTabs } from '@/components/models-tabs'
 import { ArtifactPanel, ARTIFACT_PANEL_TRANSITION_MS } from '@/components/playground/artifact-panel'
 import { ARTIFACT_WIDTH_STORAGE_KEY, clampArtifactWidth, readArtifactWidth } from '@/lib/artifact-panel-size'
 import { extractArtifacts, type Artifact, type ArtifactKind } from '@/lib/artifacts'
@@ -1210,7 +1211,15 @@ export default function PlaygroundPage() {
     // behaviour are untouched by the reshuffle.
     // Every lucide icon in the three panes draws at 1.5 instead of the default
     // 2: the page is dense with small glyphs and the bold stroke read heavy.
-    <div className="flex min-h-0 flex-1 overflow-hidden [&_svg]:stroke-[1.5]">
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden [&_svg]:stroke-[1.5]">
+      {/* HoreLLM sub-tabs: the modality pages and the Playground share this
+          route segment, so the tabs strip lives here and the Playground keeps
+          the full height below it. */}
+      <div className="flex items-center justify-between gap-2 border-b px-4 py-2">
+        <ModelsTabs />
+        <span className="text-xs text-muted-foreground">{t('nav.playground')}</span>
+      </div>
+      <div className="flex min-h-0 flex-1 overflow-hidden">
       <ConversationSidebar
         conversations={conversations}
         activeId={conversationId}
@@ -1518,6 +1527,7 @@ export default function PlaygroundPage() {
         webSearchChain={usableEngines.map(e => e.displayName).join(' → ')}
       />
       )}
+      </div>
     </div>
   )
 }

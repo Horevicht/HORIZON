@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, http.client, http.server, hmac, json, os, pathlib, select, socket, tempfile, threading, time, urllib.parse, uuid
+import argparse, http.client, http.server, hmac, json, os, pathlib, re, select, socket, tempfile, threading, time, urllib.parse, uuid
 PORT = int(os.environ.get("HOREROUTE_PORT", "31416"))
 _UP = os.environ.get("HOREROUTE_UPSTREAM", "http://127.0.0.1:31420")
 _UP = _UP if "://" in _UP else "http://127.0.0.1:" + _UP
@@ -36,6 +36,203 @@ class Stop(Exception):
 def need(ok, message):
     if not ok:
         raise Stop(message)
+
+LOCAL_SYSTEM_BUDGET = 14000
+LOCAL_MESSAGES_BUDGET = 24000
+LOCAL_TOTAL_BUDGET = 52000
+LOCAL_RECENT_MESSAGES = 8
+LOCAL_TOOL_LIMIT = 8
+REMOTE_SYSTEM_BUDGET = 36000
+REMOTE_MESSAGES_BUDGET = 24000
+REMOTE_TOTAL_BUDGET = 90000
+REMOTE_TOOL_LIMIT = 8
+LOCAL_CONTEXT_NOTE = (
+    '\n\n[Gateway: priorize o pedido atual e o histórico recente; '
+    'interprete frases incompletas, referências culturais e cantigas pelo contexto '
+    'antes de pedir esclarecimento; quando houver uma referência provável, mencione-a '
+    'como hipótese e confirme. Mantenha o raciocínio, mas não invente ações.]'
+)
+TOOL_INTENT = re.compile(
+    r'\b(use|usar|execute|executar|abra|abrir|edite|editar|crie|criar|envie|enviar|'
+    r'pesquise|pesquisar|busque|buscar|procure|procurar|agende|agendar|lembre|'
+    r'lembrete|calendário|calendario|email|e-mail|arquivo|pasta|navegador|site|'
+    r'planilha|código|codigo|terminal|rodar|rode|gere|gerar|salve|salvar)\b',
+    re.IGNORECASE)
+
+def message_text(message):
+    content = message.get('content') if isinstance(message, dict) else None
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = [item.get('text', '') for item in content
+                 if isinstance(item, dict) and item.get('type') == 'text'
+                 and isinstance(item.get('text'), str)]
+        return ''.join(parts)
+    return ''
+
+def clip_text(text, budget, head_ratio=.7):
+    """Clip by characters while preserving both the beginning and the tail."""
+    if not isinstance(text, str) or len(text) <= budget:
+        return text
+    head = max(1, int(budget * head_ratio))
+    tail = max(1, budget - head)
+    return (text[:head] + '\n\n[... contexto intermediário reduzido pelo gateway ...]\n\n'
+            + text[-tail:])
+
+def latest_user_text(messages):
+    if not isinstance(messages, list):
+        return ''
+    for message in reversed(messages):
+        if isinstance(message, dict) and message.get('role') == 'user':
+            return message_text(message)
+    return ''
+
+def compact_system(system, budget=LOCAL_SYSTEM_BUDGET):
+    raw = system
+    if isinstance(system, list):
+        parts = []
+        for block in system:
+            if isinstance(block, dict) and isinstance(block.get('text'), str):
+                parts.append(block['text'])
+        raw = '\n\n'.join(parts)
+    if not isinstance(raw, str):
+        return raw, False
+    if len(raw) <= budget:
+        return raw, False
+    return clip_text(raw, budget) + LOCAL_CONTEXT_NOTE, True
+
+def tool_words(tool):
+    if not isinstance(tool, dict):
+        return set()
+    text = ' '.join(str(tool.get(key, '')) for key in ('name', 'description'))
+    return {word.casefold() for word in re.findall(r'[\wÀ-ÿ]{3,}', text)}
+
+def compact_tools(obj, query, tool_limit=LOCAL_TOOL_LIMIT):
+    tools = obj.get('tools')
+    if not isinstance(tools, list) or not tools:
+        return False
+    choice = obj.get('tool_choice')
+    explicit = isinstance(choice, dict) and choice.get('type') not in (None, 'auto')
+    query_words = {word.casefold() for word in re.findall(r'[\wÀ-ÿ]{3,}', query)}
+    prior_tool_exchange = any(
+        isinstance(message, dict) and isinstance(message.get('content'), list)
+        and any(isinstance(block, dict) and block.get('type') in ('tool_use', 'tool_result')
+                for block in message['content'])
+        for message in (obj.get('messages') or []))
+    intent = bool(TOOL_INTENT.search(query)) or explicit or prior_tool_exchange
+    scored = []
+    for index, tool in enumerate(tools):
+        score = len(query_words & tool_words(tool))
+        scored.append((score, -index, tool))
+    scored.sort(reverse=True, key=lambda item: (item[0], item[1]))
+    # Ordinary prose should not pay for dozens of schemas. Keep tools when the
+    # request has an action signal, or when the client explicitly selected one.
+    if not intent:
+        obj.pop('tools', None)
+        obj.pop('tool_choice', None)
+        return True
+    selected = [item[2] for item in scored[:tool_limit]]
+    compacted = []
+    for tool in selected:
+        if not isinstance(tool, dict):
+            continue
+        item = {'name': tool.get('name', ''),
+                'description': clip_text(str(tool.get('description', '')), 700),
+                'input_schema': tool.get('input_schema', {'type': 'object'})}
+        compacted.append(item)
+    obj['tools'] = compacted
+    if not compacted:
+        obj.pop('tool_choice', None)
+    return len(compacted) != len(tools)
+
+def compact_message(message, budget):
+    if not isinstance(message, dict):
+        return message
+    result = dict(message)
+    content = result.get('content')
+    if isinstance(content, str):
+        result['content'] = clip_text(content, budget)
+    elif isinstance(content, list):
+        blocks = []
+        remaining = budget
+        for block in content:
+            if isinstance(block, dict) and isinstance(block.get('text'), str):
+                text = clip_text(block['text'], max(200, remaining))
+                block = dict(block)
+                block['text'] = text
+                remaining -= len(text)
+            blocks.append(block)
+            if remaining <= 0:
+                break
+        result['content'] = blocks
+    return result
+
+def compact_messages(obj, messages_budget=LOCAL_MESSAGES_BUDGET):
+    messages = obj.get('messages')
+    if not isinstance(messages, list):
+        return False
+    encoded = json.dumps(messages, ensure_ascii=False, separators=(',', ':'))
+    if len(encoded) <= messages_budget:
+        return False
+    recent = messages[-LOCAL_RECENT_MESSAGES:]
+    older = messages[:-LOCAL_RECENT_MESSAGES]
+    excerpts = []
+    for message in older:
+        if not isinstance(message, dict):
+            continue
+        text = clip_text(message_text(message).strip(), 900, .55)
+        if text:
+            excerpts.append(f"{message.get('role', 'unknown')}: {text}")
+    prefix = ('[Histórico anterior compactado pelo gateway; os turnos recentes '
+              'seguem preservados abaixo.]\n' + '\n'.join(excerpts)) if excerpts else ''
+    has_prefix = bool(prefix)
+    compacted = ([{'role': 'user', 'content': clip_text(prefix, 4000)}] if has_prefix else []) + recent
+    # If the latest turns alone are unusually large, discard oldest recent turns
+    # first; the current user turn is always retained.
+    while len(json.dumps(compacted, ensure_ascii=False, separators=(',', ':'))) > messages_budget and len(compacted) > 4:
+        del compacted[1 if has_prefix else 0]
+    # A single enormous current turn must not bypass the budget. Preserve its
+    # edges and keep the most recent turn as the largest item.
+    if len(json.dumps(compacted, ensure_ascii=False, separators=(',', ':'))) > messages_budget:
+        for index, message in enumerate(compacted[:-1]):
+            compacted[index] = compact_message(message, 1200)
+        compacted[-1] = compact_message(compacted[-1], 12000)
+    while len(json.dumps(compacted, ensure_ascii=False, separators=(',', ':'))) > messages_budget and len(compacted) > 1:
+        del compacted[0]
+    if len(json.dumps(compacted, ensure_ascii=False, separators=(',', ':'))) > messages_budget:
+        compacted[-1] = compact_message(compacted[-1], 4000)
+    obj['messages'] = compacted
+    return True
+
+def compact_context(obj, system_budget, messages_budget, total_budget, tool_limit):
+    messages = obj.get('messages') or []
+    system, system_changed = compact_system(obj.get('system', ''), system_budget)
+    if not isinstance(system, str) or not system.strip():
+        system = LOCAL_CONTEXT_NOTE.strip()
+        system_changed = True
+    if system_changed:
+        obj['system'] = system
+    query = latest_user_text(messages)
+    tools_changed = compact_tools(obj, query, tool_limit)
+    messages_changed = compact_messages(obj, messages_budget)
+    # A second pass uses the post-compaction latest turn and keeps the complete
+    # request under a predictable envelope for the local model.
+    encoded = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    if len(encoded) > total_budget:
+        obj['messages'] = obj.get('messages', [])[-4:]
+        if isinstance(obj.get('system'), str):
+            obj['system'] = clip_text(obj['system'], max(4000, int(system_budget * .8))) + LOCAL_CONTEXT_NOTE
+        if isinstance(obj.get('tools'), list):
+            obj['tools'] = obj['tools'][:4]
+    return system_changed or tools_changed or messages_changed
+
+def compact_local_context(obj):
+    return compact_context(obj, LOCAL_SYSTEM_BUDGET, LOCAL_MESSAGES_BUDGET,
+                            LOCAL_TOTAL_BUDGET, LOCAL_TOOL_LIMIT)
+
+def compact_remote_context(obj):
+    return compact_context(obj, REMOTE_SYSTEM_BUDGET, REMOTE_MESSAGES_BUDGET,
+                            REMOTE_TOTAL_BUDGET, REMOTE_TOOL_LIMIT)
 
 def headers_without_hop(headers):
     connection=set()
@@ -136,6 +333,13 @@ def mapped_body(data):
     if model in (LOCAL, LEGACY_LOCAL):
         obj['thinking'] = {'type': 'enabled'}
         obj.pop('output_config', None)
+        compact_local_context(obj)
+    else:
+        # HoreClaude's context budget (ported from Horevicht/HoreClaude): clip
+        # system + history + tool schemas so a Claude Desktop turn does not
+        # ship the full prompt to every provider. Both routes are compacted now;
+        # the remote budgets are wider (36k/24k/90k vs 14k/24k/52k).
+        compact_remote_context(obj)
     return model,route,label,json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()
 
 class Bridge(http.server.BaseHTTPRequestHandler):

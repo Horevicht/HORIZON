@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '@/i18n'
 import { ThemeProvider } from '@/theme'
@@ -32,7 +33,9 @@ describe('HoreConfigPage', () => {
     act(() => root.render(
       <ThemeProvider>
         <I18nProvider initialLocale="en">
-          <HoreConfigPage />
+          <MemoryRouter initialEntries={['/horeconfig']}>
+            <HoreConfigPage />
+          </MemoryRouter>
         </I18nProvider>
       </ThemeProvider>,
     ))
