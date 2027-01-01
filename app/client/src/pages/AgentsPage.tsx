@@ -1,6 +1,6 @@
 import { useRecentAgents } from './useRecentAgents'
 import { DesktopAgentsPage, desktopAgentBridge } from './DesktopAgentsPage'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { CheckCircle2, ExternalLink, Globe } from 'lucide-react'
 import { apiFetch } from '@/lib/api'
@@ -8,6 +8,8 @@ import { useI18n } from '@/i18n'
 import { PageHeader } from '@/components/page-header'
 import { CopyButton } from '@/components/copy-button'
 import { AgentIcon } from '@/components/agent-icons'
+import { AgentCompatibilitySection } from '@/components/keys/agent-compatibility-section'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -36,12 +38,48 @@ function masked(value: string): string {
   return `${value.slice(0, 8)}${'•'.repeat(12)}${value.slice(-4)}`
 }
 
+type AgentsTab = 'agents' | 'compatibility'
+
+const AGENTS_TABS: { id: AgentsTab; labelKey: string }[] = [
+  { id: 'agents', labelKey: 'agents.tabAgents' },
+  { id: 'compatibility', labelKey: 'agents.tabCompatibility' },
+]
+
 export default function AgentsPage() {
+  const { t } = useI18n()
   const bridge = desktopAgentBridge()
-  return bridge ? <DesktopAgentsPage bridge={bridge} /> : <WebAgentsPage />
+  const [tab, setTab] = useState<AgentsTab>('agents')
+  const tabs = (
+    <SegmentedControl
+      value={tab}
+      onValueChange={setTab}
+      options={AGENTS_TABS.map(tb => ({ value: tb.id, label: t(tb.labelKey) }))}
+      ariaLabel={t('agents.title')}
+      className="w-full sm:w-auto"
+    />
+  )
+  return (
+    <div>
+      {/* Born in HoreAPI, now a sub-tab here: Ollama emulation, Gemini map,
+          MCP server, URL tokens and the other agent-facing switches. */}
+      {tab === 'compatibility' ? (
+        <>
+          <PageHeader title={t('agents.title')} description={t('agents.description')} actions={tabs} />
+          <AgentCompatibilitySection />
+        </>
+      ) : bridge ? (
+        <>
+          <div className="mb-4 flex justify-end">{tabs}</div>
+          <DesktopAgentsPage bridge={bridge} />
+        </>
+      ) : (
+        <WebAgentsPage tabs={tabs} />
+      )}
+    </div>
+  )
 }
 
-function WebAgentsPage() {
+function WebAgentsPage({ tabs }: { tabs: ReactNode }) {
   const { t } = useI18n()
   const [revealKey, setRevealKey] = useState(false)
   const { data: keyData } = useQuery<KeyResponse>({
@@ -62,9 +100,12 @@ function WebAgentsPage() {
         title={t('agents.title')}
         description={t('agents.description')}
         actions={
-          <Button variant="outline" size="sm" onClick={() => setRevealKey(value => !value)}>
-            {revealKey ? t('common.hide') : t('common.show')} {t('agents.apiKey')}
-          </Button>
+          <>
+            {tabs}
+            <Button variant="outline" size="sm" onClick={() => setRevealKey(value => !value)}>
+              {revealKey ? t('common.hide') : t('common.show')} {t('agents.apiKey')}
+            </Button>
+          </>
         }
       />
 

@@ -15,7 +15,6 @@ import { UnifiedKeySection } from '@/components/keys/unified-key-section'
 import { ClientProfilesSection } from '@/components/keys/client-profiles-section'
 import { ProxySettingsSection } from '@/components/keys/proxy-settings-section'
 import { BackupsSection } from '@/components/keys/backups-section'
-import { AnthropicSection } from '@/components/keys/anthropic-section'
 import { ProviderList } from '@/components/keys/provider-list'
 import { ProviderChecklistSection } from '@/components/keys/provider-checklist-section'
 import { KeylessNotice } from '@/components/keys/keyless-notice'
@@ -23,15 +22,12 @@ import { PausedKeysBanner } from '@/components/paused-keys-banner'
 import { DegradedModeBanner } from '@/components/degraded-mode-banner'
 import { AddKeyDialog } from '@/components/keys/add-key-dialog'
 import { ExportKeysDialog } from '@/components/keys/export-keys-dialog'
-import { AgentCompatibilitySection } from '@/components/keys/agent-compatibility-section'
 
-type KeysTab = 'providers' | 'quotaSignals' | 'apiKey' | 'anthropic' | 'agents'
+type KeysTab = 'providers' | 'quotaSignals' | 'apiKey'
 const KEYS_TABS: { id: KeysTab; labelKey: string }[] = [
   { id: 'providers', labelKey: 'keys.tabProviders' },
   { id: 'quotaSignals', labelKey: 'keys.tabQuotaSignals' },
   { id: 'apiKey', labelKey: 'keys.tabApiKey' },
-  { id: 'anthropic', labelKey: 'keys.tabAnthropic' },
-  { id: 'agents', labelKey: 'keys.tabAgents' },
 ]
 
 export default function KeysPage() {
@@ -124,9 +120,6 @@ export default function KeysPage() {
             <BackupsSection />
           </>
         )}
-
-        {tab === 'anthropic' && <AnthropicSection />}
-        {tab === 'agents' && <AgentCompatibilitySection />}
 
         {tab === 'quotaSignals' && (
           <QuotaSignalsSection states={healthData?.quotaStates ?? []} />

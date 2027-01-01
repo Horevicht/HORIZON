@@ -126,13 +126,13 @@ describe('WrappedDialog', () => {
     expect(document.body.textContent).not.toContain('Make my Wrapped')
   })
 
-  it('the Analytics button reads "2026 Wrapped" with a NEW badge', async () => {
+  it('the Analytics button reads "HORIZON Wrapped" with a NEW badge', async () => {
     const onClick = vi.fn()
     await act(async () => {
       root.render(<I18nProvider><WrappedButton onClick={onClick} /></I18nProvider>)
     })
     const b = container.querySelector('button')!
-    expect(b.textContent).toBe('2026 WrappedNEW')
+    expect(b.textContent).toBe('HORIZON WrappedNEW')
     await act(async () => { b.click() })
     expect(onClick).toHaveBeenCalledOnce()
   })

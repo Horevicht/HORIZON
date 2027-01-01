@@ -21,7 +21,8 @@
     "horeanthropic": "HoreAnthropic",
     "horeconfig": "HoreConfig",
     "horeota": "HoreOTA",
-    "horebridges": "HoreBRIDGES"
+    "horebridges": "HoreBRIDGES",
+    "horememory": "HoreMemoryCard"
   },
   "auth": {
     "createYourAccount": "Opprett kontoen din",
@@ -955,7 +956,7 @@
     "cacheSavedTokens": "{tokens} tokens spart",
     "cacheHitRateHint": "{hits} treff mot {misses} bom siden serveren startet · {requests} leverandørkall unngått",
     "wrapped": {
-      "button": "2026 Wrapped",
+      "button": "HORIZON Wrapped",
       "new": "NY",
       "title": "HORIZON Wrapped",
       "retry": "Prøv igjen",
@@ -1380,7 +1381,9 @@
       "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
       "zero": "En lokal terminalbasert kodeagent med varige økter, tillatelser og støtte for enhver OpenAI-kompatibel leverandør.",
       "dyad": "En appbygger med åpen kildekode for skrivebordet; legg til denne gatewayen som en egendefinert leverandør med /v1-URL-en."
-    }
+    },
+    "tabAgents": "Agents",
+    "tabCompatibility": "Compatibility"
   },
   "update": {
     "available": "New version available",
@@ -1593,7 +1596,7 @@
   },
   "horeanthropic": {
     "title": "HoreAnthropic",
-    "description": "Integração com o Claude Desktop: o perfil que o Claude importa.",
+    "description": "Claude Desktop integration: the profile Claude imports and the mapping of Claude model families to routes.",
     "notFound": "Perfil HoreRoute.json não encontrado (o bridge ainda não bootou?).",
     "profileLabel": "Perfil do Claude Desktop (HoreRoute.json)",
     "baseUrl": "Base URL",
@@ -1605,5 +1608,45 @@
   "horeconfig": {
     "title": "HoreConfig",
     "description": "General app settings: language, theme, model listing, date injection and compression."
+  },
+  "horeroute": {
+    "title": "HoreRoute",
+    "description": "O gateway local do Claude Desktop: status do HoreBridge, log de entrada e o perfil HoreRoute.json.",
+    "refresh": "Atualizar",
+    "unreachable": "Inacessível",
+    "upstream": "Upstream (HORIZON)",
+    "upstreamReady": "Pronto",
+    "upstreamDown": "Degradado",
+    "profileCard": "Perfil no disco",
+    "logTitle": "Log de entrada",
+    "colTime": "Hora",
+    "colKind": "Tipo",
+    "colDetail": "Detalhe",
+    "logEmpty": "Sem eventos ainda — o bridge escreve o log quando o app sobe.",
+    "profileTitle": "Perfil do Claude Desktop (HoreRoute.json)",
+    "saveProfile": "Salvar perfil",
+    "profileSaved": "Perfil salvo."
+  },
+  "horememory": {
+    "title": "HoreMemoryCard",
+    "description": "Backup e recuperação completa do HORIZON: o cartão com provedores, rotas, modelos e o perfil do Claude — com ou sem as chaves.",
+    "exportTitle": "Criar um memory card",
+    "exportDescription": "Exporta o cartão de configuração (provedores, perfis, modelos, rotas e settings). Importável numa instalação nova ou para voltar atrás.",
+    "includeKeys": "Incluir chaves de provedor",
+    "includeKeysOn": "O cartão leva as chaves criptografadas (AES-256-GCM, como armazenadas). Guarde o arquivo em segredo.",
+    "includeKeysOff": "Cartão de reset: provedores e modelos viajam, as chaves não — recadastre-as depois.",
+    "exportButton": "Exportar cartão",
+    "exported": "Cartão exportado: {name}",
+    "importTitle": "Restaurar de um memory card",
+    "importDescription": "Escolha o arquivo .json do cartão. Nada é aplicado antes da confirmação; o banco é copiado antes de importar.",
+    "chooseFile": "Escolher cartão…",
+    "cardWithKeys": "Cartão COM chaves de provedor.",
+    "cardWithoutKeys": "Cartão SEM chaves (reset de chaves).",
+    "cardSummary": "Criado {created} · {tables} chaves · {total} linhas de configuração",
+    "otherInstall": "Atenção: este cartão é de outra instalação (criptografia diferente) — exporte-o sem chaves para importar aqui.",
+    "sameInstall": "Mesma chave de instalação — as chaves, se houver, continuam legíveis.",
+    "confirmImport": "Confirmar importação",
+    "imported": "Cartão importado.",
+    "backup": "backup"
   }
 }

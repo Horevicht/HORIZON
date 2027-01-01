@@ -39,6 +39,8 @@ const FallbackPage = lazy(() => import('@/pages/FallbackPage'))
 const HoreBridgesPage = lazy(() => import('@/pages/HoreBridgesPage'))
 const HoreAnthropicPage = lazy(() => import('@/pages/HoreAnthropicPage'))
 const HoreConfigPage = lazy(() => import('@/pages/HoreConfigPage'))
+const HoreRoutePage = lazy(() => import('@/pages/HoreRoutePage'))
+const HoreMemoryCardPage = lazy(() => import('@/pages/HoreMemoryCardPage'))
 const ModelDetailPage = lazy(() => import('@/pages/ModelDetailPage'))
 const FusionPage = lazy(() => import('@/pages/FusionPage'))
 const EmbeddingsPage = lazy(() => import('@/pages/EmbeddingsPage'))
@@ -87,6 +89,7 @@ const navItems = [
   { to: '/horeconfig', labelKey: 'nav.horeconfig' },
   { to: '/horeota', labelKey: 'nav.horeota' },
   { to: '/horebridges', labelKey: 'nav.horebridges' },
+  { to: '/horememory', labelKey: 'nav.horememory' },
 ]
 
 // The modality pages behind "Models"; surfaced in the nav dropdown and
@@ -153,7 +156,7 @@ function Brand() {
   return (
     <Link to="/" className="flex items-center gap-2 transition-opacity hover:opacity-70">
       <span className="inline-block size-2 rounded-full bg-foreground" />
-      <span className="font-semibold tracking-tight text-sm">HoreLLM</span>
+      <span className="font-semibold tracking-tight text-sm">HoreBRIDGES</span>
     </Link>
   )
 }
@@ -540,7 +543,8 @@ function App() {
                       <Route path="/keys" element={<KeysPage />} />
                       <Route path="/agents" element={<AgentsPage />} />
                       <Route path="/connect" element={<ConnectAgentPage />} />
-                      <Route path="/horeroute" element={<FallbackPage />} />
+                      <Route path="/horeroute" element={<HoreRoutePage />} />
+                      <Route path="/horememory" element={<HoreMemoryCardPage />} />
                       <Route path="/horeconfig" element={<HoreConfigPage />} />
                       <Route path="/horeota" element={<HoreOtaRoute />} />
                       <Route path="/horebridges" element={<HoreBridgesPage />} />

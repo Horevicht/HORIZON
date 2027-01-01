@@ -21,7 +21,8 @@
     "horeanthropic": "HoreAnthropic",
     "horeconfig": "HoreConfig",
     "horeota": "HoreOTA",
-    "horebridges": "HoreBRIDGES"
+    "horebridges": "HoreBRIDGES",
+    "horememory": "HoreMemoryCard"
   },
   "auth": {
     "createYourAccount": "계정 만들기",
@@ -955,7 +956,7 @@
     "cacheSavedTokens": "{tokens} 토큰 절약",
     "cacheHitRateHint": "서버 시작 이후 적중 {hits}회, 실패 {misses}회 · 제공자 호출 {requests}회 절약",
     "wrapped": {
-      "button": "2026 Wrapped",
+      "button": "HORIZON Wrapped",
       "new": "NEW",
       "title": "HORIZON Wrapped",
       "retry": "다시 시도",
@@ -1380,7 +1381,9 @@
       "zcode": "Z.ai의 GLM 모델용 코딩 에이전트. 제공자 레지스트리를 통해 OpenAI 호환 엔드포인트를 사용할 수 있습니다.",
       "zero": "지속 세션, 권한 제어, 그리고 모든 OpenAI 호환 공급자를 지원하는 로컬 터미널 코딩 에이전트입니다.",
       "dyad": "오픈 소스 데스크톱 앱 빌더입니다. 이 게이트웨이를 /v1 URL로 사용자 지정 공급자에 추가하세요."
-    }
+    },
+    "tabAgents": "Agents",
+    "tabCompatibility": "Compatibility"
   },
   "update": {
     "available": "New version available",
@@ -1593,7 +1596,7 @@
   },
   "horeanthropic": {
     "title": "HoreAnthropic",
-    "description": "Integração com o Claude Desktop: o perfil que o Claude importa.",
+    "description": "Claude Desktop integration: the profile Claude imports and the mapping of Claude model families to routes.",
     "notFound": "Perfil HoreRoute.json não encontrado (o bridge ainda não bootou?).",
     "profileLabel": "Perfil do Claude Desktop (HoreRoute.json)",
     "baseUrl": "Base URL",
@@ -1605,5 +1608,45 @@
   "horeconfig": {
     "title": "HoreConfig",
     "description": "General app settings: language, theme, model listing, date injection and compression."
+  },
+  "horeroute": {
+    "title": "HoreRoute",
+    "description": "O gateway local do Claude Desktop: status do HoreBridge, log de entrada e o perfil HoreRoute.json.",
+    "refresh": "Atualizar",
+    "unreachable": "Inacessível",
+    "upstream": "Upstream (HORIZON)",
+    "upstreamReady": "Pronto",
+    "upstreamDown": "Degradado",
+    "profileCard": "Perfil no disco",
+    "logTitle": "Log de entrada",
+    "colTime": "Hora",
+    "colKind": "Tipo",
+    "colDetail": "Detalhe",
+    "logEmpty": "Sem eventos ainda — o bridge escreve o log quando o app sobe.",
+    "profileTitle": "Perfil do Claude Desktop (HoreRoute.json)",
+    "saveProfile": "Salvar perfil",
+    "profileSaved": "Perfil salvo."
+  },
+  "horememory": {
+    "title": "HoreMemoryCard",
+    "description": "Backup e recuperação completa do HORIZON: o cartão com provedores, rotas, modelos e o perfil do Claude — com ou sem as chaves.",
+    "exportTitle": "Criar um memory card",
+    "exportDescription": "Exporta o cartão de configuração (provedores, perfis, modelos, rotas e settings). Importável numa instalação nova ou para voltar atrás.",
+    "includeKeys": "Incluir chaves de provedor",
+    "includeKeysOn": "O cartão leva as chaves criptografadas (AES-256-GCM, como armazenadas). Guarde o arquivo em segredo.",
+    "includeKeysOff": "Cartão de reset: provedores e modelos viajam, as chaves não — recadastre-as depois.",
+    "exportButton": "Exportar cartão",
+    "exported": "Cartão exportado: {name}",
+    "importTitle": "Restaurar de um memory card",
+    "importDescription": "Escolha o arquivo .json do cartão. Nada é aplicado antes da confirmação; o banco é copiado antes de importar.",
+    "chooseFile": "Escolher cartão…",
+    "cardWithKeys": "Cartão COM chaves de provedor.",
+    "cardWithoutKeys": "Cartão SEM chaves (reset de chaves).",
+    "cardSummary": "Criado {created} · {tables} chaves · {total} linhas de configuração",
+    "otherInstall": "Atenção: este cartão é de outra instalação (criptografia diferente) — exporte-o sem chaves para importar aqui.",
+    "sameInstall": "Mesma chave de instalação — as chaves, se houver, continuam legíveis.",
+    "confirmImport": "Confirmar importação",
+    "imported": "Cartão importado.",
+    "backup": "backup"
   }
 }

@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/page-header'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { apiFetch } from '@/lib/api'
+import { AnthropicSection } from '@/components/keys/anthropic-section'
 import { useI18n } from '@/i18n'
 
 // HoreAnthropic — integração com o Claude Desktop. Mostra o perfil
@@ -88,6 +89,12 @@ export default function HoreAnthropicPage() {
           </div>
         </div>
       )}
+
+      {/* The "Anthropic" sub-tab that used to live inside HoreAPI: maps Claude
+          families (default/opus/sonnet/haiku) → route or pinned model. */}
+      <div className="mt-8">
+        <AnthropicSection />
+      </div>
     </div>
   )
 }

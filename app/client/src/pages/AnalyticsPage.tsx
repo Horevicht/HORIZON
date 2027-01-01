@@ -51,6 +51,11 @@ import type { SearchAnalytics } from '@/lib/search'
 
 type TimeRange = '24h' | '7d' | '30d' | '90d' | 'all'
 
+// Wrapped is parked until 2027: keeping the flag here (false) hides the
+// button + dialog and skips the status query, so the feature comes back by
+// flipping one line next season.
+const WRAPPED_ENABLED = false
+
 const TIME_RANGES: TimeRange[] = ['24h', '7d', '30d', '90d', 'all']
 
 // Toggle label per range. `all` is the lifetime view: headline totals are the
@@ -565,11 +570,13 @@ export default function AnalyticsPage() {
   const { t } = useI18n()
   const [range, setRange] = useState<TimeRange>(storedRange)
   const [wrappedOpen, setWrappedOpen] = useState(false)
-  // The 2026 Wrapped button shows in December only (server decides).
+  // Hidden for the 2026 season; the feature stays wired for 2027 — flip this
+  // to true to bring the button and dialog back.
   const { data: wrappedStatus } = useQuery({
     queryKey: ['analytics', 'wrapped', 'status'],
     queryFn: () => apiFetch<{ active: boolean }>('/api/analytics/wrapped/status'),
     staleTime: 60 * 60 * 1000,
+    enabled: WRAPPED_ENABLED,
   })
   const updateRange = (r: TimeRange) => {
     setRange(r)
@@ -768,7 +775,7 @@ export default function AnalyticsPage() {
         description={range === 'all' ? t('analytics.rangeAllNote') : t('analytics.description')}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            {wrappedStatus?.active === true && <WrappedButton onClick={() => setWrappedOpen(true)} />}
+            {WRAPPED_ENABLED && wrappedStatus?.active === true && <WrappedButton onClick={() => setWrappedOpen(true)} />}
             <SegmentedControl
               value={range}
               onValueChange={updateRange}
@@ -1296,7 +1303,7 @@ export default function AnalyticsPage() {
       )}
 
       <RequestDetailDialog requestId={detailId} onClose={() => setDetailId(null)} />
-      {wrappedStatus?.active === true && <WrappedDialog open={wrappedOpen} onOpenChange={setWrappedOpen} />}
+      {WRAPPED_ENABLED && wrappedStatus?.active === true && <WrappedDialog open={wrappedOpen} onOpenChange={setWrappedOpen} />}
     </div>
   )
 }
