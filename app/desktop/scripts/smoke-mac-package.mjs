@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Run with the PACKAGED Electron executable and ELECTRON_RUN_AS_NODE=1.
 // This exercises its Electron ABI, bundled server, native SQLite module and
 // HTTP API without opening windows or using the developer's app data.

@@ -1,0 +1,91 @@
+HORIZON — NOTICE de licenças e atribuição
+=========================================
+
+Este diretório (`app/`, o aplicativo HoreBRIDGES/HORIZON) é um fork derivado do
+FreeLLMAPI de Tashfeen Ahmed, licenciado sob a MIT License.
+
+    Upstream:  https://github.com/tashfeenahmed/freellmapi/
+    Autor:     Tashfeen Ahmed
+    Licença:   MIT — texto completo preservado em app/LICENSE e app/cli/LICENSE
+    Origem:    main do upstream no commit 70b6eb3d (o mesmo ponto de partida
+               registrado em app/HORELLM_PROGRESS.md: HEAD inicial f1025063,
+               idêntico ao upstream), mais as releases publicadas pelo autor.
+               O número de versão "0.16.92" é do pacote HORIZON, não do upstream.
+
+Qualquer pessoa pode buscar o código original diretamente em
+https://github.com/tashfeenahmed/freellmapi/ e fazer com ele exatamente o mesmo
+uso que o HORIZON fez (copiar, modificar, distribuir, sublicenciar, vender) —
+é o que a MIT permite.
+
+-------------------------------------------------------------------------------
+
+O QUE É HERDADO DO UPSTREAM (MIT, © Tashfeen Ahmed)
+---------------------------------------------------
+
+Todo arquivo que já existia no commit 6295735c ("subtree: app HoreBRIDGES
+(fork HoreLLM: server, client, desktop, shared, cli)") — 1789 arquivos — tem,
+no início, o cabeçalho de atribuição:
+
+    HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+    código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+    Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+
+(Você pode listar os caminhos exatos com `git ls-tree -r --name-only 6295735c -- app/`.)
+
+1603 desses arquivos receberam o cabeçalho (incluindo os que a ferramenta de grep trata como binários). Ficaram sem cabeçalho, por não
+aceitarem comentário de forma segura: os arquivos .json (inclusive os i18n de
+61 locales e os package.json), binários (.png, .svg, .ico, .mp4, .jpg, .woff…),
+dotfiles (.gitignore, .dockerignore, .nvmrc…), Dockerfile, .env.example,
+.gitattributes, os dois LICENSE (que já são o próprio aviso MIT) e o
+teste-snapshot .snap. Esses arquivos seguem o NOTICE.
+
+Entram em app/ herdados também (não têm arquivo próprio para comentar): os
+nomes canônicos do upstream — FreeLLMAPI/freellmapi.co, env FREEAPI_*, chaves
+de localStorage freellmapi.* etc. — preservados de propósito para compatibilidade
+de dados.
+
+O QUE É ADIÇÃO DO HORIZON (PolyForm Noncommercial 1.0.0, © 2026 Horevicht)
+-----------------------------------------------------------------------
+
+Arquivos criados depois do subtree (23, sem cabeçalho de upstream) e todas as
+modificações feitas sobre os arquivos herdados (139 arquivos modificados):
+
+    app/client/src/pages/HoreAnthropicPage.tsx
+    app/client/src/pages/HoreBridgesPage.tsx
+    app/client/src/pages/HoreConfigPage.tsx
+    app/client/src/pages/HoreMemoryCardPage.tsx
+    app/client/src/pages/HoreRoutePage.tsx
+    app/client/src/pages/HoreScalePage.tsx
+    app/client/src/pages/hore-config-page.test.tsx
+    app/client/src/components/hore-route-wizard.tsx
+    app/client/src/components/hore-scale-remote.tsx
+    app/client/src/components/memory-card-import.tsx
+    app/client/src/components/routing-strategy.tsx
+    app/client/src/brand.test.ts
+    app/desktop/renderer/horizon-mark.png
+    app/desktop/scripts/after-pack.js
+    app/desktop/scripts/after-pack-mac-helpers.mjs
+    app/desktop/scripts/make-tray.mjs
+    app/desktop/src/__tests__/mac-helper-plists.test.ts
+    app/server/src/routes/horizon.ts
+    app/server/src/services/horizon-gateway.ts
+    app/server/src/services/horizon-memory-card.ts
+    app/server/src/services/horizon-tailscale.ts
+    app/server/src/__tests__/services/horizon-memory-card.test.ts
+    app/server/src/__tests__/services/horizon-tailscale.test.ts
+
+Essas adições — roteamento próprio (HoreRoute), HoreScale, MemoryCard,
+configuração guiada, ícones, bandeja e o restante do produto HORIZON — são
+obra de Horevicht e estão licenciadas sob a PolyForm Noncommercial License
+1.0.0 (uso pessoal, educacional e pesquisa permitidos; uso comercial não),
+texto em ../LICENSE.
+
+Os demais módulos do monorepo HORIZON (bridge/, horeweb/, horedot/, pet/,
+horeclaude/, horbrain/) não são deste NOTICE: cada um tem sua própria licença
+de origem (ex.: horbrain/ Apache 2.0, pet/ GPL, horedot/ MIT).
+
+-------------------------------------------------------------------------------
+
+A leitura combinada: quem quiser partir da base do Tashfeen vai direto em
+https://github.com/tashfeenahmed/freellmapi/ (MIT, livre); quem quiser o que o
+HORIZON acrescenta fica sob a PolyForm Noncommercial.

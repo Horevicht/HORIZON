@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #2168: the Updates dialog showed "Checking…" with nothing left to end it.
 // The dialog spins while the updater state is 'idle' or 'checking', so a check
 // that settles must never leave the state there. electron-updater resolves

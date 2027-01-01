@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // jsdom 27 does not implement Storage itself: it delegates window.localStorage
 // and window.sessionStorage to Node's internal webstorage implementation.
 // That returns `undefined` unless Node runs with --experimental-webstorage

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // model_probe_status — proactive per-model probe results (#1438 PR 1).
 //
 // One row per (platform, model_id, endpoint_scope, key_id): the outcome of the

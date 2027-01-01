@@ -1,3 +1,6 @@
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 # Actions are pinned to commit SHAs in .github/workflows, so nothing floats to a
 # new release on its own. Dependabot is what moves those pins forward.
 version: 2

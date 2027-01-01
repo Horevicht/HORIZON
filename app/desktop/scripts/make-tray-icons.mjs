@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Regenerates the non-macOS tray icons from assets/appicon_1024.png (#1353).
 //
 // The macOS tray uses trayTemplate.png, a black-on-transparent template image

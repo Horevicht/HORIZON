@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { initDb, getDb, setSetting } from '../../db/index.js';
 import { runFallbackLoop, newFallbackState, getAttemptSilentMs, DEFAULT_ATTEMPT_SILENT_MS, ATTEMPT_SILENT_SETTING, type FallbackState } from '../../lib/fallback-loop.js';

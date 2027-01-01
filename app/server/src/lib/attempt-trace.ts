@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Per-request attempt trace: the durable record of the failover ladder one
 // proxied request walked (groq 429 → google timeout → cerebras ok). The
 // fallback loop collects one AttemptTraceRecord per dispatched attempt —

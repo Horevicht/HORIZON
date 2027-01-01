@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #2142: a model the provider retired upstream (410 / end of life, #634) must
 // not be selected by ANY path while its switch is off — auto, explicit id
 // (unify group dispatch), fusion, pin — yet the dashboard keeps listing it with

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Artifacts: runnable code a reply carries, shown in a side panel with a live
 // preview next to the source — the pattern Claude's Artifacts panel made
 // familiar (a sandboxed iframe for the preview, tabs for code and preview,

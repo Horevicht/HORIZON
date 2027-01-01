@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # Keyless decisions and typed extraction
 
 HAL-X and AI SENSE support `/v1/decisions` and `/v1/systemone`, not chat completions. Add the provider on the Keys page without a key to explicitly activate anonymous access. The usual key-pool cooldown, cancellation and failover apply. No credential is transmitted to either service. Catalog rows remain remotely managed and keep the existing Premium/Free release delay.

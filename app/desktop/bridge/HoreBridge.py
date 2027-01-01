@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import argparse, http.client, http.server, hmac, json, os, pathlib, re, select, socket, tempfile, threading, time, urllib.parse, uuid
 PORT = int(os.environ.get("HOREROUTE_PORT", "31416"))
 _UP = os.environ.get("HOREROUTE_UPSTREAM", "http://127.0.0.1:31420")

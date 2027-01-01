@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // A provider-side "cannot serve this request" 400 (#1876) fails over to the next
 // route without benching the key: the same key still serves ordinary requests.
 import { describe, it, expect, beforeAll } from 'vitest';

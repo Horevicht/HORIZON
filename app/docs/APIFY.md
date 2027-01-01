@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # Apify video, images and embeddings
 
 In **Keys**, add your [Apify token](https://console.apify.com/settings/integrations) and sync the catalog. The adapter calls community-maintained Actors on your own Apify account; prompts are sent to the selected Actor for generation.

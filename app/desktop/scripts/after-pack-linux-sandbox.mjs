@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // electron-builder copies chrome-sandbox into appOutDir as 0755. Electron then
 // refuses to start on Linux unless that helper is root-owned mode 4755
 // (setuid). afterPack runs after the files are staged and before fpm/deb, so

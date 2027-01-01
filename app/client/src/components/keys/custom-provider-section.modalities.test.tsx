@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // @vitest-environment jsdom
 // Custom search relays and decision endpoints (#1777) are added from the same
 // Custom provider form as chat/embedding/media endpoints, and say which wire

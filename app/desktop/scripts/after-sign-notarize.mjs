@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Notarize and staple the signed .app (replaces electron-builder's built-in
 // `mac.notarize`). The built-in path staples once and gives up, and on the
 // macos-15-intel runners the staple's ticket lookup at api.apple-cloudkit.com

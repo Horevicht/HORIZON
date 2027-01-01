@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # Cloudinary images and Nyckel sentiment
 
 Use free accounts without paid overages. Allowances are shared with other apps using those accounts. The counters here are local estimates reset on the first of each UTC month, not a balance check. Timeouts count against the estimate because the operation may have run upstream.

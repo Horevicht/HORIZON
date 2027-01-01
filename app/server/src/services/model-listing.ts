@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import type { ModelListRow } from '@freellmapi/shared/types.js';
 import { getDb, getSetting, setSetting } from '../db/index.js';
 import { isUnifyEnabled, getModelGroups } from './model-groups.js';

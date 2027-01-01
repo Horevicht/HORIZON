@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 
 // Issue #2494: the failover hop cap was a hard-coded 20 on every surface and

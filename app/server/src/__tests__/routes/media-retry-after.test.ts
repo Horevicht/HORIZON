@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Media routes relay an upstream Retry-After only once the provider chain is
 // rate limited end to end (the soonest stated delay). A single provider's 429
 // is failed over and never reaches the client as a back-off.

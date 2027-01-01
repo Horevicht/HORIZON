@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Per-provider HTTP timeout overrides (issue #547, reworked from PR #509).
 //
 // PROVIDER_TIMEOUT_<PLATFORM>=<milliseconds> overrides the platform's built-in

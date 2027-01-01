@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { beforeEach, expect, it } from 'vitest';
 import { getDb, initDb } from '../../db/index.js';
 import { up, down } from '../../db/migrations/20260915_000001_quota_snapshot_freshness.js';

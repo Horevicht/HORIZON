@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Each macOS job hashes its final (including stapling) artifacts independently.
 // Publish one manifest only after both jobs finish, otherwise --clobber makes
 // the last job erase the other architecture's update entries.

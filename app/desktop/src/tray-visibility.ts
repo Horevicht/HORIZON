@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // macOS 26 (Tahoe) gave every user a per-app switch for menu-bar icons in
 // System Settings > Menu Bar. Switching ours off persists
 // `"NSStatusItem VisibleCC Item-0" = 0` in the app's own defaults domain, and

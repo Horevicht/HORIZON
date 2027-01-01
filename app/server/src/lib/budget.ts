@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Monthly free-tier budgets are stored as human labels like '~120M', '~50-100M',
 // '~12M', or '~500K'. Parse the upper bound to an absolute token count for
 // quota math (headroom guardrail, token-usage bar). Returns 0 for unknown/empty

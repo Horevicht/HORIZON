@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Pure helpers behind the Logs page (the live server-log viewer). Everything
 // here is deliberately free of React and of `fetch` so the merging/cursor rules
 // — the parts that are easy to get subtly wrong and impossible to eyeball in a

@@ -1,3 +1,6 @@
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 ; Included by electron-builder's NSIS template (nsis.include in electron-builder.yml).
 ;
 ; #1759: the GPU process runs in Chromium's LPAC sandbox, which can only read

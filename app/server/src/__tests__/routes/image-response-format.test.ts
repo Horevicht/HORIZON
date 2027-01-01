@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // POST /v1/images/generations honours `response_format` (#2271 item 2). Every
 // image carries the field the client asked for; the fields the provider
 // returned are kept, so clients written against earlier releases still work.

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 """HORIZON memory card — exporta/importa toda a configuração do FreeLLMAPI/HoreBRIDGES.
 
 O que é o card: um ZIP (600) com

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Translations for the desktop's NATIVE chrome — the tray menu and the
 // Control-Center popover. These live outside the React dashboard (the menu is
 // built in the main process; the popover is a file:// page), so they can't read

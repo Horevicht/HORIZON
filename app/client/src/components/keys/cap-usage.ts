@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 /** Fraction (0..1+, uncapped = null) of a monthly cap already spent, and
  *  whether it is at/over the 80% soft-alert threshold the server logs at
  *  (services/budget-alerts.ts). Pure so the arithmetic is testable. */

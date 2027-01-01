@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Type surface of the esbuild-produced server bundle. At compile time TS
 // resolves `./server.mjs` to this declaration; at runtime build/main.mjs
 // resolves it to the sibling build/server.mjs (kept external in build:main).

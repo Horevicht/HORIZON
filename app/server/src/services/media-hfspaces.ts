@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { proxyFetch } from '../lib/proxy.js';
 import { eligibleSpacesIdentity, SPACES_KEY_HINT } from '../providers/hfspaces.js';
 import { MediaError, sniffImageMime, type ImageParams, type VideoParams } from './media.js';

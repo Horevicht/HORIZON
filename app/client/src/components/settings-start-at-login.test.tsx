@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // @vitest-environment jsdom
 // The "Start on system startup" row in the Settings dialog's General section:
 // it only appears inside a desktop build (the __FREEAPI_LOGIN_ITEM__ bridge),

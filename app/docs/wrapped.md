@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # FreeLLMAPI Wrapped
 
 In December, the Analytics page shows a **2026 Wrapped** button. It makes a short story video of the install's year (with 9 slide photos) on the FreeLLMAPI Wrapped service and gives the user a private link on `freellmapi.co/wrapped/<id>`.

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #1877: a short heuristic bench (timeout / 5xx) must not replace a longer
 // unexpired hold, and must not replace an authoritative one (Retry-After,
 // daily quota, credit, tier) even when the guess is longer. Both the

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // model-probe tests (#1438 PR 1): candidate selection (stalest-first, fresh
 // real-traffic skip), label recording, per-pass budget, restart stagger +
 // first-sighting scheduling, failed-probe backoff, transport-error

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // The providers the setup MCP suggests first, best start first. A short list on
 // purpose: a new user needs three to five keys, and the dashboard lists all the
 // others. Every `url` must match the dashboard's (providers.test.ts checks).

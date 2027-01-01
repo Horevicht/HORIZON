@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Who MADE a model, inferred from its id — as opposed to who is serving it
 // (the platform). A Llama on Groq and the same Llama on Cloudflare are both
 // Meta's; the Playground shows the maker's mark under a reply, and the host in

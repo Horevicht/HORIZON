@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Filtering helpers for the Fusion panel model picker (issue #872).
 // The explicit panel can list hundreds of models once several providers are
 // connected, so it needs a search box plus a provider filter instead of an

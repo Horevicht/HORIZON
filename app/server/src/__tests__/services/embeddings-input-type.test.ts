@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Asymmetric embedding endpoints (NVIDIA's Nemotron 3.5 family) keep "query"
 // and "passage" in different vector spaces and refuse a request that carries
 // no input_type:

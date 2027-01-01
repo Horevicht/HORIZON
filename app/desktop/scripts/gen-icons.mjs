@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Generates the desktop icons from the brand mark (client/public/favicon.svg
 // design: dot inside a broken routing ring) without any image dependencies —
 // pure-Node PNG encoding (zlib IDAT + hand-rolled CRC32), 4x supersampled.

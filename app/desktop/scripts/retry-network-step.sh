@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 # Retry only transient download failures, keeping the current build/cache.
 # Real compiler, configuration, integrity and test failures must stay failures.
 set -uo pipefail

@@ -1,3 +1,6 @@
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 # Verifies Windows Authenticode signatures on every signed release artifact
 # when Windows code signing is enabled in .github/workflows/desktop-release.yml.
 #

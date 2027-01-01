@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Standalone vitest config so tests don't load vite.config.ts (whose React +
 // Tailwind plugins are pointless for unit tests). Most tests are plain
 // TypeScript and run in the default node environment — no jsdom.

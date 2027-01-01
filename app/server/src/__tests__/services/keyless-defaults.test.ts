@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #1870: no-key providers are on by default for new installs, limited to what
 // the install's catalog tier lists (free installs only see rows once they are
 // 30 days old; Premium sees the live catalog), and never re-added once removed.

@@ -1,4 +1,7 @@
 #!/bin/bash
+# HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+# código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+# Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 # deb/rpm postinst: electron-builder's stock after-install.tpl with one change.
 # The stock script runs `unshare --user` to decide whether chrome-sandbox needs
 # setuid, but it runs as root, which is always allowed to. Ubuntu 23.10+ blocks

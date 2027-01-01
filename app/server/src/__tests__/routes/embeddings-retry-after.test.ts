@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // A provider 429 that states when to come back must reach the client as a
 // Retry-After header on BOTH embedding surfaces (/v1/embeddings and the Ollama
 // emulation /api/embed). Before this, only the LOCAL monthly-budget block set

@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #1666: electron-updater has no built-in timeout, so a stalled proxy or an
 // unreachable feed left the update check pending forever and the Updates
 // dialog spinning on "Checking". The check path (proxy setup + feed request)

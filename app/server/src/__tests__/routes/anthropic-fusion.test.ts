@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // #2305: model "fusion" works on /v1/chat/completions but /v1/messages
 // answered 404 "not in the catalog", and the Anthropic-shaped /v1/models did
 // not list it. These tests drive fusion through the Anthropic surface.

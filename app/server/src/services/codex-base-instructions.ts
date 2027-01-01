@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Codex CLI's own default system prompt: the text Codex uses for any model it
 // has no metadata for (`BASE_INSTRUCTIONS` in codex-rs/models-manager). Served
 // as `base_instructions` in /v1/codex/models because a catalog entry's

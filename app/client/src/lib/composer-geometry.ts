@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Geometry and state rules for the Playground's liquid composer, kept pure so
 // the component file holds only the component (react-refresh) and the rules
 // can be unit-tested without the SVG filter stack.

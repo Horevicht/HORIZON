@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Client-side helper for the "unify duplicate models" feature. The server sends
 // each fallback entry tagged with its logical-model group (groupKey /
 // canonicalId / groupLabel). When unification is ON, model pickers should show

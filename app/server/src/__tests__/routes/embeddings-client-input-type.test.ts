@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // A client can say which side of an asymmetric embedding model a request is
 // for: `input_type` on /v1/embeddings. The hint must reach only providers that
 // accept it (a symmetric OpenAI-style endpoint rejects an unknown field with

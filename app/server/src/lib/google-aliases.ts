@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Documented Google Gemini API deprecation redirects (see #2622):
 // https://ai.google.dev/gemini-api/docs/deprecations
 // The old IDs still accept requests, but Google routes them to the target

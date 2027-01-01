@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # FreeTTS: local personal text-to-speech
 
 Add your own key from [FreeTTS API Keys](https://freetts.org/dashboard?section=api-keys) on the Keys page, or import `FREETTS_API_KEY` from a local environment file. The key remains in your local encrypted database. No shared or hosted FreeTTS credential is bundled with FreeLLMAPI.

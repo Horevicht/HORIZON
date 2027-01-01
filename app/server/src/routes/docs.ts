@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 import { Router, type Request, type Response } from 'express';
 import { openapiSpec } from '../docs/openapi.js';
 import { DOCS_HTML, DOCS_JS } from '../docs/docs-page.js';

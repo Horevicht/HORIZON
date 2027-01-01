@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // @vitest-environment jsdom
 // A custom decision endpoint speaks one of two wire formats (#2148): the
 // original POST <base URL>/decide, or System One at POST <base URL>/systemone

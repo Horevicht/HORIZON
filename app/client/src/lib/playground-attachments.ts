@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Stored Playground images (#2383). The server keeps each image once, by the
 // SHA-256 of its bytes, and a saved transcript carries "attachment:<sha256>"
 // where the data URI used to be. This module is the client half:

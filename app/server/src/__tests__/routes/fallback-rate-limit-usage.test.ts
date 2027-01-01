@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // GET /api/fallback/rate-limit-usage (#876) must answer "how close is this model
 // to being unroutable", which means following the key the ROUTER would pick next
 // — not the busiest key on the account. Reporting the busiest one paints a red

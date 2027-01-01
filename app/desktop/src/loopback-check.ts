@@ -1,3 +1,6 @@
+// HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+// código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+// Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
 // Windows can lose messages between two programs on the same computer. With the
 // BBR2 congestion provider and the default large loopback MTU, a 127.0.0.1
 // connection opens and delivers one small message, and the next one never

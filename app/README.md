@@ -1,3 +1,8 @@
+<!--
+  HORIZON: upstream base — freellmapi.co (Tashfeen Ahmed, https://github.com/tashfeenahmed/freellmapi),
+  código herdado sob licença MIT — veja app/LICENSE e app/NOTICE.
+  Modificações do HORIZON (Horevicht) sobre este arquivo: PolyForm Noncommercial 1.0.0.
+-->
 # HoreLLM
 
 > ⚠️ **EXPERIMENTAL — AINDA EM DESENVOLVIMENTO** ⚠️
@@ -8,7 +13,7 @@
 >
 > **Utilize por sua conta e risco.**
 
-**Um único endpoint OpenAI-compatível para dezenas de provedores de LLM.** O HoreLLM é um **fork independente e experimental** do [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi/) de Tashfeen Ahmed (licença MIT, ver [`LICENSE`](LICENSE)), baixado do `main` e das releases do upstream — **não** é um produto oficial do projeto upstream. A infraestrutura do gateway (roteamento, fallback, cotas, criptografia) é herdada do upstream e mantida compatível; o que é próprio do HoreLLM está listado em [O que é do HoreLLM](#o-que-é-do-horellm).
+**Um único endpoint OpenAI-compatível para dezenas de provedores de LLM.** O HoreLLM é um **fork independente e experimental** do [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi/) de Tashfeen Ahmed (licença MIT, ver [`LICENSE`](LICENSE)), baixado do `main` do upstream (commit `70b6eb3d`) e das releases — **não** é um produto oficial do projeto upstream. A infraestrutura do gateway (roteamento, fallback, cotas, criptografia) é herdada do upstream e mantida compatível; o que é próprio do HoreLLM está listado em [O que é do HoreLLM](#o-que-é-do-horellm).
 
 ---
 
