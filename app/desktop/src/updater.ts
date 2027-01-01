@@ -141,9 +141,13 @@ export function initUpdater(options: UpdaterHooks): void {
   }
   // The release repo (Horevicht/HORIZON) is private: GitHub answers 404 to an
   // unauthenticated feed fetch, so the updater needs a read-only token. It comes
-  // from HORIZON_UPDATE_TOKEN or the desktop config's updateToken.
+  // from HORIZON_UPDATE_TOKEN or the desktop config's updateToken. With a token
+  // electron-updater picks PrivateGitHubProvider, which reads the feed through
+  // the GitHub API instead of the public releases.atom feed.
   const updateToken = (process.env.HORIZON_UPDATE_TOKEN ?? (options.getUpdateToken?.() ?? '')).trim();
-  if (updateToken) autoUpdater.addAuthHeader(`Bearer ${updateToken}`);
+  if (updateToken) {
+    autoUpdater.setFeedURL({ provider: 'github', owner: 'Horevicht', repo: 'HORIZON', token: updateToken });
+  }
   autoUpdater.logger = console;
   autoUpdater.autoDownload = false;
   // A downloaded update installs on the next ordinary quit as well, so an
