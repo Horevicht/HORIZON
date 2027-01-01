@@ -4,7 +4,7 @@
 //    (see after-pack-mac-helpers.mjs) so LaunchServices stops indexing them.
 import { chmodSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { markMacHelpersBackgroundOnly } from './after-pack-mac-helpers.mjs';
+import { markMacHelpersBackgroundOnly, adhocSignApp } from './after-pack-mac-helpers.mjs';
 
 export const LINUX_SANDBOX_NAME = 'chrome-sandbox';
 export const LINUX_SANDBOX_MODE = 0o4755;
@@ -17,5 +17,8 @@ export function chmodLinuxChromeSandbox(appOutDir) {
 
 export default async function afterPack(context) {
   if (context.electronPlatformName === 'linux') chmodLinuxChromeSandbox(context.appOutDir);
-  if (context.electronPlatformName === 'darwin') markMacHelpersBackgroundOnly(context);
+  if (context.electronPlatformName === 'darwin') {
+    markMacHelpersBackgroundOnly(context);
+    adhocSignApp(join(context.appOutDir, `${context.packager.appInfo.productFilename}.app`));
+  }
 }

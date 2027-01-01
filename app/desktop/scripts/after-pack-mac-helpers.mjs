@@ -47,3 +47,15 @@ export function markMacHelpersBackgroundOnly(context) {
     markHelperBackgroundOnly(join(bundle, 'Contents', 'Info.plist'));
   }
 }
+
+// Without a Developer ID electron-builder skips signing entirely, and the main
+// binary stays linker-signed: Squirrel.Mac then rejects the OTA zip with
+// SQRLCodeSignatureErrorDomain. Locally (no CSC_LINK / no Apple credentials) we
+// ad-hoc sign the whole bundle after the helper plist edits, which is enough
+// for Squirrel to validate and install the update.
+export function adhocSignApp(appPath) {
+  const identity = process.env.CSC_NAME || process.env.CSC_LINK;
+  if (identity) return false; // CI with a real certificate signs for real.
+  execFileSync('/usr/bin/codesign', ['--force', '--deep', '--sign', '-', appPath], { stdio: 'ignore' });
+  return true;
+}
