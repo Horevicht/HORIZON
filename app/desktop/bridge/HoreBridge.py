@@ -590,7 +590,16 @@ def main():
         server.upstream_key = (keyfile.read_text().strip() if keyfile.is_file() else '') if args.service else key
         server.upstream_port=UPSTREAM
         server.upstream_host=UPSTREAM_HOST
-        server.power = HorePower(OLLAMA_HOST) if OLLAMA_HOST not in ('127.0.0.1', 'localhost') else None
+        # HorePower = o "HoreWOL": acorda o HoreBox (magic packet) antes de
+        # encaminhar qualquer requisicao HoreOLLAMA. Antes so era criado quando
+        # HOREROUTE_OLLAMA_HOST nao era local; agora basta ter uma MAC
+        # configurada (o host pode ser LAN, Tailscale ou 127.0.0.1).
+        has_remote_ollama = OLLAMA_HOST not in ('127.0.0.1', 'localhost')
+        server.power = HorePower(OLLAMA_HOST) if (has_remote_ollama or WAKE_MAC) else None
+        if server.power is None:
+            print(f'{now()} | WAKE | desligado: HOREROUTE_OLLAMA_HOST={OLLAMA_HOST!r} e HOREROUTE_WAKE_MAC vazia — HoreOLLAMA vai direto para o Ollama local', flush=True)
+        else:
+            print(f'{now()} | WAKE | ligado: alvo={OLLAMA_HOST}:{OLLAMA_PORT} mac={WAKE_MAC or "nenhuma"} broadcast={WAKE_BROADCAST}:{WAKE_PORT}', flush=True)
         inference['baseUrl']=f'http://127.0.0.1:{PORT}/'
         for mid,route,label,tier in CANON:
             model=next(m for m in models if m.get('anthropicFamilyTier')==tier)

@@ -5,7 +5,10 @@ import type { GpuRecoveryState } from './gpu-recovery.js';
 
 export interface DesktopConfig {
   port?: number;
-  theme?: 'dark' | 'light' | 'system';
+  theme?: 'dark' | 'light' | 'system' | 'matrix';
+  // Matrix code-rain background. Absent means ON — a user toggle so low-spec
+  // machines can turn the animation off without losing the green theme.
+  codeRain?: boolean;
   // BCP-47 locale mirrored from the dashboard (en, zh-CN, fr, es, pt-BR).
   locale?: string;
   // Bind the embedded server to 0.0.0.0 instead of 127.0.0.1 so other devices
@@ -30,6 +33,12 @@ export interface DesktopConfig {
   // GitHub token used by the updater when the release repo is private
   // (Horevicht/HORIZON). Read-only, fine-grained, only 'Contents' needed.
   updateToken?: string;
+  // HoreBox (the Windows machine that runs Ollama for the HoreOLLAMA route):
+  // host/IP the bridge talks to, its MAC for the wake-on-LAN magic packet and
+  // the LAN broadcast address to send it. Empty host -> 127.0.0.1 (local Ollama).
+  horeboxHost?: string;
+  horeboxMac?: string;
+  horeboxBroadcast?: string;
 }
 
 function configPath(): string {

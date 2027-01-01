@@ -3,6 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import http from 'node:http';
 import { app } from 'electron';
+import { loadConfig } from './config.js';
 
 // Supervisor do HoreBridge.py (subprocesso Python), conforme contrato
 // HoreBRIDGES ⇄ HoreBridge §1.1. O bridge era um script solto do launchd;
@@ -82,7 +83,16 @@ export function startBridge(): void {
     state = 'failed';
     return;
   }
-  const env = { ...process.env, HOREROUTE_UPSTREAM: `http://127.0.0.1:${APP_PORT}` };
+  // HoreBox / HoreWOL: config.json (horeboxHost/horeboxMac/horeboxBroadcast)
+  // feeds the bridge's HOREROUTE_* env so a HoreOLLAMA request wakes the box
+  // before forwarding. Env vars already set win (set HOREROUTE_OLLAMA_HOST in
+  // the shell to override).
+  const cfg = loadConfig();
+  const horeboxEnv: Record<string, string> = {};
+  if (cfg.horeboxHost?.trim()) horeboxEnv.HOREROUTE_OLLAMA_HOST = cfg.horeboxHost.trim();
+  if (cfg.horeboxMac?.trim()) horeboxEnv.HOREROUTE_WAKE_MAC = cfg.horeboxMac.trim();
+  if (cfg.horeboxBroadcast?.trim()) horeboxEnv.HOREROUTE_WAKE_BROADCAST = cfg.horeboxBroadcast.trim();
+  const env = { ...horeboxEnv, ...process.env, HOREROUTE_UPSTREAM: `http://127.0.0.1:${APP_PORT}` };
   const proc = spawn(pythonBin(), [script, profile], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   child = proc;
   state = 'starting';
