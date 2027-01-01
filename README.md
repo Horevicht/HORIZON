@@ -66,4 +66,10 @@ npm run dev
 ## 🛡️ Licença
 Copyright © 2026 Horevicht. Todos os direitos reservados.
 
-Distribuído sob a **PolyForm Noncommercial License 1.0.0** — uso pessoal, educacional e de pesquisa é permitido; uso comercial não. Veja [`LICENSE`](LICENSE) para os termos completos. O código em `app/` deriva de fork do HoreLLM sob licença MIT (veja `app/LICENSE` do upstream).
+Distribuído sob a **PolyForm Noncommercial License 1.0.0** — uso pessoal, educacional e de pesquisa é permitido; uso comercial não. Veja [`LICENSE`](LICENSE) para os termos completos.
+
+### Base upstream (FreeLLMAPI)
+
+O `app/` (HoreBRIDGES) foi construído sobre o [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi/) de Tashfeen Ahmed, baixado do `main` e das releases dele sob a licença **MIT** — cujo aviso está preservado em [`app/LICENSE`](app/LICENSE). O texto do MIT é permissivo: qualquer pessoa pode buscar diretamente a fonte original no repositório do autor e fazer o mesmo uso que o HORIZON fez (obter cópia, modificar, distribuir, sublicenciar, vender).
+
+O que o **HORIZON** adiciona sobre essa base é obra de Horevicht e fica sob a PolyForm Noncommercial 1.0.0: o produto HORIZON (HoreRoute, HoreScale, HoreMemoryCard, configuração guiada, ícones, bandeja, i18n, abas e roteamento próprio) e os demais módulos do monorepo (`bridge/`, `horeweb/`, `horedot/`, `pet/`, `horeclaude/`, `horbrain/` — ressalvadas as licenças de origem de cada fork).

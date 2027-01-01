@@ -8,7 +8,7 @@
 >
 > **Utilize por sua conta e risco.**
 
-**Um único endpoint OpenAI-compatível para dezenas de provedores de LLM.** O HoreLLM é um **fork independente e experimental** do [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) — **não** é um produto oficial do projeto upstream. A infraestrutura do gateway (roteamento, fallback, cotas, criptografia) é herdada do upstream e mantida compatível; o que é próprio do HoreLLM está listado em [O que é do HoreLLM](#o-que-é-do-horellm).
+**Um único endpoint OpenAI-compatível para dezenas de provedores de LLM.** O HoreLLM é um **fork independente e experimental** do [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi/) de Tashfeen Ahmed (licença MIT, ver [`LICENSE`](LICENSE)), baixado do `main` e das releases do upstream — **não** é um produto oficial do projeto upstream. A infraestrutura do gateway (roteamento, fallback, cotas, criptografia) é herdada do upstream e mantida compatível; o que é próprio do HoreLLM está listado em [O que é do HoreLLM](#o-que-é-do-horellm).
 
 ---
 
@@ -39,8 +39,8 @@ O restante — roteador, fallback, cotas, compressão, Fusion, Decision, embeddi
 ## Instalar e rodar
 
 ```bash
-git clone https://github.com/Horevicht/HoreLLM
-cd HoreLLM
+git clone https://github.com/Horevicht/HORIZON
+cd HORIZON/app
 npm ci
 cp .env.example .env          # opcional: o servidor gera a chave de criptografia sozinho fora de produção
 npm run dev -w server         # gateway em http://localhost:3001
