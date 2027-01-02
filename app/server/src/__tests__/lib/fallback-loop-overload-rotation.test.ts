@@ -41,7 +41,6 @@ import {
   isModelScopedOverloadError,
   isOverloadError,
   isProviderLevelError,
-  isRetryableError,
   isRateLimitSignal,
 } from '../../lib/error-classify.js';
 import { getActiveCooldownsForKeys } from '../../services/ratelimit.js';
