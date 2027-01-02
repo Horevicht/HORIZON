@@ -463,6 +463,13 @@
       "penalty": "جریمه شد",
       "cooldown": "خنک شدن",
       "recent_errors": "شکست خوردن"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

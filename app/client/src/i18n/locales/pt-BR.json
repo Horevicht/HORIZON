@@ -463,6 +463,13 @@
       "penalty": "penalizado",
       "cooldown": "cooldown",
       "recent_errors": "falhando"
+    },
+    "cooldownReasons": {
+      "heuristic": "sobrecarga ou limite de uso",
+      "authoritative": "o provedor pediu para esperar",
+      "credit": "sem créditos",
+      "tier": "modelo fora do plano desta chave",
+      "checkin": "check-in diário necessário"
     }
   },
   "keys": {

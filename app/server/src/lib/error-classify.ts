@@ -461,10 +461,40 @@ export function isProviderDegradedError(err: any): boolean {
 // the only one configured. Narrow on purpose: the wording must name "this
 // model" / "the model", so a generic "service overloaded" stays provider-level.
 const MODEL_SCOPED_OVERLOAD = /\b(?:this|the) model is (?:currently )?(?:experiencing high demand|overloaded)\b/;
+// Etapa B do ADR 0004: provedores de "piscina grátis" respondem o overload de
+// outra forma — 429/529 ou até 400 com o NOME do modelo na frase ("DeepSeek
+// is currently overloaded", "model deepseek-v4-pro is overloaded", "model is
+// busy, capacity exceeded", "sobrecarga"). O overload que nomeia o modelo é
+// evidência sobre ESTE modelo (e podemos pular/pôr em cooldown só ele), mas
+// um 429 genericamente chamado de "rate limit" não pode ser confundido com
+// overload de modelo. Por isso a regra abaixo exige AMBOS: menção genérica
+// de modelo ("model"/"modelo") E palavra de sobrecarga.
+const OVERLOAD_WORD = /\b(?:overloaded?|overload|high demand|at capacity|capacity exceeded|server (?:is )?busy|model (?:is )?busy|sobrecarga|sobrecarregad[oa]|lotad[oa])\b/;
+const MODEL_WORD = /\b(?:model|modelo|deepseek|qwen|muse|gemma|llama|mistral|claude|gpt|gemini)\b/;
+
+/** True when the status/word evidence says "this is load, not a quota/bad
+ *  request". Broader than the 5xx-only rule: overload shows up as 429/503/529
+ *  (and occasionally 400/500) on free-tier relays. 401/403/402 are never
+ *  overload, and a generic "service overloaded" wording without naming the
+ *  model stays provider-level (a 503 provider outage is NOT a model bench).
+ *  So the model word is required in every status; the overload word too. */
+export function isOverloadError(err: any): boolean {
+  if (!err) return false;
+  const status = typeof err?.status === 'number' ? err.status : 0;
+  if (status === 401 || status === 402 || status === 403) return false;
+  const msg = (err?.message ?? '').toLowerCase();
+  if (!OVERLOAD_WORD.test(msg)) return false;
+  // The status says "capacity/load" (429 free relays, 503/529) OR a generic
+  // 4xx/5xx; either way, overload-of-a-model requires the message to name a
+  // model (e.g. "DeepSeek is overloaded", "this model is currently
+  // experiencing high demand", "model qwen3.x is busy"). A 503 "Service
+  // temporarily overloaded" (provider-wide) does NOT count as model overload.
+  return MODEL_WORD.test(msg);
+}
 
 export function isModelScopedOverloadError(err: any): boolean {
   return typeof err?.status === 'number' && err.status >= 500
-    && MODEL_SCOPED_OVERLOAD.test((err?.message ?? '').toLowerCase());
+    && (MODEL_SCOPED_OVERLOAD.test((err?.message ?? '').toLowerCase()) || isOverloadError(err));
 }
 
 // #788: provider-level failures — 5xx, timeouts, transport/network errors, a

@@ -463,6 +463,13 @@
       "penalty": "ပြစ်ဒဏ်ခံရသည်",
       "cooldown": "အေးမြသောအချိန်",
       "recent_errors": "မအောင်မြင်ခြင်း"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

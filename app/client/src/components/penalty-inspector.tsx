@@ -41,6 +41,7 @@ interface PenaltyInspectorRow {
     keyStatus: string | null
     expiresAtMs: number
     expiresInMs: number
+    source?: string | null
   }>
   recentErrors: Array<{
     id: number
@@ -207,11 +208,22 @@ export function PenaltyInspector() {
                 {row.cooldowns.length === 0 ? (
                   <span className="text-muted-foreground">{t('penaltyInspector.noCooldown')}</span>
                 ) : row.cooldowns.map(cooldown => (
-                  <span key={`${cooldown.keyId}:${cooldown.expiresAtMs}`} className="inline-flex items-center gap-1 rounded-full bg-sky-600/15 px-2 py-0.5 text-sky-700 dark:text-sky-400">
+                  <span
+                    key={`${cooldown.keyId}:${cooldown.expiresAtMs}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-sky-600/15 px-2 py-0.5 text-sky-700 dark:text-sky-400"
+                    title={cooldown.source
+                      ? t(`penaltyInspector.cooldownReasons.${cooldown.source}`)
+                      : undefined}
+                  >
                     {t('penaltyInspector.cooldownChip', {
                       key: cooldown.keyLabel || `#${cooldown.keyId}`,
                       time: formatDuration(cooldown.expiresInMs),
                     })}
+                    {cooldown.source && (
+                      <span className="text-[10px] opacity-70">
+                        {t(`penaltyInspector.cooldownReasons.${cooldown.source}`)}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => resetCooldown.mutate(cooldown.keyId)}

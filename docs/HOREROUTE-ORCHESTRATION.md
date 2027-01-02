@@ -1,8 +1,47 @@
 # HoreROUTE — Orquestração: diagnóstico da política de fallback/cooldown
 
-> **Estado:** rascunho da Fatia 1 (diagnóstico para a Fase 4). Nenhum código de
-> roteamento foi alterado. Documento de trabalho: a especificação final sai na
-> Fase 4.
+> **Estado:** diagnóstico (Fatia 1) + **Etapa B implementada** (2027-01-02).
+> A política de cooldown/fallback para "modelo lotado" foi corrigida: ver §6.
+
+## 6. Etapa B — o que foi implementado (2027-01-02)
+
+Arquivos: `app/server/src/lib/error-classify.ts`,
+`app/server/src/lib/fallback-loop.ts`,
+`app/server/src/services/penalty-inspector.ts`,
+`app/client/src/components/penalty-inspector.tsx`,
+`app/client/src/i18n/locales/*.json` (chave nova em 61 locales),
+`app/server/src/__tests__/lib/fallback-loop-overload-rotation.test.ts` (14 testes).
+
+1. **`isOverloadError(err)`** (`error-classify.ts`):
+   - overload reconhecido em 429/503/529 **e** 400/statusless quando a
+     mensagem nomeia o modelo ("DeepSeek is currently overloaded", "this model
+     is currently experiencing high demand", "modelo … sobrecarga/lotado");
+   - 401/402/403 nunca são overload;
+   - 429 genérico ("Too Many Requests", "rate limit … per day") continua rate
+     limit; 503 genérico de provedor ("Service temporarily overloaded") continua
+     provider-level (não vira bench de modelo).
+   - `isModelScopedOverloadError` (5xx) passou a incluir `isOverloadError`.
+2. **`benchOverloadedModel`** (`fallback-loop.ts`), chamado depois do
+   `applyCooldownForError` em `recordRetryableFailure`:
+   - overload de modelo agora ganha **cooldown persistido** escalonado
+     `2 min → 10 min` (teto `OVERLOAD_MAX_COOLDOWN_MS = 30 min`), acima dos
+     90 s do bench padrão; `setCooldown` nunca encurta um bench maior;
+   - `recordUpstreamSuccess` zera a escada (`clearOverloadHits`) — o modelo
+     que voltou a responder começa de novo do primeiro degrau;
+   - `resetOverloadHits()` exportado para testes.
+3. **Explicação ao usuário**: `GET /api/fallback/penalty-inspector` agora
+   expõe `cooldowns[].source` (heuristic = sobrecarga/limite, authoritative =
+   provedor pediu esperar, credit = sem créditos, tier = fora do plano,
+   checkin = check-in diário) e o `PenaltyInspector` mostra o motivo no chip
+   do cooldown (`penaltyInspector.cooldownReasons.<source>`, en + pt-BR).
+4. **O que NÃO mudou (caracterização preservada)**: 503 genérico continua
+   pulando a plataforma só na requisição; os demais governs (402/403 tier,
+   daily-quota até a meia-noite, Retry-After) estão intactos.
+
+Validação: server `tsc` 0; `error-classify`/`fallback-loop`/`ratelimit`
+174 testes ✓; server completo 364 + 210 arquivos, 4.662 + 3.085 ✓ (6 skip),
+0 falhas; client 725 ✓ + check:i18n 61 locales × 1669 chaves; client `tsc` 0.
+
 
 ## 1. Queixa
 

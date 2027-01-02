@@ -463,6 +463,13 @@
       "penalty": "ተቀጥቷል",
       "cooldown": "ማቀዝቀዣ",
       "recent_errors": "አልተሳካም"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

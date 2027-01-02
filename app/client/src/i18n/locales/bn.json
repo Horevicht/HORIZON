@@ -463,6 +463,13 @@
       "penalty": "শাস্তিপ্রাপ্ত",
       "cooldown": "কুলডাউন",
       "recent_errors": "ব্যর্থ"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

@@ -31,6 +31,7 @@ export interface InspectorRow {
     keyStatus: string | null;
     expiresAtMs: number;
     expiresInMs: number;
+    source?: string | null;
   }>;
   recentErrors: Array<{
     id: number;
@@ -163,7 +164,7 @@ export function getPenaltyInspector(): PenaltyInspectorSnapshot {
   }
 
   const cooldownRows = db.prepare(`
-    SELECT c.platform, c.model_id, c.key_id, c.expires_at_ms,
+    SELECT c.platform, c.model_id, c.key_id, c.expires_at_ms, c.source,
            m.id AS model_db_id, m.display_name, m.enabled AS model_enabled,
            fc.enabled AS fallback_enabled, fc.priority,
            ak.label AS key_label, ak.status AS key_status
@@ -178,6 +179,7 @@ export function getPenaltyInspector(): PenaltyInspectorSnapshot {
     model_id: string;
     key_id: number;
     expires_at_ms: number;
+    source: string | null;
     model_db_id: number | null;
     display_name: string | null;
     model_enabled: number | null;
@@ -202,6 +204,7 @@ export function getPenaltyInspector(): PenaltyInspectorSnapshot {
       keyStatus: c.key_status,
       expiresAtMs: c.expires_at_ms,
       expiresInMs: Math.max(0, c.expires_at_ms - now),
+      source: c.source,
     });
     addReason(row, 'cooldown');
   }

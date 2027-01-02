@@ -463,6 +463,13 @@
       "penalty": "처벌을 받음",
       "cooldown": "쿨타임",
       "recent_errors": "실패"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

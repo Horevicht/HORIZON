@@ -463,6 +463,13 @@
       "penalty": "દંડ કર્યો",
       "cooldown": "ઠંડક",
       "recent_errors": "નિષ્ફળ"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

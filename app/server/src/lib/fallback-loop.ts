@@ -75,6 +75,7 @@ import {
   isProviderDegradedError,
   isProviderLevelError,
   isModelScopedOverloadError,
+  isOverloadError,
   isProviderMomentFailure,
   isContextTooLargeError,
   isBodySizeLimitError,
@@ -128,6 +129,42 @@ export const MODEL_FAILURE_WINDOW_MS = 15 * 60 * 1000;   // sliding window: 15 m
 export const MODEL_FAILURE_THRESHOLD = 3;         // failures within window
 export const MODEL_FAILURE_COOLDOWN_MS = 10 * 60 * 1000; // bench duration: 10 min
 const modelFailureTimestamps = new Map<number, number[]>(); // model_db_id → times
+
+// Etapa B do ADR 0004 — cooldown de "modelo lotado" (overload). O modelo que
+// continua lotado não pode ser reescolhido a cada 90 s (o bench padrão do
+// 429): a escada começa em 2 min, sobe para 10 min e tem teto de 30 min. O
+// cooldown-probe ('heuristic') pode liberar antes quando metade do tempo passou
+// e a chave responde à validação; um sucesso zera a escada. A 1ª entrada (2 min)
+// já é maior que os 90 s do bench padrão, então o setCooldown (que nunca
+// encurta) deixa a escada vencer; os degraus seguintes estendem além dela.
+export const OVERLOAD_COOLDOWN_STEPS_MS = [2 * 60_000, 10 * 60_000] as const;
+export const OVERLOAD_MAX_COOLDOWN_MS = 30 * 60_000;
+const overloadHits = new Map<string, number[]>(); // platform:modelId → hit times (last 6 h)
+
+/** Bench a model+key that answered "model overloaded". Escalates within a 6 h
+ *  window (2 min → 10 min), capped at OVERLOAD_MAX_COOLDOWN_MS, and never
+ *  shortens a longer existing bench (setCooldown guarantees that). */
+function benchOverloadedModel(route: RouteResult, now: number): void {
+  const key = `${route.platform}:${route.modelId}`;
+  const hits = (overloadHits.get(key) ?? []).filter(t => now - t < 6 * 60 * 60 * 1000);
+  hits.push(now);
+  overloadHits.set(key, hits);
+  const idx = Math.min(hits.length - 1, OVERLOAD_COOLDOWN_STEPS_MS.length - 1);
+  const durationMs = Math.min(OVERLOAD_COOLDOWN_STEPS_MS[idx]!, OVERLOAD_MAX_COOLDOWN_MS);
+  setCooldown(route.platform, route.modelId, route.keyId, durationMs, 'heuristic');
+  console.warn(`[FallbackLoop] ${route.platform}/${route.modelId} overloaded — benching the model ${Math.round(durationMs / 1000)}s (overload hit ${hits.length})`);
+}
+
+/** A success (or a normal success path) resets the overload escalation so a
+ *  model that recovers starts a fresh escalation. */
+function clearOverloadHits(route: RouteResult): void {
+  overloadHits.delete(`${route.platform}:${route.modelId}`);
+}
+
+/** Test hook: forget every overload streak (mirrors resetTruncationStreaks). */
+export function resetOverloadHits(): void {
+  overloadHits.clear();
+}
 
 /** Record one retryable upstream failure for a model. Once the sliding window
  *  holds ≥ MODEL_FAILURE_THRESHOLD failures, bench the model on EVERY key that
@@ -927,6 +964,17 @@ export function recordRetryableFailure(route: RouteResult, err: any, state: Fall
   // Also benches the key across the platform for an account verdict (a
   // suspended plan, a shared-wallet empty 402): see applyCooldownForError.
   const decision = applyCooldownForError(route, err, state.skipKeys, now);
+  // Etapa B do ADR 0004: "modelo lotado" é evidência sobre ESTE modelo, não
+  // sobre a chave. Sem bench persistente o pulo some no fim da requisição e a
+  // PRÓXIMA tentativa voltaria ao DeepSeek lotado de novo (o sintoma relatado:
+  // "insiste no DeepSeek da AMD"). Um overload reconhecido (503/529/429/400
+  // que nomeia o modelo, ou "this model is … overloaded") ganha cooldown
+  // próprio DEPOIS do bench padrão, que cresce em passos curtos enquanto o
+  // modelo continua lotado e tem teto em OVERLOAD_MAX_COOLDOWN_MS. O
+  // cooldown-probe pode liberar antes ('heuristic').
+  if (isOverloadError(err)) {
+    benchOverloadedModel(route, now);
+  }
   // A truncated stream (200 + partial SSE, no [DONE]/finish_reason) on the
   // SAME route repeatedly is a sick edge, not bad luck — but a single one is
   // common enough on flaky free gateways that benching on first sight would
@@ -1095,6 +1143,8 @@ export function recordUpstreamSuccess(route: RouteResult, rateLimitTokens: numbe
   // A served request is the strongest possible evidence the model works, so
   // clear any model-level failure streak that could bench it later.
   clearModelFailure(route);
+  // ...and the overload escalation: a model that recovers starts at 30 s next.
+  clearOverloadHits(route);
   // ...and that the key is neither broke nor banned: its 402 (#2490) and
   // bare-403 (#2429) streaks start over.
   clearKeyStreaks(route.keyId);

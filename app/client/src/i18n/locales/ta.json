@@ -463,6 +463,13 @@
       "penalty": "தண்டிக்கப்பட்டது",
       "cooldown": "குளிர்விப்பு",
       "recent_errors": "தோல்வியுற்றது"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {

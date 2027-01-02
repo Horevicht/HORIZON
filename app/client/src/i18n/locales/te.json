@@ -463,6 +463,13 @@
       "penalty": "జరిమానా విధించారు",
       "cooldown": "కూల్‌డౌన్",
       "recent_errors": "విఫలమవుతున్నారు"
+    },
+    "cooldownReasons": {
+      "heuristic": "overload or rate limit",
+      "authoritative": "provider asked to wait",
+      "credit": "out of credits",
+      "tier": "model not in this key's tier",
+      "checkin": "daily check-in required"
     }
   },
   "keys": {
